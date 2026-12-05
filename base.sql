@@ -176,6 +176,20 @@ INSERT IGNORE INTO UTILISATEUR (
     'ADMIN'
 );
 
+CREATE USER IF NOT EXISTS 'movielist_user'@'localhost'
+IDENTIFIED BY 'MovieList@2026!';
+
+CREATE USER IF NOT EXISTS 'movielist_user'@'127.0.0.1'
+IDENTIFIED BY 'MovieList@2026!';
+
+GRANT ALL PRIVILEGES ON movielist.*
+TO 'movielist_user'@'localhost';
+
+GRANT ALL PRIVILEGES ON movielist.*
+TO 'movielist_user'@'127.0.0.1';
+
+FLUSH PRIVILEGES;
+
 -- =========================================================
 -- FIN DU SCRIPT
 -- =========================================================

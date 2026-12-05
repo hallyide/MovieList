@@ -4,6 +4,12 @@ use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
 
+use app\middlewares\AuthMiddleware;          // Marouane
+use app\controllers\FilmController;
+use app\controllers\CategorieController;
+use app\controllers\DashboardController;
+use app\controllers\CorbeilleController;
+
 /** 
  * @var Router $router 
  * @var Engine $app
@@ -112,87 +118,83 @@ $router->group('', function(Router $router) use ($app) {
     // ------------------------------------------------------------------
     // Module film (Idealy)
     // ------------------------------------------------------------------
-    $router->get('/dashboard', function() use ($app) {
-        $app->render('film/dashboard');
-    });
+    $router->get('/dashboard', function() {
+        (new DashboardController())->index();
+    })
+    // ->addMiddleware(AuthMiddleware::class)
+    ;
 
-    $router->get('/bibliotheque', function() use ($app) {
-        $app->render('film/bibliotheque');
-    });
+    $router->get('/bibliotheque', function() {
+        (new FilmController())->index();
+    })
+    // ->addMiddleware(AuthMiddleware::class)
+    ;
 
-    $router->group('/film', function(Router $router) use ($app) {
+
+    $router->group('/film', function(Router $router) {
 
         // Ajout
-        $router->get('/ajouter', function() use ($app) {
-            $app->render('film/form');
-        });
-        $router->post('/ajouter', function() use ($app) {
-            // TODO : enregistrement du film
-            $app->redirect('/bibliotheque');
-        });
+        $router->get('/ajouter',  function() { (new FilmController())->create(); });
+        $router->post('/ajouter', function() { (new FilmController())->store(); });
+
 
         // Détail
-        $router->get('/@id:[0-9]+', function($id) use ($app) {
-            $app->render('film/detail', ['id' => $id]);
+        $router->get('/@id:[0-9]+', function($id) {
+            (new FilmController())->show((int) $id);
         });
 
         // Modification
-        $router->get('/@id:[0-9]+/modifier', function($id) use ($app) {
-            $app->render('film/form', ['id' => $id]);
+        $router->get('/@id:[0-9]+/modifier', function($id) {
+            (new FilmController())->edit((int) $id);
         });
-        $router->post('/@id:[0-9]+/modifier', function($id) use ($app) {
-            // TODO : mise à jour du film
-            $app->redirect('/film/' . $id);
+        $router->post('/@id:[0-9]+/modifier', function($id) {
+            (new FilmController())->update((int) $id);
         });
 
         // Suppression logique
-        $router->post('/@id:[0-9]+/supprimer', function($id) use ($app) {
-            // TODO : suppression logique
-            $app->redirect('/bibliotheque');
+        $router->post('/@id:[0-9]+/supprimer', function($id) {
+            (new FilmController())->delete((int) $id);
         });
-    });
+    }
+    // , [ AuthMiddleware::class ]
+    );
 
     // ------------------------------------------------------------------
     // Catégories (Idealy)
     // ------------------------------------------------------------------
-    $router->group('/categories', function(Router $router) use ($app) {
+    $router->group('/categories', function(Router $router) {
 
-        $router->get('', function() use ($app) {
-            $app->render('categorie/index');
+        $router->get('', function() { (new CategorieController())->index(); });
+
+        $router->post('/ajouter', function() { (new CategorieController())->store(); });
+        $router->post('/@id:[0-9]+/modifier', function($id) {
+            (new CategorieController())->update((int) $id);
+        });
+        $router->post('/@id:[0-9]+/supprimer', function($id) {
+            (new CategorieController())->delete((int) $id);
         });
 
-        $router->post('/ajouter', function() use ($app) {
-            // TODO : ajout de la catégorie
-            $app->redirect('/categories');
-        });
-        $router->post('/@id:[0-9]+/modifier', function($id) use ($app) {
-            // TODO : modification de la catégorie
-            $app->redirect('/categories');
-        });
-        $router->post('/@id:[0-9]+/supprimer', function($id) use ($app) {
-            // TODO : suppression de la catégorie
-            $app->redirect('/categories');
-        });
-    });
+    }
+    // , [ AuthMiddleware::class ]
+    );
 
     // ------------------------------------------------------------------
     // Corbeille (Idealy)
     // ------------------------------------------------------------------
-    $router->group('/corbeille', function(Router $router) use ($app) {
+    $router->group('/corbeille', function(Router $router) {
 
-        $router->get('', function() use ($app) {
-            $app->render('corbeille/index');
+        $router->get('', function() { (new CorbeilleController())->index(); });
+
+        $router->post('/@id:[0-9]+/restaurer', function($id) {
+            (new CorbeilleController())->restore((int) $id);
+        });
+        $router->post('/@id:[0-9]+/supprimer-definitivement', function($id) {
+            (new CorbeilleController())->forceDelete((int) $id);
         });
 
-        $router->post('/@id:[0-9]+/restaurer', function($id) use ($app) {
-            // TODO : restauration du film
-            $app->redirect('/corbeille');
-        });
-        $router->post('/@id:[0-9]+/supprimer-definitivement', function($id) use ($app) {
-            // TODO : suppression définitive
-            $app->redirect('/corbeille');
-        });
-    });
+    }
+    // , [ AuthMiddleware::class ]
+    );
 
 }, [ SecurityHeadersMiddleware::class ]);
 

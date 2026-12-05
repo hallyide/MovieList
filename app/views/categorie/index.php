@@ -2,46 +2,24 @@
 $titre  = 'Catégories';
 $active = 'categories';
 
-$categories = [
-    ['id' => 1,  'nom' => 'Action',          'nb' => 12],
-    ['id' => 2,  'nom' => 'Aventure',        'nb' => 5],
-    ['id' => 3,  'nom' => 'Animation',       'nb' => 8],
-    ['id' => 4,  'nom' => 'Comédie',         'nb' => 9],
-    ['id' => 5,  'nom' => 'Drame',           'nb' => 14],
-    ['id' => 6,  'nom' => 'Fantastique',     'nb' => 6],
-    ['id' => 7,  'nom' => 'Science-fiction', 'nb' => 11],
-    ['id' => 8,  'nom' => 'Thriller',        'nb' => 7],
-];
-
-$films_categorie = [
-    ['id' => 1, 'titre' => 'Inception',    'annee' => 2010, 'type' => 'FILM'],
-    ['id' => 6, 'titre' => 'Interstellar', 'annee' => 2014, 'type' => 'FILM'],
-    ['id' => 9, 'titre' => 'Dark',         'annee' => 2017, 'type' => 'SERIE'],
-];
-
 include __DIR__ . '/../layout/header.php';
 ?>
 
 <div class="page-head">
     <div>
         <h1>Catégories</h1>
-        <p class="muted"><?= count($categories) ?> catégories</p>
+        <p class="muted"><?= count($categories) ?> catégorie<?= count($categories) > 1 ? 's' : '' ?></p>
     </div>
     <button type="button" class="btn btn-primary" data-dialog="dialog-ajouter">+ Nouvelle catégorie</button>
 </div>
 
-<div class="alert alert-success" data-dismissible>
-    La catégorie « Thriller » a été ajoutée.
-    <button type="button" class="alert-close" data-dismiss>&times;</button>
-</div>
-
-<div class="alert alert-danger" data-dismissible>
-    Une catégorie portant ce nom existe déjà.
-    <button type="button" class="alert-close" data-dismiss>&times;</button>
-</div>
+<?php include __DIR__ . '/../layout/_flash.php'; ?>
 
 <div class="two-cols two-cols-wide">
     <section class="card card-flush">
+        <?php if (empty($categories)): ?>
+            <p class="muted" style="padding:1rem">Aucune catégorie pour le moment.</p>
+        <?php else: ?>
         <div class="table-wrap">
             <table class="table">
                 <thead>
@@ -53,14 +31,14 @@ include __DIR__ . '/../layout/header.php';
                 </thead>
                 <tbody>
                 <?php foreach ($categories as $c): ?>
-                    <tr class="<?= $c['id'] === 7 ? 'row-selected' : '' ?>">
+                    <tr class="<?= ($selected && (int)$selected['id'] === (int)$c['id']) ? 'row-selected' : '' ?>">
                         <td><strong><?= e($c['nom']) ?></strong></td>
-                        <td><span class="badge badge-muted"><?= (int)$c['nb'] ?></span></td>
+                        <td><span class="badge badge-muted"><?= (int)$c['nb_films'] ?></span></td>
                         <td class="text-right">
                             <div class="actions">
-                                <a href="/categories?voir=<?= $c['id'] ?>" class="btn btn-ghost btn-sm">Voir les films</a>
-                                <button type="button" class="btn btn-secondary btn-sm" data-dialog="dialog-modifier">Modifier</button>
-                                <button type="button" class="btn btn-danger btn-sm" data-dialog="dialog-supprimer">Supprimer</button>
+                                <a href="/categories?voir=<?= (int)$c['id'] ?>" class="btn btn-ghost btn-sm">Voir les films</a>
+                                <button type="button" class="btn btn-secondary btn-sm" data-dialog="dialog-modifier-<?= (int)$c['id'] ?>">Modifier</button>
+                                <button type="button" class="btn btn-danger btn-sm" data-dialog="dialog-supprimer-<?= (int)$c['id'] ?>">Supprimer</button>
                             </div>
                         </td>
                     </tr>
@@ -68,36 +46,43 @@ include __DIR__ . '/../layout/header.php';
                 </tbody>
             </table>
         </div>
+        <?php endif; ?>
     </section>
 
     <aside class="card">
-        <h2 class="card-title">Science-fiction</h2>
-        <p class="muted small mb">Films associés à cette catégorie</p>
+        <?php if ($selected): ?>
+            <h2 class="card-title"><?= e($selected['nom']) ?></h2>
+            <p class="muted small mb">Films associés à cette catégorie</p>
 
-        <ul class="mini-list">
-            <?php foreach ($films_categorie as $f): ?>
-                <li>
-                    <a href="/film/<?= $f['id'] ?>">
-                        <strong><?= e($f['titre']) ?></strong>
-                        <small class="muted"><?= e($f['annee']) ?> · <?= e($LABELS_TYPE[$f['type']]) ?></small>
-                    </a>
-                </li>
-            <?php endforeach; ?>
-        </ul>
-
-        <!-- Exemple : catégorie vide
-        <p class="muted">Aucun film dans cette catégorie.</p>
-        -->
+            <?php if (empty($filmsCategorie)): ?>
+                <p class="muted">Aucun film dans cette catégorie.</p>
+            <?php else: ?>
+                <ul class="mini-list">
+                    <?php foreach ($filmsCategorie as $f): ?>
+                        <li>
+                            <a href="/film/<?= (int)$f['id'] ?>">
+                                <strong><?= e($f['titre']) ?></strong>
+                                <small class="muted"><?= e($f['annee']) ?> · <?= e($LABELS_TYPE[$f['type']]) ?></small>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        <?php else: ?>
+            <h2 class="card-title">Films par catégorie</h2>
+            <p class="muted">Clique sur « Voir les films » pour afficher le contenu d'une catégorie.</p>
+        <?php endif; ?>
     </aside>
 </div>
 
 <!-- Ajouter -->
 <dialog id="dialog-ajouter" class="modal">
     <form method="post" action="/categories/ajouter">
+        <?= csrf_field() ?>
         <h3>Nouvelle catégorie</h3>
         <div class="form-group">
             <label for="nom_ajout">Nom</label>
-            <input type="text" id="nom_ajout" name="nom" placeholder="Ex : Western" required>
+            <input type="text" id="nom_ajout" name="nom" placeholder="Ex : Western" maxlength="100" required>
         </div>
         <div class="modal-actions">
             <button type="button" class="btn btn-secondary" data-close>Annuler</button>
@@ -106,31 +91,35 @@ include __DIR__ . '/../layout/header.php';
     </form>
 </dialog>
 
-<!-- Modifier -->
-<dialog id="dialog-modifier" class="modal">
-    <form method="post" action="/categories/7/modifier">
-        <h3>Modifier la catégorie</h3>
-        <div class="form-group">
-            <label for="nom_modif">Nom</label>
-            <input type="text" id="nom_modif" name="nom" value="Science-fiction" required>
-        </div>
-        <div class="modal-actions">
-            <button type="button" class="btn btn-secondary" data-close>Annuler</button>
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
-        </div>
-    </form>
-</dialog>
+<?php foreach ($categories as $c): ?>
+    <!-- Modifier -->
+    <dialog id="dialog-modifier-<?= (int)$c['id'] ?>" class="modal">
+        <form method="post" action="/categories/<?= (int)$c['id'] ?>/modifier">
+            <?= csrf_field() ?>
+            <h3>Modifier la catégorie</h3>
+            <div class="form-group">
+                <label for="nom_modif_<?= (int)$c['id'] ?>">Nom</label>
+                <input type="text" id="nom_modif_<?= (int)$c['id'] ?>" name="nom" value="<?= e($c['nom']) ?>" maxlength="100" required>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" data-close>Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+        </form>
+    </dialog>
 
-<!-- Supprimer -->
-<dialog id="dialog-supprimer" class="modal">
-    <form method="post" action="/categories/7/supprimer">
-        <h3>Supprimer cette catégorie ?</h3>
-        <p class="muted">Les films associés ne seront pas supprimés, ils n'auront simplement plus de catégorie.</p>
-        <div class="modal-actions">
-            <button type="button" class="btn btn-secondary" data-close>Annuler</button>
-            <button type="submit" class="btn btn-danger">Supprimer</button>
-        </div>
-    </form>
-</dialog>
+    <!-- Supprimer -->
+    <dialog id="dialog-supprimer-<?= (int)$c['id'] ?>" class="modal">
+        <form method="post" action="/categories/<?= (int)$c['id'] ?>/supprimer">
+            <?= csrf_field() ?>
+            <h3>Supprimer « <?= e($c['nom']) ?> » ?</h3>
+            <p class="muted">Les films associés ne seront pas supprimés, ils n'auront simplement plus de catégorie.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" data-close>Annuler</button>
+                <button type="submit" class="btn btn-danger">Supprimer</button>
+            </div>
+        </form>
+    </dialog>
+<?php endforeach; ?>
 
 <?php include __DIR__ . '/../layout/footer.php'; ?>

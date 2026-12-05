@@ -1,0 +1,62 @@
+<?php
+include __DIR__ . '/_fonctions.php';
+
+$titre  = $titre  ?? 'MovieList';
+$active = $active ?? '';
+// Valeurs fictives (la vraie logique viendra de la session)
+$role      = $role      ?? 'ADMIN';          // ADMIN ou UTILISATEUR
+$user_nom  = $user_nom  ?? 'Rakoto Marouane';
+$user_init = $user_init ?? 'RM';
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= e($titre) ?> · MovieList</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="/dashboard" class="brand">
+            <span class="brand-logo">🎬</span>
+            <span class="brand-name">Movie<strong>List</strong></span>
+        </a>
+
+        <nav class="nav">
+            <a href="/dashboard"    class="nav-link <?= $active === 'dashboard'    ? 'active' : '' ?>"><span>📊</span> Dashboard</a>
+            <a href="/bibliotheque" class="nav-link <?= $active === 'bibliotheque' ? 'active' : '' ?>"><span>🎞️</span> Ma bibliothèque</a>
+            <a href="/categories"   class="nav-link <?= $active === 'categories'   ? 'active' : '' ?>"><span>🏷️</span> Catégories</a>
+            <a href="/corbeille"    class="nav-link <?= $active === 'corbeille'    ? 'active' : '' ?>"><span>🗑️</span> Corbeille</a>
+
+            <div class="nav-section">Compte</div>
+            <a href="/profil"      class="nav-link <?= $active === 'profil'     ? 'active' : '' ?>"><span>👤</span> Profil</a>
+            <a href="/parametres"  class="nav-link <?= $active === 'parametres' ? 'active' : '' ?>"><span>⚙️</span> Paramètres</a>
+
+            <?php if ($role === 'ADMIN'): ?>
+                <div class="nav-section">Administration</div>
+                <a href="/admin/utilisateurs" class="nav-link <?= $active === 'admin' ? 'active' : '' ?>"><span>🛡️</span> Utilisateurs</a>
+            <?php endif; ?>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-box">
+                <div class="avatar"><?= e($user_init) ?></div>
+                <div class="user-info">
+                    <div class="user-name"><?= e($user_nom) ?></div>
+                    <div class="user-role"><?= e($role) ?></div>
+                </div>
+            </div>
+            <a href="/deconnexion" class="btn btn-secondary btn-block">Déconnexion</a>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <button class="btn btn-ghost menu-toggle" type="button" data-toggle-menu aria-label="Menu">☰</button>
+            <span class="topbar-title">Movie<strong>List</strong></span>
+        </header>
+
+        <main class="content">

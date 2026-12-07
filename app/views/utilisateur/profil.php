@@ -2,8 +2,12 @@
 $titre  = 'Mon profil';
 $active = 'profil';
 include __DIR__ . '/../layout/header.php';
-?>
 
+use app\helpers\FlashHelper;
+
+$flash = FlashHelper::get();
+$u = $utilisateur ?? [];
+?>
 <div class="page-head">
     <div>
         <h1>Mon profil</h1>
@@ -11,10 +15,12 @@ include __DIR__ . '/../layout/header.php';
     </div>
 </div>
 
-<div class="alert alert-success" data-dismissible>
-    Ton profil a été mis à jour avec succès.
-    <button type="button" class="alert-close" data-dismiss>&times;</button>
-</div>
+<?php if ($flash): ?>
+    <div class="alert alert-<?= e($flash['type']) ?>" data-dismissible>
+        <?= e($flash['message']) ?>
+        <button type="button" class="alert-close" data-dismiss>&times;</button>
+    </div>
+<?php endif; ?>
 
 <div class="two-cols">
     <section class="card">
@@ -24,17 +30,17 @@ include __DIR__ . '/../layout/header.php';
             <div class="form-grid">
                 <div class="form-group">
                     <label for="nom">Nom</label>
-                    <input type="text" id="nom" name="nom" value="Rakoto" required>
+                    <input type="text" id="nom" name="nom" value="<?= e($u['nom'] ?? '') ?>" required>
                 </div>
                 <div class="form-group">
                     <label for="prenom">Prénom</label>
-                    <input type="text" id="prenom" name="prenom" value="Marouane" required>
+                    <input type="text" id="prenom" name="prenom" value="<?= e($u['prenom'] ?? '') ?>" required>
                 </div>
             </div>
 
             <div class="form-group">
                 <label for="email">Adresse email</label>
-                <input type="email" id="email" name="email" value="marouane@mail.com" required>
+                <input type="email" id="email" name="email" value="<?= e($u['email'] ?? '') ?>" required>
             </div>
 
             <div class="form-actions">
@@ -71,8 +77,8 @@ include __DIR__ . '/../layout/header.php';
 
         <hr class="sep">
         <dl class="meta-list">
-            <div><dt>Rôle</dt><dd><span class="badge badge-primary">ADMIN</span></dd></div>
-            <div><dt>Membre depuis</dt><dd>12 janvier 2026</dd></div>
+            <div><dt>Rôle</dt><dd><span class="badge <?= $u['role'] === 'ADMIN' ? 'badge-primary' : 'badge-muted' ?>"><?= e($u['role'] ?? 'UTILISATEUR') ?></span></dd></div>
+            <div><dt>Membre depuis</dt><dd><?= e($u['date_creation'] ?? '') ?></dd></div>
         </dl>
     </section>
 </div>

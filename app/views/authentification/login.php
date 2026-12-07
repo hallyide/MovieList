@@ -1,21 +1,22 @@
 <?php
 $titre = 'Connexion';
 include __DIR__ . '/../layout/auth_header.php';
-?>
 
+use app\helpers\FlashHelper;
+
+$flash = FlashHelper::get();
+?>
 <h1>Connexion</h1>
 <p class="muted mb-lg">Content de te revoir 👋</p>
 
-<!-- Exemple : message de succès (après inscription) -->
-<div class="alert alert-success">Compte créé avec succès. Tu peux maintenant te connecter.</div>
-
-<!-- Exemple : erreur de connexion -->
-<div class="alert alert-danger">Email ou mot de passe incorrect.</div>
+<?php if ($flash): ?>
+    <div class="alert alert-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
+<?php endif; ?>
 
 <form method="post" action="/login" data-loading>
     <div class="form-group">
         <label for="email">Adresse email</label>
-        <input type="email" id="email" name="email" placeholder="exemple@mail.com" value="marouane@mail.com" required>
+        <input type="email" id="email" name="email" placeholder="exemple@mail.com" required>
     </div>
 
     <div class="form-group">

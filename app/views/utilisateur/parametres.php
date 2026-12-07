@@ -2,8 +2,12 @@
 $titre  = 'Paramètres';
 $active = 'parametres';
 include __DIR__ . '/../layout/header.php';
-?>
 
+use app\helpers\FlashHelper;
+
+$flash = FlashHelper::get();
+$p = $parametres ?? ['langue' => 'fr', 'notifications' => 1];
+?>
 <div class="page-head">
     <div>
         <h1>Paramètres</h1>
@@ -11,10 +15,12 @@ include __DIR__ . '/../layout/header.php';
     </div>
 </div>
 
-<div class="alert alert-success" data-dismissible>
-    Tes paramètres ont été enregistrés.
-    <button type="button" class="alert-close" data-dismiss>&times;</button>
-</div>
+<?php if ($flash): ?>
+    <div class="alert alert-<?= e($flash['type']) ?>" data-dismissible>
+        <?= e($flash['message']) ?>
+        <button type="button" class="alert-close" data-dismiss>&times;</button>
+    </div>
+<?php endif; ?>
 
 <section class="card card-narrow">
     <form method="post" action="/parametres" data-loading>
@@ -22,9 +28,9 @@ include __DIR__ . '/../layout/header.php';
         <div class="form-group">
             <label for="langue">Langue de l'interface</label>
             <select id="langue" name="langue">
-                <option value="fr" selected>Français</option>
-                <option value="en">English</option>
-                <option value="mg">Malagasy</option>
+                <option value="fr" <?= ($p['langue'] ?? 'fr') === 'fr' ? 'selected' : '' ?>>Français</option>
+                <option value="en" <?= ($p['langue'] ?? 'fr') === 'en' ? 'selected' : '' ?>>English</option>
+                <option value="mg" <?= ($p['langue'] ?? 'fr') === 'mg' ? 'selected' : '' ?>>Malagasy</option>
             </select>
         </div>
 
@@ -34,7 +40,7 @@ include __DIR__ . '/../layout/header.php';
                 <p class="muted small">Recevoir les notifications de l'application.</p>
             </div>
             <label class="switch">
-                <input type="checkbox" name="notifications" checked>
+                <input type="checkbox" name="notifications" <?= (!empty($p['notifications'])) ? 'checked' : '' ?>>
                 <span class="slider"></span>
             </label>
         </div>

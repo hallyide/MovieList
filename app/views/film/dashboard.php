@@ -2,20 +2,22 @@
 $titre  = 'Dashboard';
 $active = 'dashboard';
 
-$stats = [
-    ['label' => 'Films',           'valeur' => 42, 'icone' => '🎬', 'classe' => 'stat-primary'],
-    ['label' => 'Séries',          'valeur' => 18, 'icone' => '📺', 'classe' => 'stat-info'],
-    ['label' => 'À regarder',      'valeur' => 23, 'icone' => '⏳', 'classe' => 'stat-muted'],
-    ['label' => 'En cours',        'valeur' => 9,  'icone' => '▶️', 'classe' => 'stat-warning'],
-    ['label' => 'Terminés',        'valeur' => 28, 'icone' => '✅', 'classe' => 'stat-success'],
-];
+use app\helpers\FlashHelper;
+use app\helpers\SessionHelper;
 
-$derniers = [
-    ['id' => 1, 'titre' => 'Inception',          'annee' => 2010, 'type' => 'FILM',  'categorie' => 'Science-fiction', 'statut' => 'TERMINE',    'c1' => '#1e3a8a', 'c2' => '#0ea5e9'],
-    ['id' => 2, 'titre' => 'Breaking Bad',       'annee' => 2008, 'type' => 'SERIE', 'categorie' => 'Drame',           'statut' => 'EN_COURS',   'c1' => '#14532d', 'c2' => '#84cc16'],
-    ['id' => 3, 'titre' => 'Your Name',          'annee' => 2016, 'type' => 'FILM',  'categorie' => 'Animation',       'statut' => 'A_REGARDER', 'c1' => '#9d174d', 'c2' => '#f97316'],
-    ['id' => 4, 'titre' => 'The Dark Knight',    'annee' => 2008, 'type' => 'FILM',  'categorie' => 'Action',          'statut' => 'TERMINE',    'c1' => '#111827', 'c2' => '#6b7280'],
-    ['id' => 5, 'titre' => 'Stranger Things',    'annee' => 2016, 'type' => 'SERIE', 'categorie' => 'Fantastique',     'statut' => 'A_REGARDER', 'c1' => '#7f1d1d', 'c2' => '#ef4444'],
+SessionHelper::init();
+$flash = FlashHelper::get();
+$user = SessionHelper::getUser();
+
+$stats_data = $stats_data ?? ['films'=>0,'series'=>0,'a_regarder'=>0,'en_cours'=>0,'termine'=>0,'total'=>0];
+$derniers = $derniers ?? [];
+
+$stats = [
+    ['label' => 'Films',      'valeur' => $stats_data['films'],      'icone' => '🎬', 'classe' => 'stat-primary'],
+    ['label' => 'Séries',     'valeur' => $stats_data['series'],     'icone' => '📺', 'classe' => 'stat-info'],
+    ['label' => 'À regarder', 'valeur' => $stats_data['a_regarder'], 'icone' => '⏳', 'classe' => 'stat-muted'],
+    ['label' => 'En cours',   'valeur' => $stats_data['en_cours'],   'icone' => '▶️', 'classe' => 'stat-warning'],
+    ['label' => 'Terminés',   'valeur' => $stats_data['termine'],    'icone' => '✅', 'classe' => 'stat-success'],
 ];
 
 include __DIR__ . '/../layout/header.php';
@@ -23,17 +25,18 @@ include __DIR__ . '/../layout/header.php';
 
 <div class="page-head">
     <div>
-        <h1>Bonjour, Marouane 👋</h1>
+        <h1>Bonjour, <?= e($user['prenom'] ?? 'Utilisateur') ?> 👋</h1>
         <p class="muted">Voici un aperçu de ta bibliothèque.</p>
     </div>
     <a href="/film/ajouter" class="btn btn-primary">+ Ajouter un film</a>
 </div>
 
-<!-- Exemple : message de bienvenue après connexion -->
-<div class="alert alert-info" data-dismissible>
-    Connexion réussie. Tes préférences ont été chargées.
-    <button type="button" class="alert-close" data-dismiss>&times;</button>
-</div>
+<?php if ($flash): ?>
+    <div class="alert alert-<?= e($flash['type']) ?>" data-dismissible>
+        <?= e($flash['message']) ?>
+        <button type="button" class="alert-close" data-dismiss>&times;</button>
+    </div>
+<?php endif; ?>
 
 <section class="stats">
     <?php foreach ($stats as $s): ?>
@@ -53,11 +56,20 @@ include __DIR__ . '/../layout/header.php';
         <a href="/bibliotheque" class="link">Voir toute la bibliothèque →</a>
     </div>
 
-    <div class="film-grid">
-        <?php foreach ($derniers as $f): ?>
-            <?php include __DIR__ . '/_card.php'; ?>
-        <?php endforeach; ?>
-    </div>
+    <?php if (empty($derniers)): ?>
+        <div class="empty">
+            <div class="empty-icon">🎞️</div>
+            <h3>Ta bibliothèque est vide</h3>
+            <p class="muted">Commence par ajouter ton premier film ou ta première série.</p>
+            <a href="/film/ajouter" class="btn btn-primary">+ Ajouter un film</a>
+        </div>
+    <?php else: ?>
+        <div class="film-grid">
+            <?php foreach ($derniers as $f): ?>
+                <?php include __DIR__ . '/_card.php'; ?>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
 </section>
 
 <section class="section">

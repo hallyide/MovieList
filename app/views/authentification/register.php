@@ -1,18 +1,17 @@
 <?php
 $titre = 'Inscription';
 include __DIR__ . '/../layout/auth_header.php';
-?>
 
+use app\helpers\FlashHelper;
+
+$flash = FlashHelper::get();
+?>
 <h1>Créer un compte</h1>
 <p class="muted mb-lg">Rejoins MovieList en quelques secondes.</p>
 
-<!-- Exemple : erreurs de formulaire -->
-<div class="alert alert-danger">
-    <ul class="alert-list">
-        <li>Cette adresse email est déjà utilisée.</li>
-        <li>Les mots de passe ne correspondent pas.</li>
-    </ul>
-</div>
+<?php if ($flash): ?>
+    <div class="alert alert-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
+<?php endif; ?>
 
 <form method="post" action="/inscription" data-loading>
     <div class="form-grid">
@@ -28,8 +27,7 @@ include __DIR__ . '/../layout/auth_header.php';
 
     <div class="form-group">
         <label for="email">Adresse email</label>
-        <input type="email" id="email" name="email" class="is-invalid" placeholder="exemple@mail.com" value="marouane@mail.com" required>
-        <small class="field-error">Cette adresse email est déjà utilisée.</small>
+        <input type="email" id="email" name="email" placeholder="exemple@mail.com" required>
     </div>
 
     <div class="form-group">

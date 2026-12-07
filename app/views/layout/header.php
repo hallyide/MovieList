@@ -1,12 +1,18 @@
 <?php
 include __DIR__ . '/_fonctions.php';
 
+use app\helpers\SessionHelper;
+
+SessionHelper::init();
+
 $titre  = $titre  ?? 'MovieList';
 $active = $active ?? '';
-// Valeurs fictives (la vraie logique viendra de la session)
-$role      = $role      ?? 'ADMIN';          // ADMIN ou UTILISATEUR
-$user_nom  = $user_nom  ?? 'Rakoto Marouane';
-$user_init = $user_init ?? 'RM';
+
+// Données utilisateur depuis la session
+$user = SessionHelper::getUser();
+$role      = $user['role']     ?? 'UTILISATEUR';
+$user_nom  = $user['prenom'] . ' ' . $user['nom']  ?? 'Utilisateur';
+$user_init = strtoupper(substr($user['prenom'] ?? 'U', 0, 1) . substr($user['nom'] ?? 'U', 0, 1));
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -49,7 +55,9 @@ $user_init = $user_init ?? 'RM';
                     <div class="user-role"><?= e($role) ?></div>
                 </div>
             </div>
-            <a href="/deconnexion" class="btn btn-secondary btn-block">Déconnexion</a>
+            <form method="post" action="/deconnexion">
+                <button type="submit" class="btn btn-secondary btn-block">Déconnexion</button>
+            </form>
         </div>
     </aside>
 

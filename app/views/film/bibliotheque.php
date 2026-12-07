@@ -1,5 +1,5 @@
 <?php
-$titre  = 'Ma bibliothèque';
+$titre  = 'Ma bibliotheque';
 $active = 'bibliotheque';
 
 use app\helpers\FlashHelper;
@@ -17,8 +17,8 @@ include __DIR__ . '/../layout/header.php';
 
 <div class="page-head">
     <div>
-        <h1>Ma bibliothèque</h1>
-        <p class="muted"><?= (int)$total ?> film(s) et série(s)</p>
+        <h1>Ma bibliotheque</h1>
+        <p class="muted"><?= (int)$total ?> film(s) et serie(s)</p>
     </div>
     <a href="/film/ajouter" class="btn btn-primary">+ Ajouter</a>
 </div>
@@ -37,31 +37,31 @@ include __DIR__ . '/../layout/header.php';
     </div>
 
     <select name="categorie">
-        <option value="">Toutes les catégories</option>
+        <option value="">Toutes les categories</option>
         <?php foreach ($categories as $c): ?>
             <option value="<?= (int)$c['id'] ?>" <?= ((string)($filters['categorie'] ?? '') === (string)$c['id']) ? 'selected' : '' ?>><?= e($c['nom']) ?></option>
         <?php endforeach; ?>
     </select>
 
     <select name="type">
-        <option value="">Film et série</option>
+        <option value="">Film et serie</option>
         <option value="FILM" <?= ($filters['type'] ?? '') === 'FILM' ? 'selected' : '' ?>>Films</option>
-        <option value="SERIE" <?= ($filters['type'] ?? '') === 'SERIE' ? 'selected' : '' ?>>Séries</option>
+        <option value="SERIE" <?= ($filters['type'] ?? '') === 'SERIE' ? 'selected' : '' ?>>Series</option>
     </select>
 
     <select name="statut">
         <option value="">Tous les statuts</option>
         <option value="A_REGARDER" <?= ($filters['statut'] ?? '') === 'A_REGARDER' ? 'selected' : '' ?>>À regarder</option>
         <option value="EN_COURS" <?= ($filters['statut'] ?? '') === 'EN_COURS' ? 'selected' : '' ?>>En cours</option>
-        <option value="TERMINE" <?= ($filters['statut'] ?? '') === 'TERMINE' ? 'selected' : '' ?>>Terminé</option>
+        <option value="TERMINE" <?= ($filters['statut'] ?? '') === 'TERMINE' ? 'selected' : '' ?>>Termine</option>
     </select>
 
     <select name="tri">
-        <option value="date_desc" <?= ($filters['tri'] ?? '') === 'date_desc' ? 'selected' : '' ?>>Date d'ajout (récent)</option>
+        <option value="date_desc" <?= ($filters['tri'] ?? '') === 'date_desc' ? 'selected' : '' ?>>Date d'ajout (recent)</option>
         <option value="titre_asc" <?= ($filters['tri'] ?? '') === 'titre_asc' ? 'selected' : '' ?>>Titre (A → Z)</option>
         <option value="titre_desc" <?= ($filters['tri'] ?? '') === 'titre_desc' ? 'selected' : '' ?>>Titre (Z → A)</option>
-        <option value="annee_desc" <?= ($filters['tri'] ?? '') === 'annee_desc' ? 'selected' : '' ?>>Année (récent)</option>
-        <option value="annee_asc" <?= ($filters['tri'] ?? '') === 'annee_asc' ? 'selected' : '' ?>>Année (ancien)</option>
+        <option value="annee_desc" <?= ($filters['tri'] ?? '') === 'annee_desc' ? 'selected' : '' ?>>Annee (recent)</option>
+        <option value="annee_asc" <?= ($filters['tri'] ?? '') === 'annee_asc' ? 'selected' : '' ?>>Annee (ancien)</option>
     </select>
 
     <button type="submit" class="btn btn-secondary">Filtrer</button>
@@ -70,7 +70,7 @@ include __DIR__ . '/../layout/header.php';
 <?php if (empty($films)): ?>
     <div class="empty">
         <div class="empty-icon">🎞️</div>
-        <h3>Aucun résultat</h3>
+        <h3>Aucun resultat</h3>
         <p class="muted">Aucun film ne correspond à ta recherche.</p>
         <a href="/film/ajouter" class="btn btn-primary">+ Ajouter un film</a>
     </div>

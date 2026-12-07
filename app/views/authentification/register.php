@@ -6,7 +6,7 @@ use app\helpers\FlashHelper;
 
 $flash = FlashHelper::get();
 ?>
-<h1>Créer un compte</h1>
+<h1>Creer un compte</h1>
 <p class="muted mb-lg">Rejoins MovieList en quelques secondes.</p>
 
 <?php if ($flash): ?>
@@ -20,7 +20,7 @@ $flash = FlashHelper::get();
             <input type="text" id="nom" name="nom" placeholder="Rakoto" required>
         </div>
         <div class="form-group">
-            <label for="prenom">Prénom</label>
+            <label for="prenom">Prenom</label>
             <input type="text" id="prenom" name="prenom" placeholder="Marouane" required>
         </div>
     </div>
@@ -32,7 +32,7 @@ $flash = FlashHelper::get();
 
     <div class="form-group">
         <label for="mot_de_passe">Mot de passe</label>
-        <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="8 caractères minimum" required>
+        <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="8 caracteres minimum" required>
     </div>
 
     <div class="form-group">
@@ -45,6 +45,6 @@ $flash = FlashHelper::get();
     </button>
 </form>
 
-<p class="auth-switch">Déjà un compte ? <a href="/login" class="link">Se connecter</a></p>
+<p class="auth-switch">Dejà un compte ? <a href="/login" class="link">Se connecter</a></p>
 
 <?php include __DIR__ . '/../layout/auth_footer.php'; ?>

@@ -32,7 +32,7 @@
 
 -- -- =========================================================
 -- -- 2. TABLE PARAMETRE
--- -- Un utilisateur possède un seul ensemble de paramètres.
+-- -- Un utilisateur possede un seul ensemble de parametres.
 -- -- =========================================================
 
 -- CREATE TABLE IF NOT EXISTS PARAMETRE (
@@ -52,7 +52,7 @@
 
 -- -- =========================================================
 -- -- 3. TABLE CATEGORIE
--- -- Les catégories sont communes à tous les utilisateurs.
+-- -- Les categories sont communes à tous les utilisateurs.
 -- -- =========================================================
 
 -- CREATE TABLE IF NOT EXISTS CATEGORIE (
@@ -65,7 +65,7 @@
 
 -- -- =========================================================
 -- -- 4. TABLE FILM
--- -- FILM contient les films et les séries des utilisateurs.
+-- -- FILM contient les films et les series des utilisateurs.
 -- -- =========================================================
 
 -- CREATE TABLE IF NOT EXISTS FILM (
@@ -145,7 +145,7 @@
 -- ('Action'),
 -- ('Aventure'),
 -- ('Animation'),
--- ('Comédie'),
+-- ('Comedie'),
 -- ('Drame'),
 -- ('Fantastique'),
 -- ('Horreur'),
@@ -156,7 +156,7 @@
 -- ('Policier');
 
 -- -- =========================================================
--- -- 6. TABLE PASSWORD_RESET (jetons de réinitialisation)
+-- -- 6. TABLE PASSWORD_RESET (jetons de reinitialisation)
 -- -- =========================================================
 
 -- CREATE TABLE IF NOT EXISTS PASSWORD_RESET (

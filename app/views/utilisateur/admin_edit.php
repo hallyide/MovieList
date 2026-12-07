@@ -37,7 +37,7 @@ $flash = FlashHelper::get();
                     <input type="text" id="nom" name="nom" value="<?= e($u['nom'] ?? '') ?>" required>
                 </div>
                 <div class="form-group">
-                    <label for="prenom">Prénom</label>
+                    <label for="prenom">Prenom</label>
                     <input type="text" id="prenom" name="prenom" value="<?= e($u['prenom'] ?? '') ?>" required>
                 </div>
             </div>
@@ -65,26 +65,26 @@ $flash = FlashHelper::get();
     </section>
 
     <section class="card">
-        <h2 class="card-title">Résumé</h2>
+        <h2 class="card-title">Resume</h2>
         <dl class="meta-list">
-            <div><dt>Statut</dt><dd><?= !empty($u['actif']) ? 'Actif' : 'Désactivé' ?></dd></div>
+            <div><dt>Statut</dt><dd><?= !empty($u['actif']) ? 'Actif' : 'Desactive' ?></dd></div>
             <div><dt>Rôle actuel</dt><dd><?= e($u['role'] ?? '') ?></dd></div>
         </dl>
 
         <hr class="sep">
         <h3 class="mb-sm">Zone sensible</h3>
-        <p class="muted small mb">Un compte désactivé ne peut plus se connecter.</p>
-        <button type="button" class="btn btn-danger" data-dialog="dialog-desactiver">Désactiver ce compte</button>
+        <p class="muted small mb">Un compte desactive ne peut plus se connecter.</p>
+        <button type="button" class="btn btn-danger" data-dialog="dialog-desactiver">Desactiver ce compte</button>
     </section>
 </div>
 
 <dialog id="dialog-desactiver" class="modal">
     <form method="post" action="/admin/utilisateurs/<?= (int)($u['id'] ?? 0) ?>/desactiver">
-        <h3>Désactiver ce compte ?</h3>
+        <h3>Desactiver ce compte ?</h3>
         <p class="muted"><?= e(($u['prenom'] ?? '') . ' ' . ($u['nom'] ?? '')) ?> ne pourra plus se connecter.</p>
         <div class="modal-actions">
             <button type="button" class="btn btn-secondary" data-close>Annuler</button>
-            <button type="submit" class="btn btn-danger">Désactiver</button>
+            <button type="submit" class="btn btn-danger">Desactiver</button>
         </div>
     </form>
 </dialog>

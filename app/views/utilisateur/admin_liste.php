@@ -16,7 +16,7 @@ $total = $total ?? 0;
 <div class="page-head">
     <div>
         <h1>Utilisateurs</h1>
-        <p class="muted"><?= (int)$total ?> comptes enregistrés</p>
+        <p class="muted"><?= (int)$total ?> comptes enregistres</p>
     </div>
 </div>
 
@@ -43,7 +43,7 @@ $total = $total ?? 0;
             <tbody>
             <?php if (empty($utilisateurs)): ?>
                 <tr>
-                    <td colspan="6" class="text-center">Aucun utilisateur trouvé.</td>
+                    <td colspan="6" class="text-center">Aucun utilisateur trouve.</td>
                 </tr>
             <?php else: ?>
                 <?php foreach ($utilisateurs as $u): ?>
@@ -62,7 +62,7 @@ $total = $total ?? 0;
                             <?php if (!empty($u['actif'])): ?>
                                 <span class="badge badge-success">Actif</span>
                             <?php else: ?>
-                                <span class="badge badge-danger">Désactivé</span>
+                                <span class="badge badge-danger">Desactive</span>
                             <?php endif; ?>
                         </td>
                         <td><?= e($u['date_creation'] ?? '') ?></td>
@@ -70,10 +70,10 @@ $total = $total ?? 0;
                             <div class="actions">
                                 <a href="/admin/utilisateurs/<?= (int)$u['id'] ?>" class="btn btn-secondary btn-sm">Voir / Modifier</a>
                                 <?php if (!empty($u['actif'])): ?>
-                                    <button type="button" class="btn btn-danger btn-sm" data-dialog="dialog-desactiver-<?= (int)$u['id'] ?>">Désactiver</button>
+                                    <button type="button" class="btn btn-danger btn-sm" data-dialog="dialog-desactiver-<?= (int)$u['id'] ?>">Desactiver</button>
                                 <?php else: ?>
                                     <form method="post" action="/admin/utilisateurs/<?= (int)$u['id'] ?>/reactiver" class="inline">
-                                        <button type="submit" class="btn btn-success btn-sm">Réactiver</button>
+                                        <button type="submit" class="btn btn-success btn-sm">Reactiver</button>
                                     </form>
                                 <?php endif; ?>
                             </div>
@@ -82,11 +82,11 @@ $total = $total ?? 0;
 
                     <dialog id="dialog-desactiver-<?= (int)$u['id'] ?>" class="modal">
                         <form method="post" action="/admin/utilisateurs/<?= (int)$u['id'] ?>/desactiver">
-                            <h3>Désactiver ce compte ?</h3>
-                            <p class="muted">L'utilisateur ne pourra plus se connecter tant que son compte n'est pas réactivé.</p>
+                            <h3>Desactiver ce compte ?</h3>
+                            <p class="muted">L'utilisateur ne pourra plus se connecter tant que son compte n'est pas reactive.</p>
                             <div class="modal-actions">
                                 <button type="button" class="btn btn-secondary" data-close>Annuler</button>
-                                <button type="submit" class="btn btn-danger">Désactiver</button>
+                                <button type="submit" class="btn btn-danger">Desactiver</button>
                             </div>
                         </form>
                     </dialog>

@@ -26,7 +26,7 @@ $flash = FlashHelper::get();
 
     <div class="form-row-between mb">
         <span></span>
-        <a href="/mot-de-passe-oublie" class="link">Mot de passe oublié ?</a>
+        <a href="/mot-de-passe-oublie" class="link">Mot de passe oublie ?</a>
     </div>
 
     <button type="submit" class="btn btn-primary btn-block">
@@ -34,6 +34,6 @@ $flash = FlashHelper::get();
     </button>
 </form>
 
-<p class="auth-switch">Pas encore de compte ? <a href="/inscription" class="link">Créer un compte</a></p>
+<p class="auth-switch">Pas encore de compte ? <a href="/inscription" class="link">Creer un compte</a></p>
 
 <?php include __DIR__ . '/../layout/auth_footer.php'; ?>

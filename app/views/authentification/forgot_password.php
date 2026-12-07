@@ -1,13 +1,13 @@
 <?php
-$titre = 'Mot de passe oublié';
+$titre = 'Mot de passe oublie';
 include __DIR__ . '/../layout/auth_header.php';
 
 use app\helpers\FlashHelper;
 
 $flash = FlashHelper::get();
 ?>
-<h1>Mot de passe oublié</h1>
-<p class="muted mb-lg">Saisis ton adresse email pour réinitialiser ton mot de passe.</p>
+<h1>Mot de passe oublie</h1>
+<p class="muted mb-lg">Saisis ton adresse email pour reinitialiser ton mot de passe.</p>
 
 <?php if ($flash): ?>
     <div class="alert alert-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>

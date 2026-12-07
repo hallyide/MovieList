@@ -8,7 +8,7 @@ SessionHelper::init();
 $titre  = $titre  ?? 'MovieList';
 $active = $active ?? '';
 
-// Données utilisateur depuis la session
+// Donnees utilisateur depuis la session
 $user = SessionHelper::getUser();
 $role      = $user['role']     ?? 'UTILISATEUR';
 $user_nom  = $user['prenom'] . ' ' . $user['nom']  ?? 'Utilisateur';
@@ -33,13 +33,13 @@ $user_init = strtoupper(substr($user['prenom'] ?? 'U', 0, 1) . substr($user['nom
 
         <nav class="nav">
             <a href="/dashboard"    class="nav-link <?= $active === 'dashboard'    ? 'active' : '' ?>"><span>📊</span> Dashboard</a>
-            <a href="/bibliotheque" class="nav-link <?= $active === 'bibliotheque' ? 'active' : '' ?>"><span>🎞️</span> Ma bibliothèque</a>
-            <a href="/categories"   class="nav-link <?= $active === 'categories'   ? 'active' : '' ?>"><span>🏷️</span> Catégories</a>
+            <a href="/bibliotheque" class="nav-link <?= $active === 'bibliotheque' ? 'active' : '' ?>"><span>🎞️</span> Ma bibliotheque</a>
+            <a href="/categories"   class="nav-link <?= $active === 'categories'   ? 'active' : '' ?>"><span>🏷️</span> Categories</a>
             <a href="/corbeille"    class="nav-link <?= $active === 'corbeille'    ? 'active' : '' ?>"><span>🗑️</span> Corbeille</a>
 
             <div class="nav-section">Compte</div>
             <a href="/profil"      class="nav-link <?= $active === 'profil'     ? 'active' : '' ?>"><span>👤</span> Profil</a>
-            <a href="/parametres"  class="nav-link <?= $active === 'parametres' ? 'active' : '' ?>"><span>⚙️</span> Paramètres</a>
+            <a href="/parametres"  class="nav-link <?= $active === 'parametres' ? 'active' : '' ?>"><span>⚙️</span> Parametres</a>
 
             <?php if ($role === 'ADMIN'): ?>
                 <div class="nav-section">Administration</div>
@@ -56,7 +56,7 @@ $user_init = strtoupper(substr($user['prenom'] ?? 'U', 0, 1) . substr($user['nom
                 </div>
             </div>
             <form method="post" action="/deconnexion">
-                <button type="submit" class="btn btn-secondary btn-block">Déconnexion</button>
+                <button type="submit" class="btn btn-secondary btn-block">Deconnexion</button>
             </form>
         </div>
     </aside>

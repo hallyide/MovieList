@@ -85,7 +85,17 @@ if (Debugger::$showBar === true && php_sapi_name() !== 'cli') {
 // SQLite Example:
 // $dsn = 'sqlite:' . $config['database']['file_path'];
 
-$dsn = 'mysql:host=' . $config['database']['host'] . ';port=' . ($config['database']['port'] ?? '3306') . ';dbname=' . $config['database']['dbname'] . ';charset=utf8mb4';
+if (!is_array($config) || !isset($config['database']) || !is_array($config['database'])) {
+    Flight::halt(500, 'Invalid config.php: expected array with key "database".');
+}
+
+$databaseConfig = $config['database'];
+
+if (!isset($databaseConfig['host'], $databaseConfig['dbname'])) {
+    Flight::halt(500, 'Invalid database config: "host" and "dbname" are required.');
+}
+
+$dsn = 'mysql:host=' . $databaseConfig['host'] . ';port=' . ($databaseConfig['port'] ?? '3306') . ';dbname=' . $databaseConfig['dbname'] . ';charset=utf8mb4';
 
 // Register Flight::db() service
 // In development, use PdoQueryCapture to log queries; in production, use PdoWrapper for performance.
@@ -106,8 +116,8 @@ Flight::map('db', function () use ($dsn, $config) {
     if ($pdo === null) {
         $pdo = new PDO(
             $dsn,
-            $config['database']['user'],
-            $config['database']['password'],
+			$config['database']['user'] ?? null,
+			$config['database']['password'] ?? null,
             [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

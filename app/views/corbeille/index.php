@@ -12,7 +12,7 @@ include __DIR__ . '/../layout/header.php';
 <div class="page-head">
     <div>
         <h1>Corbeille</h1>
-        <p class="muted"><?= count($supprimes) ?> éléments supprimés</p>
+        <p class="muted"><?= count($supprimes) ?> elements supprimes</p>
     </div>
 </div>
 
@@ -27,7 +27,7 @@ include __DIR__ . '/../layout/header.php';
     <div class="empty">
         <div class="empty-icon">🗑️</div>
         <h3>La corbeille est vide</h3>
-        <p class="muted">Les films et séries que tu supprimes apparaîtront ici.</p>
+        <p class="muted">Les films et series que tu supprimes apparaîtront ici.</p>
     </div>
 <?php else: ?>
     <div class="card card-flush">
@@ -37,8 +37,8 @@ include __DIR__ . '/../layout/header.php';
                     <tr>
                         <th>Titre</th>
                         <th>Type</th>
-                        <th>Catégorie</th>
-                        <th>Supprimé le</th>
+                        <th>Categorie</th>
+                        <th>Supprime le</th>
                         <th class="text-right">Actions</th>
                     </tr>
                 </thead>
@@ -57,25 +57,25 @@ include __DIR__ . '/../layout/header.php';
                             </div>
                         </td>
                         <td><?= e($LABELS_TYPE[$f['type']] ?? $f['type']) ?></td>
-                        <td><?= e($f['categorie'] ?? 'Sans catégorie') ?></td>
+                        <td><?= e($f['categorie'] ?? 'Sans categorie') ?></td>
                         <td><?= e($f['date_suppression'] ?? '') ?></td>
                         <td class="text-right">
                             <div class="actions">
                                 <form method="post" action="/corbeille/<?= (int)$f['id'] ?>/restaurer" class="inline">
                                     <button type="submit" class="btn btn-success btn-sm">Restaurer</button>
                                 </form>
-                                <button type="button" class="btn btn-danger btn-sm" data-dialog="dialog-definitif-<?= (int)$f['id'] ?>">Supprimer définitivement</button>
+                                <button type="button" class="btn btn-danger btn-sm" data-dialog="dialog-definitif-<?= (int)$f['id'] ?>">Supprimer definitivement</button>
                             </div>
                         </td>
                     </tr>
 
                     <dialog id="dialog-definitif-<?= (int)$f['id'] ?>" class="modal">
                         <form method="post" action="/corbeille/<?= (int)$f['id'] ?>/supprimer-definitivement">
-                            <h3>Supprimer définitivement ?</h3>
-                            <p class="muted">Cette action est irréversible. Le film sera effacé pour toujours.</p>
+                            <h3>Supprimer definitivement ?</h3>
+                            <p class="muted">Cette action est irreversible. Le film sera efface pour toujours.</p>
                             <div class="modal-actions">
                                 <button type="button" class="btn btn-secondary" data-close>Annuler</button>
-                                <button type="submit" class="btn btn-danger">Supprimer définitivement</button>
+                                <button type="submit" class="btn btn-danger">Supprimer definitivement</button>
                             </div>
                         </form>
                     </dialog>

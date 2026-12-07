@@ -235,6 +235,7 @@ class AuthController
     public function logout(): void
     {
         SessionHelper::destroy();
+        SessionHelper::init();
         FlashHelper::set('info', 'Vous avez été déconnecté.');
         $this->app->redirect('/login');
     }

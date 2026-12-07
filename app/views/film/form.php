@@ -23,7 +23,7 @@ include __DIR__ . '/../layout/header.php';
     <div>
         <a href="/bibliotheque" class="link small">← Retour</a>
         <h1><?= e($titre) ?></h1>
-        <p class="muted">Les champs marqués d'un <span class="required">*</span> sont obligatoires.</p>
+        <p class="muted">Les champs marques d'un <span class="required">*</span> sont obligatoires.</p>
     </div>
 </div>
 
@@ -43,7 +43,7 @@ include __DIR__ . '/../layout/header.php';
 
     <div class="form-group">
         <label for="description">Description</label>
-        <textarea id="description" name="description" rows="5" placeholder="Résumé du film ou de la série…"><?= e($filmData['description'] ?? '') ?></textarea>
+        <textarea id="description" name="description" rows="5" placeholder="Resume du film ou de la serie…"><?= e($filmData['description'] ?? '') ?></textarea>
     </div>
 
     <div class="form-group">
@@ -54,7 +54,7 @@ include __DIR__ . '/../layout/header.php';
 
     <div class="form-grid form-grid-3">
         <div class="form-group">
-            <label for="annee">Année de sortie <span class="required">*</span></label>
+            <label for="annee">Annee de sortie <span class="required">*</span></label>
             <input type="number" id="annee" name="annee" min="1888" max="2100" value="<?= e($filmData['annee'] ?? '') ?>" placeholder="2024" required>
         </div>
 
@@ -62,12 +62,12 @@ include __DIR__ . '/../layout/header.php';
             <label for="type">Type <span class="required">*</span></label>
             <select id="type" name="type" required>
                 <option value="FILM"  <?= ($filmData['type'] ?? 'FILM') === 'FILM'  ? 'selected' : '' ?>>Film</option>
-                <option value="SERIE" <?= ($filmData['type'] ?? 'FILM') === 'SERIE' ? 'selected' : '' ?>>Série</option>
+                <option value="SERIE" <?= ($filmData['type'] ?? 'FILM') === 'SERIE' ? 'selected' : '' ?>>Serie</option>
             </select>
         </div>
 
         <div class="form-group">
-            <label for="categorie">Catégorie</label>
+            <label for="categorie">Categorie</label>
             <select id="categorie" name="categorie">
                 <option value="">Aucune</option>
                 <?php foreach ($categories as $c): ?>

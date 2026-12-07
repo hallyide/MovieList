@@ -119,8 +119,9 @@ class FilmController
         $this->app->redirect('/film/' . $id);
     }
 
-    public function show(int $id): void
+    public function show(int|string $id): void
     {
+        $id = (int)$id;
         $user = $this->ensureAuth();
         if (!$user) return;
 
@@ -139,8 +140,9 @@ class FilmController
         ]);
     }
 
-    public function edit(int $id): void
+    public function edit(int|string $id): void
     {
+        $id = (int)$id;
         $user = $this->ensureAuth();
         if (!$user) return;
 
@@ -158,8 +160,9 @@ class FilmController
         ]);
     }
 
-    public function update(int $id): void
+    public function update(int|string $id): void
     {
+        $id = (int)$id;
         $user = $this->ensureAuth();
         if (!$user) return;
 
@@ -191,8 +194,9 @@ class FilmController
         $this->app->redirect('/film/' . $id);
     }
 
-    public function delete(int $id): void
+    public function delete(int|string $id): void
     {
+        $id = (int)$id;
         $user = $this->ensureAuth();
         if (!$user) return;
 

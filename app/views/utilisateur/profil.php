@@ -11,7 +11,7 @@ $u = $utilisateur ?? [];
 <div class="page-head">
     <div>
         <h1>Mon profil</h1>
-        <p class="muted">Gère tes informations personnelles et ta sécurité.</p>
+        <p class="muted">Gere tes informations personnelles et ta securite.</p>
     </div>
 </div>
 
@@ -33,7 +33,7 @@ $u = $utilisateur ?? [];
                     <input type="text" id="nom" name="nom" value="<?= e($u['nom'] ?? '') ?>" required>
                 </div>
                 <div class="form-group">
-                    <label for="prenom">Prénom</label>
+                    <label for="prenom">Prenom</label>
                     <input type="text" id="prenom" name="prenom" value="<?= e($u['prenom'] ?? '') ?>" required>
                 </div>
             </div>

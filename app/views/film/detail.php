@@ -1,5 +1,5 @@
 <?php
-$titre  = 'Détail du film';
+$titre  = 'Detail du film';
 $active = 'bibliotheque';
 
 use app\helpers\FlashHelper;
@@ -12,7 +12,7 @@ include __DIR__ . '/../layout/header.php';
 
 <div class="page-head">
     <div>
-        <a href="/bibliotheque" class="link small">← Retour à la bibliothèque</a>
+        <a href="/bibliotheque" class="link small">← Retour à la bibliotheque</a>
     </div>
 </div>
 
@@ -27,8 +27,8 @@ include __DIR__ . '/../layout/header.php';
     <div class="empty">
         <div class="empty-icon">🔎</div>
         <h3>Film introuvable</h3>
-        <p class="muted">Ce film n'existe pas ou a été supprimé.</p>
-        <a href="/bibliotheque" class="btn btn-primary">Retour à la bibliothèque</a>
+        <p class="muted">Ce film n'existe pas ou a ete supprime.</p>
+        <a href="/bibliotheque" class="btn btn-primary">Retour à la bibliotheque</a>
     </div>
 <?php else: ?>
     <article class="detail">
@@ -44,7 +44,7 @@ include __DIR__ . '/../layout/header.php';
                     <h1><?= e($film['titre']) ?></h1>
                     <div class="detail-tags">
                         <span class="badge badge-muted"><?= e($LABELS_TYPE[$film['type']] ?? $film['type']) ?></span>
-                        <span class="badge badge-muted"><?= e($film['categorie'] ?? 'Sans catégorie') ?></span>
+                        <span class="badge badge-muted"><?= e($film['categorie'] ?? 'Sans categorie') ?></span>
                         <span class="badge <?= e($LABELS_STATUT[$film['statut']]['classe'] ?? 'badge-muted') ?>"><?= e($LABELS_STATUT[$film['statut']]['label'] ?? $film['statut']) ?></span>
                     </div>
                 </div>
@@ -60,10 +60,10 @@ include __DIR__ . '/../layout/header.php';
             <p class="detail-desc"><?= e($film['description'] ?? 'Aucune description.') ?></p>
 
             <dl class="meta-list meta-grid">
-                <div><dt>Année de sortie</dt><dd><?= e($film['annee'] ?? '-') ?></dd></div>
+                <div><dt>Annee de sortie</dt><dd><?= e($film['annee'] ?? '-') ?></dd></div>
                 <div><dt>Type</dt><dd><?= e($LABELS_TYPE[$film['type']] ?? $film['type']) ?></dd></div>
-                <div><dt>Catégorie</dt><dd><?= e($film['categorie'] ?? 'Sans catégorie') ?></dd></div>
-                <div><dt>Ajouté le</dt><dd><?= e($film['date_creation'] ?? '') ?></dd></div>
+                <div><dt>Categorie</dt><dd><?= e($film['categorie'] ?? 'Sans categorie') ?></dd></div>
+                <div><dt>Ajoute le</dt><dd><?= e($film['date_creation'] ?? '') ?></dd></div>
             </dl>
 
             <div class="form-actions">
@@ -77,7 +77,7 @@ include __DIR__ . '/../layout/header.php';
     <dialog id="dialog-supprimer" class="modal">
         <form method="post" action="/film/<?= (int)$film['id'] ?>/supprimer">
             <h3>Supprimer « <?= e($film['titre']) ?> » ?</h3>
-            <p class="muted">Il sera déplacé dans la corbeille. Tu pourras le restaurer à tout moment.</p>
+            <p class="muted">Il sera deplace dans la corbeille. Tu pourras le restaurer à tout moment.</p>
             <div class="modal-actions">
                 <button type="button" class="btn btn-secondary" data-close>Annuler</button>
                 <button type="submit" class="btn btn-danger">Supprimer</button>

@@ -1,39 +1,34 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Menu mobile
-    const sidebar = document.getElementById('sidebar');
-    document.querySelectorAll('[data-toggle-menu]').forEach(btn =>
-        btn.addEventListener('click', () => sidebar && sidebar.classList.toggle('open'))
-    );
+﻿(() => {
+	const root = document.documentElement;
+	const savedTheme = window.localStorage.getItem('cosmetigest-theme');
 
-    // Ouverture des fenêtres de confirmation
-    document.querySelectorAll('[data-dialog]').forEach(btn =>
-        btn.addEventListener('click', () => {
-            const dialog = document.getElementById(btn.dataset.dialog);
-            if (dialog) dialog.showModal();
-        })
-    );
+	if (savedTheme === 'dark') {
+		root.setAttribute('data-theme', 'dark');
+	}
 
-    // Fermeture des fenêtres de confirmation
-    document.querySelectorAll('dialog [data-close]').forEach(btn =>
-        btn.addEventListener('click', () => btn.closest('dialog').close())
-    );
-    document.querySelectorAll('dialog').forEach(dialog =>
-        dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); })
-    );
+	document.addEventListener('click', (event) => {
+		const toggle = event.target.closest('[data-theme-toggle]');
+		if (!toggle) {
+			return;
+		}
 
-    // Fermeture des alertes
-    document.querySelectorAll('[data-dismiss]').forEach(btn =>
-        btn.addEventListener('click', () => btn.closest('.alert').remove())
-    );
+		const isDark = root.getAttribute('data-theme') === 'dark';
+		if (isDark) {
+			root.removeAttribute('data-theme');
+			window.localStorage.setItem('cosmetigest-theme', 'light');
+		} else {
+			root.setAttribute('data-theme', 'dark');
+			window.localStorage.setItem('cosmetigest-theme', 'dark');
+		}
+	});
 
-    // Indicateur de chargement sur les formulaires
-    document.querySelectorAll('form[data-loading]').forEach(form =>
-        form.addEventListener('submit', () => {
-            const btn = form.querySelector('button[type="submit"]');
-            if (btn) {
-                btn.classList.add('loading');
-                setTimeout(() => (btn.disabled = true), 0); // laisse partir le formulaire
-            }
-        })
-    );
-});
+	document.querySelectorAll('form[data-loading]').forEach((form) => {
+		form.addEventListener('submit', () => {
+			form.classList.add('is-loading');
+			const submit = form.querySelector('button[type="submit"]');
+			if (submit) {
+				submit.disabled = true;
+			}
+		});
+	});
+})();

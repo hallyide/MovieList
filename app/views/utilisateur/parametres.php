@@ -1,5 +1,5 @@
 <?php
-$titre  = 'Paramètres';
+$titre  = 'Parametres';
 $active = 'parametres';
 include __DIR__ . '/../layout/header.php';
 
@@ -10,8 +10,8 @@ $p = $parametres ?? ['langue' => 'fr', 'notifications' => 1];
 ?>
 <div class="page-head">
     <div>
-        <h1>Paramètres</h1>
-        <p class="muted">Personnalise ton expérience MovieList.</p>
+        <h1>Parametres</h1>
+        <p class="muted">Personnalise ton experience MovieList.</p>
     </div>
 </div>
 
@@ -47,7 +47,7 @@ $p = $parametres ?? ['langue' => 'fr', 'notifications' => 1];
 
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">
-                <span class="spinner"></span><span class="btn-label">Enregistrer les préférences</span>
+                <span class="spinner"></span><span class="btn-label">Enregistrer les preferences</span>
             </button>
         </div>
     </form>

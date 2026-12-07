@@ -19,7 +19,7 @@ $token = $_GET['token'] ?? '';
 
     <div class="form-group">
         <label for="mot_de_passe">Nouveau mot de passe</label>
-        <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="8 caractères minimum" required>
+        <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="8 caracteres minimum" required>
     </div>
 
     <div class="form-group">
@@ -28,7 +28,7 @@ $token = $_GET['token'] ?? '';
     </div>
 
     <button type="submit" class="btn btn-primary btn-block">
-        <span class="spinner"></span><span class="btn-label">Réinitialiser</span>
+        <span class="spinner"></span><span class="btn-label">Reinitialiser</span>
     </button>
 </form>
 

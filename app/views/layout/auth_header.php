@@ -17,10 +17,10 @@ $titre = $titre ?? 'MovieList';
             <span class="brand-logo">🎬</span>
             <span class="brand-name">Movie<strong>List</strong></span>
         </a>
-        <h2>Ta bibliothèque de films et séries, au même endroit.</h2>
-        <p>Ajoute, organise et suis ton état de visionnage simplement.</p>
+        <h2>Ta bibliotheque de films et series, au meme endroit.</h2>
+        <p>Ajoute, organise et suis ton etat de visionnage simplement.</p>
         <ul class="hero-list">
-            <li>✔ Organise par catégories</li>
+            <li>✔ Organise par categories</li>
             <li>✔ Suis ce que tu regardes</li>
             <li>✔ Consulte tes statistiques</li>
         </ul>

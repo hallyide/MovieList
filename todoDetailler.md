@@ -1,4 +1,5 @@
 # TODO – MOVIELIST
+
 ## Finalisation du backend avec FlightPHP et MySQL
 
 ## OBJECTIF GENERAL
@@ -14,6 +15,7 @@ Le travail restant consiste à développer toute la logique backend nécessaire 
 - Sessions PHP
 
 IMPORTANT :
+
 - Ne pas recréer les pages.
 - Ne pas modifier inutilement le design existant.
 - Ne pas remplacer les interfaces déjà réalisées.
@@ -29,6 +31,7 @@ IMPORTANT :
 # 0. PREPARATION DU BACKEND
 
 ## Objectif
+
 Préparer une architecture backend claire avant de développer les fonctionnalités.
 
 ### Tâches
@@ -83,10 +86,10 @@ Cette architecture est indicative. Conserver les dossiers et conventions déjà 
 
 ## Pages concernées
 
-- [ ] Page Connexion (`/login`)
-- [ ] Page Inscription (`/inscription`)
-- [ ] Page Mot de passe oublié (`/mot-de-passe-oublie`)
-- [ ] Page Réinitialisation du mot de passe (`/reinitialiser-mot-de-passe`)
+- [X] Page Connexion (`/login`)
+- [X] Page Inscription (`/inscription`)
+- [X] Page Mot de passe oublié (`/mot-de-passe-oublie`)
+- [X] Page Réinitialisation du mot de passe (`/reinitialiser-mot-de-passe`)
 
 ## 1.1. Inscription
 
@@ -94,20 +97,20 @@ Fichier concerné : page Inscription.
 
 Backend à développer :
 
-- [ ] Récupérer le nom.
-- [ ] Récupérer le prénom.
-- [ ] Récupérer l'adresse e-mail.
-- [ ] Récupérer le mot de passe.
-- [ ] Vérifier que les champs obligatoires sont remplis.
-- [ ] Vérifier le format de l'adresse e-mail.
-- [ ] Vérifier que l'adresse e-mail n'existe pas déjà.
-- [ ] Vérifier la confirmation du mot de passe si ce champ existe.
-- [ ] Hasher le mot de passe avec `password_hash()`.
-- [ ] Insérer l'utilisateur dans UTILISATEUR.
-- [ ] Créer automatiquement ses paramètres dans PARAMETRE.
+- [X] Récupérer le nom.
+- [X] Récupérer le prénom.
+- [X] Récupérer l'adresse e-mail.
+- [X] Récupérer le mot de passe.
+- [X] Vérifier que les champs obligatoires sont remplis.
+- [X] Vérifier le format de l'adresse e-mail.
+- [X] Vérifier que l'adresse e-mail n'existe pas déjà.
+- [X] Vérifier la confirmation du mot de passe si ce champ existe.
+- [X] Hasher le mot de passe avec `password_hash()`.
+- [X] Insérer l'utilisateur dans UTILISATEUR.
+- [X] Créer automatiquement ses paramètres dans PARAMETRE.
 - [ ] Connecter automatiquement l'utilisateur après inscription si le fonctionnement prévu le demande.
-- [ ] Rediriger vers la page Dashboard.
-- [ ] Afficher un message de succès ou d'erreur.
+- [X] Rediriger vers la page Dashboard.
+- [X] Afficher un message de succès ou d'erreur.
 
 ## 1.2. Connexion
 
@@ -115,16 +118,16 @@ Fichier concerné : page Connexion.
 
 Backend à développer :
 
-- [ ] Récupérer l'adresse e-mail et le mot de passe.
+- [X] Récupérer l'adresse e-mail et le mot de passe.
 - [ ] Rechercher l'utilisateur par e-mail.
 - [ ] Vérifier le mot de passe avec `password_verify()`.
-- [ ] Vérifier que le compte est actif.
-- [ ] Créer la session utilisateur.
-- [ ] Régénérer l'identifiant de session après connexion.
-- [ ] Enregistrer dans la session l'identifiant, le nom, le prénom et le rôle.
-- [ ] Rediriger l'administrateur vers son espace.
+- [X] Vérifier que le compte est actif.
+- [X] Créer la session utilisateur.
+- [X] Régénérer l'identifiant de session après connexion.
+- [X] Enregistrer dans la session l'identifiant, le nom, le prénom et le rôle.
+- [X] Rediriger l'administrateur vers son espace.
 - [ ] Rediriger l'utilisateur normal vers son Dashboard.
-- [ ] Afficher un message si la connexion échoue.
+- [X] Afficher un message si la connexion échoue.
 
 ## 1.3. Déconnexion
 
@@ -132,27 +135,28 @@ Route concernée : `/deconnexion`.
 
 Backend à développer :
 
-- [ ] Détruire la session.
-- [ ] Supprimer les données de session.
-- [ ] Détruire le cookie de session si nécessaire.
-- [ ] Rediriger vers la page Connexion.
+- [X] Détruire la session.
+- [X] Supprimer les données de session.
+- [X] Détruire le cookie de session si nécessaire.
+- [X] Rediriger vers la page Connexion.
 
 La déconnexion doit être effectuée avec une requête POST.
 
 ## 1.4. Mot de passe oublié
 
 Pages concernées :
+
 - Mot de passe oublié.
 - Réinitialisation du mot de passe.
 
 Backend à développer :
 
-- [ ] Recevoir l'adresse e-mail.
-- [ ] Vérifier si un compte correspond.
+- [X] Recevoir l'adresse e-mail.
+- [X] Vérifier si un compte correspond.
 - [ ] Prévoir un mécanisme sécurisé de réinitialisation avec un jeton temporaire.
 - [ ] Vérifier l'expiration du jeton.
-- [ ] Autoriser la définition d'un nouveau mot de passe.
-- [ ] Hasher le nouveau mot de passe.
+- [X] Autoriser la définition d'un nouveau mot de passe.
+- [X] Hasher le nouveau mot de passe.
 - [ ] Invalider le jeton après utilisation.
 
 Si l'envoi d'e-mails n'est pas encore configuré, préparer le fonctionnement sans prétendre qu'un e-mail a été envoyé.
@@ -163,29 +167,29 @@ Si l'envoi d'e-mails n'est pas encore configuré, préparer le fonctionnement sa
 
 ## Pages concernées
 
-- [ ] Toutes les pages accessibles après connexion.
-- [ ] Dashboard administrateur.
-- [ ] Gestion des utilisateurs.
-- [ ] Profil.
-- [ ] Bibliothèque.
-- [ ] Détail d'un film.
-- [ ] Formulaires d'ajout et de modification.
-- [ ] Catégories.
+- [X] Toutes les pages accessibles après connexion.
+- [X] Dashboard administrateur.
+- [X] Gestion des utilisateurs.
+- [X] Profil.
+- [X] Bibliothèque.
+- [X] Détail d'un film.
+- [X] Formulaires d'ajout et de modification.
+- [X] Catégories.
 - [ ] Corbeille.
 
 ## Tâches
 
-- [ ] Vérifier qu'un utilisateur est connecté avant d'accéder aux pages privées.
+- [X] Vérifier qu'un utilisateur est connecté avant d'accéder aux pages privées.
 - [ ] Empêcher un visiteur d'accéder au Dashboard.
-- [ ] Empêcher un utilisateur connecté d'accéder aux pages de connexion et d'inscription si cela est prévu.
-- [ ] Vérifier le rôle ADMIN pour les routes administrateur.
-- [ ] Empêcher un utilisateur normal d'accéder à la gestion des utilisateurs.
-- [ ] Vérifier que chaque film appartient à l'utilisateur connecté.
-- [ ] Vérifier la propriété d'un film avant modification.
+- [X] Empêcher un utilisateur connecté d'accéder aux pages de connexion et d'inscription si cela est prévu.
+- [X] Vérifier le rôle ADMIN pour les routes administrateur.
+- [X] Empêcher un utilisateur normal d'accéder à la gestion des utilisateurs.
+- [X] Vérifier que chaque film appartient à l'utilisateur connecté.
+- [X] Vérifier la propriété d'un film avant modification.
 - [ ] Vérifier la propriété d'un film avant suppression.
 - [ ] Vérifier la propriété d'un film avant restauration.
 - [ ] Ne jamais faire confiance à un identifiant utilisateur envoyé par le formulaire.
-- [ ] Récupérer l'identifiant utilisateur depuis la session.
+- [X] Récupérer l'identifiant utilisateur depuis la session.
 
 Règle importante :
 
@@ -197,25 +201,25 @@ Un utilisateur ne doit jamais pouvoir consulter, modifier ou supprimer le film d
 
 ## Pages concernées
 
-- [ ] Accueil (`/`)
-- [ ] Dashboard (`/dashboard`)
-- [ ] Bibliothèque (`/bibliotheque`)
-- [ ] Détail d'un film (`/film/@id`)
-- [ ] Pages de connexion et inscription.
-- [ ] Pages administrateur.
-- [ ] Page 404.
+- [X] Accueil (`/`)
+- [X] Dashboard (`/dashboard`)
+- [X] Bibliothèque (`/bibliotheque`)
+- [X] Détail d'un film (`/film/@id`)
+- [X] Pages de connexion et inscription.
+- [X] Pages administrateur.
+- [X] Page 404.
 
 ## Tâches
 
 - [ ] Faire fonctionner toutes les routes existantes.
 - [ ] Vérifier que chaque lien mène vers une page existante.
-- [ ] Rediriger `/` vers le Dashboard si l'utilisateur est connecté.
-- [ ] Rediriger `/` vers la connexion si l'utilisateur n'est pas connecté.
+- [X] Rediriger `/` vers le Dashboard si l'utilisateur est connecté.
+- [X] Rediriger `/` vers la connexion si l'utilisateur n'est pas connecté.
 - [ ] Adapter les redirections selon le rôle.
 - [ ] Afficher un menu adapté à l'administrateur ou à l'utilisateur.
-- [ ] Conserver les filtres et recherches lors des retours vers la bibliothèque.
-- [ ] Gérer les identifiants inexistants.
-- [ ] Afficher la page 404 pour les routes inconnues.
+- [X] Conserver les filtres et recherches lors des retours vers la bibliothèque.
+- [X] Gérer les identifiants inexistants.
+- [X] Afficher la page 404 pour les routes inconnues.
 
 ---
 
@@ -223,35 +227,35 @@ Un utilisateur ne doit jamais pouvoir consulter, modifier ou supprimer le film d
 
 ## Pages concernées
 
-- [ ] Bibliothèque (`/bibliotheque`)
-- [ ] Liste des catégories (`/categories`)
-- [ ] Liste des utilisateurs (`/admin/utilisateurs`)
+- [X] Bibliothèque (`/bibliotheque`)
+- [X] Liste des catégories (`/categories`)
+- [X] Liste des utilisateurs (`/admin/utilisateurs`)
 - [ ] Corbeille (`/corbeille`)
 
 ## 4.1. Bibliothèque
 
 Backend à développer :
 
-- [ ] Récupérer les films de l'utilisateur connecté.
+- [X] Récupérer les films de l'utilisateur connecté.
 - [ ] Exclure les films supprimés.
-- [ ] Afficher les films et les séries.
-- [ ] Récupérer le nom de la catégorie associée.
-- [ ] Ajouter une recherche par titre.
-- [ ] Ajouter un filtre par type FILM ou SERIE.
-- [ ] Ajouter un filtre par statut.
-- [ ] Ajouter un filtre par catégorie.
-- [ ] Ajouter un tri par titre, année ou date d'ajout.
-- [ ] Ajouter une pagination.
-- [ ] Afficher un message si aucun film n'est disponible.
+- [X] Afficher les films et les séries.
+- [X] Récupérer le nom de la catégorie associée.
+- [X] Ajouter une recherche par titre.
+- [X] Ajouter un filtre par type FILM ou SERIE.
+- [X] Ajouter un filtre par statut.
+- [X] Ajouter un filtre par catégorie.
+- [X] Ajouter un tri par titre, année ou date d'ajout.
+- [X] Ajouter une pagination.
+- [X] Afficher un message si aucun film n'est disponible.
 
 ## 4.2. Liste des catégories
 
 Backend à développer :
 
-- [ ] Récupérer toutes les catégories.
-- [ ] Afficher le nombre de films associés si l'interface le prévoit.
+- [X] Récupérer toutes les catégories.
+- [X] Afficher le nombre de films associés si l'interface le prévoit.
 - [ ] Préparer les actions de modification et suppression.
-- [ ] Gérer le cas d'une liste vide.
+- [X] Gérer le cas d'une liste vide.
 
 ## 4.3. Liste des utilisateurs
 
@@ -259,14 +263,14 @@ Page concernée : `/admin/utilisateurs`.
 
 Backend à développer :
 
-- [ ] Vérifier le rôle ADMIN.
-- [ ] Récupérer les utilisateurs.
-- [ ] Afficher leur nom et prénom.
-- [ ] Afficher leur e-mail.
-- [ ] Afficher leur rôle.
-- [ ] Afficher leur état actif ou désactivé.
-- [ ] Ajouter une recherche.
-- [ ] Ajouter une pagination si nécessaire.
+- [X] Vérifier le rôle ADMIN.
+- [X] Récupérer les utilisateurs.
+- [X] Afficher leur nom et prénom.
+- [X] Afficher leur e-mail.
+- [X] Afficher leur rôle.
+- [X] Afficher leur état actif ou désactivé.
+- [X] Ajouter une recherche.
+- [X] Ajouter une pagination si nécessaire.
 
 ## 4.4. Corbeille
 
@@ -283,26 +287,26 @@ Backend à développer :
 
 ## Pages concernées
 
-- [ ] Détail d'un film (`/film/@id`).
-- [ ] Détail d'un utilisateur (`/admin/utilisateurs/@id`).
+- [X] Détail d'un film (`/film/@id`).
+- [X] Détail d'un utilisateur (`/admin/utilisateurs/@id`).
 
 ## 5.1. Détail d'un film
 
 Backend à développer :
 
-- [ ] Récupérer le film à partir de son identifiant.
-- [ ] Vérifier qu'il appartient à l'utilisateur connecté.
-- [ ] Récupérer son titre.
-- [ ] Récupérer sa description.
-- [ ] Récupérer son image.
-- [ ] Récupérer son année.
-- [ ] Récupérer son type.
-- [ ] Récupérer son statut.
-- [ ] Récupérer sa note.
-- [ ] Récupérer sa catégorie.
-- [ ] Afficher les informations dans la page existante.
+- [X] Récupérer le film à partir de son identifiant.
+- [X] Vérifier qu'il appartient à l'utilisateur connecté.
+- [X] Récupérer son titre.
+- [X] Récupérer sa description.
+- [X] Récupérer son image.
+- [X] Récupérer son année.
+- [X] Récupérer son type.
+- [X] Récupérer son statut.
+- [X] Récupérer sa note.
+- [X] Récupérer sa catégorie.
+- [X] Afficher les informations dans la page existante.
 - [ ] Préparer les actions Modifier et Supprimer.
-- [ ] Afficher une erreur si le film n'existe pas.
+- [X] Afficher une erreur si le film n'existe pas.
 
 ## 5.2. Détail d'un utilisateur
 
@@ -310,11 +314,11 @@ Page concernée : `/admin/utilisateurs/@id`.
 
 Backend à développer :
 
-- [ ] Vérifier que l'utilisateur connecté est ADMIN.
-- [ ] Récupérer les informations de l'utilisateur sélectionné.
-- [ ] Afficher ses informations principales.
-- [ ] Afficher son rôle.
-- [ ] Afficher son état.
+- [X] Vérifier que l'utilisateur connecté est ADMIN.
+- [X] Récupérer les informations de l'utilisateur sélectionné.
+- [X] Afficher ses informations principales.
+- [X] Afficher son rôle.
+- [X] Afficher son état.
 - [ ] Préparer les actions Désactiver et Réactiver.
 
 ---
@@ -323,31 +327,31 @@ Backend à développer :
 
 ## Pages concernées
 
-- [ ] Ajout d'un film (`/film/ajouter`).
-- [ ] Modification d'un film (`/film/@id/modifier`).
-- [ ] Ajout d'une catégorie (`/categories/ajouter`).
+- [X] Ajout d'un film (`/film/ajouter`).
+- [X] Modification d'un film (`/film/@id/modifier`).
+- [X] Ajout d'une catégorie (`/categories/ajouter`).
 - [ ] Modification d'une catégorie.
-- [ ] Profil (`/profil`).
-- [ ] Changement de mot de passe.
-- [ ] Paramètres (`/parametres`).
+- [X] Profil (`/profil`).
+- [X] Changement de mot de passe.
+- [X] Paramètres (`/parametres`).
 
 ## 6.1. Ajout d'un film
 
 Backend à développer :
 
-- [ ] Récupérer les catégories depuis la base.
-- [ ] Remplir le menu déroulant des catégories.
-- [ ] Récupérer les champs du formulaire.
-- [ ] Vérifier le titre.
-- [ ] Vérifier l'année si elle est renseignée.
-- [ ] Vérifier la note entre 0 et 10.
-- [ ] Vérifier le type FILM ou SERIE.
-- [ ] Vérifier le statut.
-- [ ] Vérifier que la catégorie existe.
-- [ ] Associer automatiquement le film à l'utilisateur connecté.
-- [ ] Insérer le film dans FILM.
-- [ ] Rediriger vers la bibliothèque ou le détail.
-- [ ] Afficher un message de confirmation.
+- [X] Récupérer les catégories depuis la base.
+- [X] Remplir le menu déroulant des catégories.
+- [X] Récupérer les champs du formulaire.
+- [X] Vérifier le titre.
+- [X] Vérifier l'année si elle est renseignée.
+- [X] Vérifier la note entre 0 et 10.
+- [X] Vérifier le type FILM ou SERIE.
+- [X] Vérifier le statut.
+- [X] Vérifier que la catégorie existe.
+- [X] Associer automatiquement le film à l'utilisateur connecté.
+- [X] Insérer le film dans FILM.
+- [X] Rediriger vers la bibliothèque ou le détail.
+- [X] Afficher un message de confirmation.
 
 Pour l'image, gérer l'upload uniquement si le formulaire existant propose cette fonctionnalité. Vérifier le type et la taille du fichier.
 
@@ -355,23 +359,23 @@ Pour l'image, gérer l'upload uniquement si le formulaire existant propose cette
 
 Backend à développer :
 
-- [ ] Récupérer le film.
-- [ ] Vérifier son propriétaire.
-- [ ] Préremplir les champs du formulaire.
-- [ ] Récupérer les catégories.
-- [ ] Valider les nouvelles données.
-- [ ] Mettre à jour le film.
-- [ ] Afficher un message de confirmation.
+- [X] Récupérer le film.
+- [X] Vérifier son propriétaire.
+- [X] Préremplir les champs du formulaire.
+- [X] Récupérer les catégories.
+- [X] Valider les nouvelles données.
+- [X] Mettre à jour le film.
+- [X] Afficher un message de confirmation.
 
 ## 6.3. Gestion des catégories
 
 Backend à développer :
 
-- [ ] Ajouter une catégorie.
-- [ ] Vérifier que son nom n'est pas vide.
-- [ ] Vérifier qu'elle n'existe pas déjà.
+- [X] Ajouter une catégorie.
+- [X] Vérifier que son nom n'est pas vide.
+- [X] Vérifier qu'elle n'existe pas déjà.
 - [ ] Modifier une catégorie.
-- [ ] Vérifier que la catégorie existe.
+- [X] Vérifier que la catégorie existe.
 - [ ] Gérer les erreurs de suppression.
 
 Les catégories sont communes à tous les utilisateurs dans la base actuelle.
@@ -382,14 +386,14 @@ Page concernée : `/profil`.
 
 Backend à développer :
 
-- [ ] Récupérer les informations de l'utilisateur connecté.
-- [ ] Préremplir le formulaire.
-- [ ] Modifier le nom.
-- [ ] Modifier le prénom.
-- [ ] Modifier l'adresse e-mail.
-- [ ] Vérifier que l'e-mail n'est pas déjà utilisé.
-- [ ] Enregistrer les modifications.
-- [ ] Ne jamais autoriser la modification du rôle depuis cette page.
+- [X] Récupérer les informations de l'utilisateur connecté.
+- [X] Préremplir le formulaire.
+- [X] Modifier le nom.
+- [X] Modifier le prénom.
+- [X] Modifier l'adresse e-mail.
+- [X] Vérifier que l'e-mail n'est pas déjà utilisé.
+- [X] Enregistrer les modifications.
+- [X] Ne jamais autoriser la modification du rôle depuis cette page.
 
 ## 6.5. Changement de mot de passe
 
@@ -435,13 +439,13 @@ Route concernée : `/film/@id/supprimer`.
 
 Backend à développer :
 
-- [ ] Vérifier que l'utilisateur est connecté.
-- [ ] Vérifier que le film lui appartient.
+- [X] Vérifier que l'utilisateur est connecté.
+- [X] Vérifier que le film lui appartient.
 - [ ] Mettre `est_supprime = TRUE`.
 - [ ] Enregistrer `date_suppression`.
 - [ ] Ne pas supprimer physiquement la ligne.
-- [ ] Rediriger vers la bibliothèque.
-- [ ] Afficher un message de confirmation.
+- [X] Rediriger vers la bibliothèque.
+- [X] Afficher un message de confirmation.
 
 ## 7.2. Restauration
 
@@ -482,8 +486,8 @@ Backend à développer :
 
 ## Pages concernées
 
-- [ ] Dashboard utilisateur (`/dashboard`).
-- [ ] Dashboard administrateur si une interface dédiée existe.
+- [X] Dashboard utilisateur (`/dashboard`).
+- [X] Dashboard administrateur si une interface dédiée existe.
 
 ## 8.1. Dashboard utilisateur
 
@@ -525,13 +529,13 @@ Ce besoin est réalisé à travers les formulaires du profil et des paramètres.
 
 ### Vérifications supplémentaires
 
-- [ ] Les informations affichées correspondent à l'utilisateur connecté.
-- [ ] Les modifications sont enregistrées en base.
-- [ ] Les paramètres sont associés au bon utilisateur.
-- [ ] Un utilisateur ne peut pas modifier les paramètres d'un autre.
-- [ ] Le rôle ne peut pas être modifié depuis le profil.
-- [ ] Le changement de mot de passe exige la vérification de l'ancien mot de passe.
-- [ ] Les préférences restent enregistrées après déconnexion.
+- [X] Les informations affichées correspondent à l'utilisateur connecté.
+- [X] Les modifications sont enregistrées en base.
+- [X] Les paramètres sont associés au bon utilisateur.
+- [X] Un utilisateur ne peut pas modifier les paramètres d'un autre.
+- [X] Le rôle ne peut pas être modifié depuis le profil.
+- [X] Le changement de mot de passe exige la vérification de l'ancien mot de passe.
+- [X] Les préférences restent enregistrées après déconnexion.
 
 ---
 
@@ -541,37 +545,37 @@ Ce besoin est réalisé à travers les formulaires du profil et des paramètres.
 
 Toutes les pages comportant une action :
 
-- [ ] Connexion.
-- [ ] Inscription.
-- [ ] Mot de passe oublié.
-- [ ] Dashboard.
-- [ ] Bibliothèque.
-- [ ] Détail d'un film.
-- [ ] Ajout et modification.
-- [ ] Catégories.
-- [ ] Corbeille.
-- [ ] Profil.
-- [ ] Paramètres.
-- [ ] Gestion des utilisateurs.
+- [X] Connexion.
+- [X] Inscription.
+- [X] Mot de passe oublié.
+- [X] Dashboard.
+- [X] Bibliothèque.
+- [X] Détail d'un film.
+- [X] Ajout et modification.
+- [X] Catégories.
+- [X] Corbeille.
+- [X] Profil.
+- [X] Paramètres.
+- [X] Gestion des utilisateurs.
 
 ## Tâches
 
-- [ ] Afficher un message après une inscription réussie.
-- [ ] Afficher un message après une connexion réussie.
-- [ ] Afficher un message en cas d'identifiants incorrects.
-- [ ] Afficher un message après ajout d'un film.
-- [ ] Afficher un message après modification.
+- [X] Afficher un message après une inscription réussie.
+- [X] Afficher un message après une connexion réussie.
+- [X] Afficher un message en cas d'identifiants incorrects.
+- [X] Afficher un message après ajout d'un film.
+- [X] Afficher un message après modification.
 - [ ] Afficher un message après suppression.
 - [ ] Afficher un message après restauration.
 - [ ] Afficher un message après suppression définitive.
-- [ ] Afficher un message après modification du profil.
-- [ ] Afficher un message après modification des paramètres.
+- [X] Afficher un message après modification du profil.
+- [X] Afficher un message après modification des paramètres.
 - [ ] Afficher un message après chaque action administrateur.
-- [ ] Afficher les erreurs de validation à proximité des champs concernés.
-- [ ] Afficher un état vide lorsque la bibliothèque ne contient aucun film.
-- [ ] Afficher un état vide lorsque la corbeille est vide.
+- [X] Afficher les erreurs de validation à proximité des champs concernés.
+- [X] Afficher un état vide lorsque la bibliothèque ne contient aucun film.
+- [X] Afficher un état vide lorsque la corbeille est vide.
 - [ ] Afficher un état de chargement si une opération le nécessite.
-- [ ] Ne jamais afficher directement les erreurs SQL ou les exceptions PHP à l'utilisateur.
+- [X] Ne jamais afficher directement les erreurs SQL ou les exceptions PHP à l'utilisateur.
 
 Utiliser des messages temporaires en session pour les redirections.
 
@@ -584,14 +588,14 @@ Les pages HTML/CSS sont déjà créées. Il faut uniquement connecter leurs él�
 
 Pour chaque page :
 
-- [ ] Remplacer les données fictives par les données provenant de MySQL.
-- [ ] Remplacer les valeurs statiques par des variables PHP.
-- [ ] Relier les formulaires aux routes POST.
-- [ ] Relier les boutons aux bonnes routes.
-- [ ] Ajouter les messages de succès et d'erreur.
-- [ ] Afficher les états vides.
-- [ ] Afficher les données selon le rôle et l'utilisateur connecté.
-- [ ] Conserver les classes CSS et la structure visuelle existantes.
+- [X] Remplacer les données fictives par les données provenant de MySQL.
+- [X] Remplacer les valeurs statiques par des variables PHP.
+- [X] Relier les formulaires aux routes POST.
+- [X] Relier les boutons aux bonnes routes.
+- [X] Ajouter les messages de succès et d'erreur.
+- [X] Afficher les états vides.
+- [X] Afficher les données selon le rôle et l'utilisateur connecté.
+- [X] Conserver les classes CSS et la structure visuelle existantes.
 
 Ne pas modifier le design sans nécessité.
 
@@ -681,21 +685,21 @@ Adapter cet exemple aux conventions et au système de chargement du projet.
 
 # 13. SECURITE ET QUALITE DU BACKEND
 
-- [ ] Utiliser PDO et les requêtes préparées.
-- [ ] Utiliser password_hash() pour enregistrer les mots de passe.
-- [ ] Utiliser password_verify() pour les connexions.
-- [ ] Ne jamais stocker les mots de passe en clair.
-- [ ] Ne jamais faire confiance aux identifiants envoyés par le navigateur.
+- [X] Utiliser PDO et les requêtes préparées.
+- [X] Utiliser password_hash() pour enregistrer les mots de passe.
+- [X] Utiliser password_verify() pour les connexions.
+- [X] Ne jamais stocker les mots de passe en clair.
+- [X] Ne jamais faire confiance aux identifiants envoyés par le navigateur.
 - [ ] Vérifier les droits côté serveur.
-- [ ] Vérifier la propriété des films.
-- [ ] Vérifier les données reçues des formulaires.
+- [X] Vérifier la propriété des films.
+- [X] Vérifier les données reçues des formulaires.
 - [ ] Protéger les formulaires contre les requêtes CSRF.
 - [ ] Échapper les données affichées dans les vues avec htmlspecialchars().
-- [ ] Ne pas afficher les erreurs SQL aux utilisateurs.
-- [ ] Utiliser des messages d'erreur compréhensibles.
-- [ ] Limiter les tentatives de connexion.
-- [ ] Vérifier les fichiers envoyés pour les images.
-- [ ] Éviter les doubles soumissions de formulaires.
+- [X] Ne pas afficher les erreurs SQL aux utilisateurs.
+- [X] Utiliser des messages d'erreur compréhensibles.
+- [X] Limiter les tentatives de connexion.
+- [X] Vérifier les fichiers envoyés pour les images.
+- [X] Éviter les doubles soumissions de formulaires.
 - [ ] Vérifier que les comptes désactivés ne peuvent plus se connecter.
 
 ---
@@ -704,62 +708,62 @@ Adapter cet exemple aux conventions et au système de chargement du projet.
 
 ## Authentification
 
-- [ ] Inscription d'un nouvel utilisateur.
-- [ ] Inscription avec un e-mail déjà utilisé.
-- [ ] Connexion avec des identifiants corrects.
-- [ ] Connexion avec un mauvais mot de passe.
-- [ ] Déconnexion.
-- [ ] Accès au Dashboard sans connexion.
-- [ ] Connexion avec un compte désactivé.
+- [X] Inscription d'un nouvel utilisateur.
+- [X] Inscription avec un e-mail déjà utilisé.
+- [X] Connexion avec des identifiants corrects.
+- [X] Connexion avec un mauvais mot de passe.
+- [X] Déconnexion.
+- [X] Accès au Dashboard sans connexion.
+- [X] Connexion avec un compte désactivé.
 
 ## Autorisation
 
-- [ ] Accès à une route administrateur avec un compte normal.
-- [ ] Tentative de modification du film d'un autre utilisateur.
-- [ ] Tentative de suppression du film d'un autre utilisateur.
-- [ ] Tentative d'accès à un profil qui ne lui appartient pas.
+- [X] Accès à une route administrateur avec un compte normal.
+- [X] Tentative de modification du film d'un autre utilisateur.
+- [X] Tentative de suppression du film d'un autre utilisateur.
+- [X] Tentative d'accès à un profil qui ne lui appartient pas.
 
 ## Films
 
-- [ ] Ajouter un film.
-- [ ] Ajouter une série.
-- [ ] Modifier un film.
-- [ ] Consulter un film.
+- [X] Ajouter un film.
+- [X] Ajouter une série.
+- [X] Modifier un film.
+- [X] Consulter un film.
 - [ ] Supprimer un film.
 - [ ] Restaurer un film.
 - [ ] Supprimer définitivement un film.
 
 ## Catégories
 
-- [ ] Ajouter une catégorie.
-- [ ] Ajouter une catégorie déjà existante.
-- [ ] Modifier une catégorie.
+- [X] Ajouter une catégorie.
+- [X] Ajouter une catégorie déjà existante.
+- [X] Modifier une catégorie.
 - [ ] Supprimer une catégorie.
 
 ## Bibliothèque
 
-- [ ] Rechercher un film.
-- [ ] Filtrer par catégorie.
-- [ ] Filtrer par type.
-- [ ] Filtrer par statut.
-- [ ] Trier les résultats.
-- [ ] Tester la pagination.
-- [ ] Vérifier l'affichage d'une liste vide.
+- [X] Rechercher un film.
+- [X] Filtrer par catégorie.
+- [X] Filtrer par type.
+- [X] Filtrer par statut.
+- [X] Trier les résultats.
+- [X] Tester la pagination.
+- [X] Vérifier l'affichage d'une liste vide.
 
 ## Profil et paramètres
 
-- [ ] Modifier le nom.
-- [ ] Modifier le prénom.
-- [ ] Modifier l'e-mail.
-- [ ] Changer le mot de passe.
+- [X] Modifier le nom.
+- [X] Modifier le prénom.
+- [X] Modifier l'e-mail.
+- [X] Changer le mot de passe.
 - [ ] Modifier la langue.
-- [ ] Modifier les notifications.
+- [X] Modifier les notifications.
 
 ## Administration
 
-- [ ] Afficher les utilisateurs.
-- [ ] Consulter un utilisateur.
-- [ ] Désactiver un utilisateur.
+- [X] Afficher les utilisateurs.
+- [X] Consulter un utilisateur.
+- [X] Désactiver un utilisateur.
 - [ ] Réactiver un utilisateur.
 - [ ] Vérifier les statistiques administrateur.
 
@@ -771,17 +775,17 @@ Adapter cet exemple aux conventions et au système de chargement du projet.
 
 Responsable des fonctionnalités liées aux comptes et à l'administration.
 
-- [ ] Authentification.
-- [ ] Inscription.
-- [ ] Connexion.
-- [ ] Déconnexion.
-- [ ] Mot de passe oublié.
+- [X] Authentification.
+- [X] Inscription.
+- [X] Connexion.
+- [X] Déconnexion.
+- [X] Mot de passe oublié.
 - [ ] Autorisation et rôles.
-- [ ] Middleware d'authentification.
-- [ ] Middleware administrateur.
-- [ ] Profil.
-- [ ] Changement de mot de passe.
-- [ ] Paramètres.
+- [X] Middleware d'authentification.
+- [X] Middleware administrateur.
+- [X] Profil.
+- [X] Changement de mot de passe.
+- [X] Paramètres.
 - [ ] Gestion des utilisateurs.
 - [ ] Désactivation et réactivation des comptes.
 
@@ -789,15 +793,15 @@ Responsable des fonctionnalités liées aux comptes et à l'administration.
 
 Responsable des fonctionnalités liées aux films et à la bibliothèque.
 
-- [ ] Connexion PDO et vérification de la base.
-- [ ] Modèle Film.
-- [ ] Modèle Catégorie.
-- [ ] Bibliothèque.
-- [ ] Recherche et filtres.
+- [X] Connexion PDO et vérification de la base.
+- [X] Modèle Film.
+- [X] Modèle Catégorie.
+- [X] Bibliothèque.
+- [X] Recherche et filtres.
 - [ ] Tri et pagination.
-- [ ] Détail d'un film.
-- [ ] Ajout d'un film.
-- [ ] Modification d'un film.
+- [X] Détail d'un film.
+- [X] Ajout d'un film.
+- [X] Modification d'un film.
 - [ ] Suppression logique.
 - [ ] Corbeille.
 - [ ] Restauration.
@@ -807,10 +811,10 @@ Responsable des fonctionnalités liées aux films et à la bibliothèque.
 
 ## TRAVAIL COMMUN
 
-- [ ] Vérifier la structure de la base.
-- [ ] Définir les conventions de nommage.
-- [ ] Connecter les routes aux contrôleurs.
-- [ ] Tester les fonctionnalités ensemble.
+- [X] Vérifier la structure de la base.
+- [X] Définir les conventions de nommage.
+- [X] Connecter les routes aux contrôleurs.
+- [X] Tester les fonctionnalités ensemble.
 - [ ] Vérifier les accès et les droits.
 - [ ] Corriger les erreurs d'intégration.
 
@@ -843,6 +847,7 @@ Le projet possède déjà ses interfaces.
 Le travail consiste à rendre chaque page réellement fonctionnelle grâce à FlightPHP et MySQL.
 
 Chaque fonctionnalité doit être reliée à :
+
 - Une route.
 - Un contrôleur.
 - Un modèle si nécessaire.

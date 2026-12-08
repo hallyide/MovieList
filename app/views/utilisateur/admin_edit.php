@@ -10,7 +10,15 @@ use app\helpers\FlashHelper;
 
 $flash = FlashHelper::get();
 ?>
-<div class="page-head">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin-edit</title>
+</head>
+<body>
+    <div class="page-head">
     <div>
         <a href="/admin/utilisateurs" class="link small">← Retour à la liste</a>
         <h1><?= e(($u['prenom'] ?? '') . ' ' . ($u['nom'] ?? '')) ?></h1>
@@ -90,3 +98,6 @@ $flash = FlashHelper::get();
 </dialog>
 
 <?php include __DIR__ . '/../layout/footer.php'; ?>
+
+</body>
+</html>

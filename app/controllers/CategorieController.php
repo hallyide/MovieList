@@ -3,6 +3,7 @@
 namespace app\controllers;
 
 use Flight;
+use app\helpers\RoleHelper;
 use app\models\CategorieModel;
 use app\models\FilmModel;
 use app\models\JournalModel;
@@ -17,6 +18,17 @@ class CategorieController extends BaseController
     private function journal(string $action, string $details): void
     {
         (new JournalModel(Flight::db()))->log($this->userId(), $action, $details);
+    }
+
+    private function canManageCategories(): bool
+    {
+        if (RoleHelper::atLeast(RoleHelper::GESTIONNAIRE)) {
+            return true;
+        }
+
+        Flight::response()->status(403);
+        Flight::render('erreur/403');
+        return false;
     }
 
     // GET /decouvrir (public, lecture seule)
@@ -61,6 +73,10 @@ class CategorieController extends BaseController
     // POST /categories/ajouter  (GESTIONNAIRE + ADMIN)
     public function store(): void
     {
+        if (!$this->canManageCategories()) {
+            return;
+        }
+
         $nom = trim((string) ($_POST['nom'] ?? ''));
 
         if ($error = $this->validateNom($nom, null)) {
@@ -83,6 +99,10 @@ class CategorieController extends BaseController
     // POST /categories/@id/modifier
     public function update(int $id): void
     {
+        if (!$this->canManageCategories()) {
+            return;
+        }
+
         $ancienne = $this->model()->findById($id);
         if (!$ancienne) {
             $this->notFound();
@@ -110,6 +130,10 @@ class CategorieController extends BaseController
     // POST /categories/@id/supprimer
     public function delete(int $id): void
     {
+        if (!$this->canManageCategories()) {
+            return;
+        }
+
         $cat = $this->model()->findById($id);
         if (!$cat) {
             $this->notFound();

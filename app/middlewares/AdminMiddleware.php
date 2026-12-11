@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace app\middlewares;
 
-use app\helpers\SessionHelper;
+use app\helpers\RoleHelper;
 use flight\Engine;
 
 class AdminMiddleware
@@ -18,14 +18,15 @@ class AdminMiddleware
 
     public function before(array $params): void
     {
-        SessionHelper::init();
-
-        if (!SessionHelper::isConnected()) {
+        $role = RoleHelper::current();
+        if ($role === 'VISITEUR') {
             $this->app->redirect('/login');
+            return;
         }
 
-        if (SessionHelper::getRole() !== 'ADMIN') {
-            $this->app->halt(403, 'Accès réservé aux administrateurs.');
+        if ($role !== RoleHelper::ADMIN) {
+            $body = $this->app->view()->fetch('erreur/403');
+            $this->app->halt(403, $body);
         }
     }
 }

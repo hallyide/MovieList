@@ -214,7 +214,7 @@ Un utilisateur ne doit jamais pouvoir consulter, modifier ou supprimer le film d
 - [ ] Faire fonctionner toutes les routes existantes.
 - [ ] Vérifier que chaque lien mène vers une page existante.
 - [X] Rediriger `/` vers le Dashboard si l'utilisateur est connecté.
-- [X] Rediriger `/` vers la connexion si l'utilisateur n'est pas connecté.
+- [X] Afficher l'accueil public aux visiteurs ; rediriger les connectes vers `/dashboard`.
 - [ ] Adapter les redirections selon le rôle.
 - [ ] Afficher un menu adapté à l'administrateur ou à l'utilisateur.
 - [X] Conserver les filtres et recherches lors des retours vers la bibliothèque.

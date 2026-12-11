@@ -297,8 +297,8 @@ Il reste à connecter correctement les routes.
 
 ## 4.1. Navigation générale
 
-- [ ] Vérifier que `/` redirige vers `/dashboard` si connecté.
-- [ ] Rediriger vers `/login` si non connecté.
+- [x] Vérifier que `/` redirige vers `/dashboard` si connecté.
+- [x] Afficher l’accueil public aux visiteurs et proposer `/login` et `/inscription`.
 - [ ] Vérifier tous les liens du menu.
 - [ ] Vérifier les liens de retour.
 - [ ] Vérifier les redirections après chaque formulaire.

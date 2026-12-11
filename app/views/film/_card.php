@@ -1,10 +1,12 @@
 <?php
-// Attend : $f = ['id','titre','annee','type','categorie','statut','c1','c2']
+// Attend : $f = ['id','titre','annee','type','categorie','statut','c1','c2','image']
 include_once __DIR__ . '/../layout/_fonctions.php';
 ?>
 <a href="/film/<?= (int)$f['id'] ?>" class="film-card">
-    <div class="poster" style="--c1: <?= e($f['c1']) ?>; --c2: <?= e($f['c2']) ?>;">
-        <span><?= e(mb_strtoupper(mb_substr($f['titre'], 0, 1))) ?></span>
+    <div class="poster" style="<?= e(poster_style($f)) ?>">
+        <?php if (empty($f['image'])): ?>
+            <span><?= e(mb_strtoupper(mb_substr($f['titre'], 0, 1))) ?></span>
+        <?php endif; ?>
         <span class="badge badge-type"><?= e($LABELS_TYPE[$f['type']]) ?></span>
     </div>
     <div class="film-body">

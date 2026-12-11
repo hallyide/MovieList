@@ -242,6 +242,38 @@ class FilmController
             'statut'       => $statut,
             'note'         => $note,
             'id_categorie' => $idCategorie,
-        ];
+        ], $errors];
+    }
+
+    private function handleImage(?string $current): array
+    {
+        $file = $_FILES['image'] ?? null;
+
+        if (!$file || $file['error'] === UPLOAD_ERR_NO_FILE) {
+            return [$current, null];
+        }
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            return [$current, "Erreur lors de l'envoi de l'image."];
+        }
+        if ($file['size'] > 2 * 1024 * 1024) {
+            return [$current, "L'image ne doit pas dépasser 2 Mo."];
+        }
+
+        $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+        $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime] ?? null;
+        if (!$ext) {
+            return [$current, 'Formats acceptés : JPG, PNG, WEBP.'];
+        }
+
+        $dir = rtrim($_SERVER['DOCUMENT_ROOT'], '/') . self::UPLOAD_URL;
+        if (!is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+        $name = bin2hex(random_bytes(16)) . '.' . $ext;
+        if (!move_uploaded_file($file['tmp_name'], $dir . $name)) {
+            return [$current, "Impossible d'enregistrer l'image."];
+        }
+
+        return [self::UPLOAD_URL . $name, null];
     }
 }

@@ -18,6 +18,12 @@ $stats = [
     ['label' => 'À regarder', 'valeur' => $stats_data['a_regarder'], 'icone' => '⏳', 'classe' => 'stat-muted'],
     ['label' => 'En cours',   'valeur' => $stats_data['en_cours'],   'icone' => '▶️', 'classe' => 'stat-warning'],
     ['label' => 'Termines',   'valeur' => $stats_data['termine'],    'icone' => '✅', 'classe' => 'stat-success'],
+$cartes = [
+    ['label' => 'Films',      'valeur' => $stats['films'],      'icone' => '🎬', 'classe' => 'stat-primary'],
+    ['label' => 'Séries',     'valeur' => $stats['series'],     'icone' => '📺', 'classe' => 'stat-info'],
+    ['label' => 'À regarder', 'valeur' => $stats['a_regarder'], 'icone' => '⏳', 'classe' => 'stat-muted'],
+    ['label' => 'En cours',   'valeur' => $stats['en_cours'],   'icone' => '▶️', 'classe' => 'stat-warning'],
+    ['label' => 'Terminés',   'valeur' => $stats['termine'],    'icone' => '✅', 'classe' => 'stat-success'],
 ];
 
 include __DIR__ . '/../layout/header.php';
@@ -25,21 +31,16 @@ include __DIR__ . '/../layout/header.php';
 
 <div class="page-head">
     <div>
-        <h1>Bonjour, <?= e($user['prenom'] ?? 'Utilisateur') ?> 👋</h1>
-        <p class="muted">Voici un aperçu de ta bibliotheque.</p>
+        <h1>Bonjour, <?= e($_SESSION['user']['prenom'] ?? '') ?> 👋</h1>
+        <p class="muted">Voici un aperçu de ta bibliothèque.</p>
     </div>
     <a href="/film/ajouter" class="btn btn-primary">+ Ajouter un film</a>
 </div>
 
-<?php if ($flash): ?>
-    <div class="alert alert-<?= e($flash['type']) ?>" data-dismissible>
-        <?= e($flash['message']) ?>
-        <button type="button" class="alert-close" data-dismiss>&times;</button>
-    </div>
-<?php endif; ?>
+<?php include __DIR__ . '/../layout/_flash.php'; ?>
 
 <section class="stats">
-    <?php foreach ($stats as $s): ?>
+    <?php foreach ($cartes as $s): ?>
         <div class="stat <?= e($s['classe']) ?>">
             <div class="stat-icon"><?= $s['icone'] ?></div>
             <div>
@@ -59,8 +60,8 @@ include __DIR__ . '/../layout/header.php';
     <?php if (empty($derniers)): ?>
         <div class="empty">
             <div class="empty-icon">🎞️</div>
-            <h3>Ta bibliotheque est vide</h3>
-            <p class="muted">Commence par ajouter ton premier film ou ta premiere serie.</p>
+            <h3>Ta bibliothèque est vide</h3>
+            <p class="muted">Commence par ajouter ton premier film ou ta première série.</p>
             <a href="/film/ajouter" class="btn btn-primary">+ Ajouter un film</a>
         </div>
     <?php else: ?>

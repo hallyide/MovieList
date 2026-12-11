@@ -29,6 +29,9 @@ include __DIR__ . '/../layout/header.php';
 
 <div class="two-cols two-cols-wide">
     <section class="card card-flush">
+        <?php if (empty($categories)): ?>
+            <p class="muted" style="padding:1rem">Aucune catégorie pour le moment.</p>
+        <?php else: ?>
         <div class="table-wrap">
             <table class="table">
                 <thead>
@@ -84,6 +87,7 @@ include __DIR__ . '/../layout/header.php';
                 </tbody>
             </table>
         </div>
+        <?php endif; ?>
     </section>
 
     <aside class="card">
@@ -114,7 +118,7 @@ include __DIR__ . '/../layout/header.php';
         <h3>Nouvelle categorie</h3>
         <div class="form-group">
             <label for="nom_ajout">Nom</label>
-            <input type="text" id="nom_ajout" name="nom" placeholder="Ex : Western" required>
+            <input type="text" id="nom_ajout" name="nom" placeholder="Ex : Western" maxlength="100" required>
         </div>
         <div class="modal-actions">
             <button type="button" class="btn btn-secondary" data-close>Annuler</button>

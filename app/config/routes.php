@@ -43,9 +43,15 @@ $router->group('', function (Router $router) use (
     $corbeilleController
 ) {
     $router->get('/', function () use ($app) {
-        \app\helpers\SessionHelper::init();
-        $app->redirect(\app\helpers\SessionHelper::isConnected() ? '/dashboard' : '/login');
+        if (\app\helpers\RoleHelper::current() !== 'VISITEUR') {
+            $app->redirect('/dashboard');
+            return;
+        }
+
+        $app->render('accueil');
     });
+
+    $router->get('/decouvrir', [$categorieController, 'publicList']);
 
     $router->get('/login', [$authController, 'login'])->addMiddleware(GuestMiddleware::class);
     $router->post('/login', [$authController, 'doLogin'])->addMiddleware(GuestMiddleware::class);

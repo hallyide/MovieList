@@ -126,7 +126,7 @@ Backend à développer :
 - [X] Régénérer l'identifiant de session après connexion.
 - [X] Enregistrer dans la session l'identifiant, le nom, le prénom et le rôle.
 - [X] Rediriger l'administrateur vers son espace.
-- [ ] Rediriger l'utilisateur normal vers son Dashboard.
+- [X] Rediriger l'utilisateur normal vers son Dashboard.
 - [X] Afficher un message si la connexion échoue.
 
 ## 1.3. Déconnexion
@@ -180,7 +180,7 @@ Si l'envoi d'e-mails n'est pas encore configuré, préparer le fonctionnement sa
 ## Tâches
 
 - [X] Vérifier qu'un utilisateur est connecté avant d'accéder aux pages privées.
-- [ ] Empêcher un visiteur d'accéder au Dashboard.
+- [X] Empêcher un visiteur d'accéder au Dashboard.
 - [X] Empêcher un utilisateur connecté d'accéder aux pages de connexion et d'inscription si cela est prévu.
 - [X] Vérifier le rôle ADMIN pour les routes administrateur.
 - [X] Empêcher un utilisateur normal d'accéder à la gestion des utilisateurs.
@@ -230,7 +230,7 @@ Un utilisateur ne doit jamais pouvoir consulter, modifier ou supprimer le film d
 - [X] Bibliothèque (`/bibliotheque`)
 - [X] Liste des catégories (`/categories`)
 - [X] Liste des utilisateurs (`/admin/utilisateurs`)
-- [ ] Corbeille (`/corbeille`)
+- [X] Corbeille (`/corbeille`)
 
 ## 4.1. Bibliothèque
 
@@ -690,7 +690,7 @@ Adapter cet exemple aux conventions et au système de chargement du projet.
 - [X] Utiliser password_verify() pour les connexions.
 - [X] Ne jamais stocker les mots de passe en clair.
 - [X] Ne jamais faire confiance aux identifiants envoyés par le navigateur.
-- [ ] Vérifier les droits côté serveur.
+- [X] Vérifier les droits côté serveur.
 - [X] Vérifier la propriété des films.
 - [X] Vérifier les données reçues des formulaires.
 - [ ] Protéger les formulaires contre les requêtes CSRF.
@@ -700,7 +700,7 @@ Adapter cet exemple aux conventions et au système de chargement du projet.
 - [X] Limiter les tentatives de connexion.
 - [X] Vérifier les fichiers envoyés pour les images.
 - [X] Éviter les doubles soumissions de formulaires.
-- [ ] Vérifier que les comptes désactivés ne peuvent plus se connecter.
+- [X] Vérifier que les comptes désactivés ne peuvent plus se connecter.
 
 ---
 
@@ -780,7 +780,7 @@ Responsable des fonctionnalités liées aux comptes et à l'administration.
 - [X] Connexion.
 - [X] Déconnexion.
 - [X] Mot de passe oublié.
-- [ ] Autorisation et rôles.
+- [X] Autorisation et rôles.
 - [X] Middleware d'authentification.
 - [X] Middleware administrateur.
 - [X] Profil.

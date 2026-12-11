@@ -1,4 +1,12 @@
 # TODO – MOVIELIST
+
+## Binome et ETU
+
+| Membre | Role | ETU |
+|---|---|---|
+| hallyide (Idealy) | Binome 1 | ETU004269 |
+| Randriambola Mamisoa | Binome 2 / compte GitHub | ETU003339 |
+
 ## Finalisation du backend et de la logique métier
 
 ### 0. OBJECTIF DU TRAVAIL
@@ -111,7 +119,7 @@ Les helpers regroupent les petites fonctions communes.
 
 # 2. BESOIN 1/10 : AUTHENTIFICATION
 
-Responsable : MAROUANE
+Responsable : MAROUANE (Randriambola Mamisoa, ETU003339)
 
 Pages existantes :
 - `authentification/login.php`
@@ -214,7 +222,7 @@ Routes :
 
 # 3. BESOIN 2/10 : AUTORISATION
 
-Responsable : MAROUANE
+Responsable : MAROUANE (ETU003339)
 
 Objectif : empêcher un utilisateur d'accéder aux pages ou aux données auxquelles il n'a pas droit.
 
@@ -224,23 +232,26 @@ Rôles :
 
 ## 3.1. AuthMiddleware
 
-- [ ] Vérifier si une session utilisateur existe.
-- [ ] Si aucune session n'existe, rediriger vers `/login`.
-- [ ] Protéger les pages nécessitant une connexion.
-- [ ] Empêcher l'accès direct à une URL protégée.
+Verifie le 11/12/2026 ; commit 3aba13f (auteur configure : ETU003339).
+
+
+- [x] Vérifier si une session utilisateur existe.
+- [x] Si aucune session n'existe, rediriger vers `/login`.
+- [x] Protéger les pages nécessitant une connexion.
+- [x] Empêcher l'accès direct à une URL protégée.
 
 ## 3.2. GuestMiddleware
 
-- [ ] Autoriser uniquement les visiteurs non connectés.
-- [ ] Empêcher un utilisateur connecté de revenir sur `/login` ou `/inscription`.
-- [ ] Rediriger les utilisateurs connectés vers `/dashboard`.
+- [x] Autoriser uniquement les visiteurs non connectés.
+- [x] Empêcher un utilisateur connecté de revenir sur `/login` ou `/inscription`.
+- [x] Rediriger les utilisateurs connectés vers `/dashboard`.
 
 ## 3.3. AdminMiddleware
 
-- [ ] Vérifier que l'utilisateur est connecté.
-- [ ] Vérifier que son rôle est `ADMIN`.
-- [ ] Refuser l'accès aux utilisateurs classiques.
-- [ ] Protéger toutes les routes `/admin/...`.
+- [x] Vérifier que l'utilisateur est connecté.
+- [x] Vérifier que son rôle est `ADMIN`.
+- [x] Refuser l'accès aux utilisateurs classiques.
+- [x] Protéger toutes les routes `/admin/...`.
 
 ## 3.4. Contrôle de propriété des données
 
@@ -902,7 +913,7 @@ Créer deux comptes de test :
 
 # 17. RÉPARTITION FINALE DU TRAVAIL
 
-## MAROUANE
+## MAROUANE - Randriambola Mamisoa (ETU003339)
 
 Responsable des besoins 1, 2, 3, 9 et 10 pour ses modules.
 
@@ -927,7 +938,7 @@ Responsable des besoins 1, 2, 3, 9 et 10 pour ses modules.
 - Messages de retour pour ses modules.
 - Tests de ses fonctionnalités.
 
-## IDEALY
+## IDEALY - hallyide (ETU004269)
 
 Responsable des besoins 4, 5, 6, 7 et 8 pour ses modules.
 

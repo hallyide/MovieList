@@ -196,7 +196,7 @@ class UtilisateurController
         ]);
     }
 
-    public function adminDetail(int $id): void
+    public function adminDetail(String $id): void
     {
         SessionHelper::init();
 
@@ -204,7 +204,7 @@ class UtilisateurController
             $this->app->halt(403);
         }
 
-        $utilisateur = $this->utilisateurModel->findById($id);
+        $utilisateur = $this->utilisateurModel->findById((int)$id);
         if ($utilisateur === null) {
             $this->app->halt(404);
         }
@@ -214,7 +214,7 @@ class UtilisateurController
         ]);
     }
 
-    public function adminUpdate(int $id): void
+    public function adminUpdate(String $id): void
     {
         SessionHelper::init();
 
@@ -233,7 +233,7 @@ class UtilisateurController
             $errors['email'] = $emailError;
         }
 
-        if ($this->utilisateurModel->emailExists($email, $id)) {
+        if ($this->utilisateurModel->emailExists($email,(int) $id)) {
             $errors['email'] = 'Cette adresse e-mail est déjà utilisée.';
         }
 
@@ -254,7 +254,7 @@ class UtilisateurController
         $this->app->redirect('/admin/utilisateurs/' . $id);
     }
 
-    public function desactiver(int $id): void
+    public function desactiver(String $id): void
     {
         SessionHelper::init();
 
@@ -274,7 +274,7 @@ class UtilisateurController
         $this->app->redirect('/admin/utilisateurs');
     }
 
-    public function reactiver(int $id): void
+    public function reactiver(String $id): void
     {
         SessionHelper::init();
 

@@ -11,8 +11,15 @@ $films_categorie = $films_categorie ?? [];
 
 include __DIR__ . '/../layout/header.php';
 ?>
-
-<div class="page-head">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorie</title>
+</head>
+<body>
+    <div class="page-head">
     <div>
         <h1>Categories</h1>
         <p class="muted"><?= count($categories) ?> categories</p>
@@ -128,3 +135,6 @@ include __DIR__ . '/../layout/header.php';
 </dialog>
 
 <?php include __DIR__ . '/../layout/footer.php'; ?>
+
+</body>
+</html>

@@ -13,7 +13,15 @@ $page = $page ?? 1;
 $pages = $pages ?? 1;
 $total = $total ?? 0;
 ?>
-<div class="page-head">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+</head>
+<body>
+    <div class="page-head">
     <div>
         <h1>Utilisateurs</h1>
         <p class="muted"><?= (int)$total ?> comptes enregistres</p>
@@ -106,3 +114,6 @@ $total = $total ?? 0;
 <?php endif; ?>
 
 <?php include __DIR__ . '/../layout/footer.php'; ?>
+
+</body>
+</html>

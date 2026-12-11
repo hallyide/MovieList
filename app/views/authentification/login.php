@@ -6,7 +6,15 @@ use app\helpers\FlashHelper;
 
 $flash = FlashHelper::get();
 ?>
-<h1>Connexion</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    <h1>Connexion</h1>
 <p class="muted mb-lg">Content de te revoir 👋</p>
 
 <?php if ($flash): ?>
@@ -37,3 +45,6 @@ $flash = FlashHelper::get();
 <p class="auth-switch">Pas encore de compte ? <a href="/inscription" class="link">Creer un compte</a></p>
 
 <?php include __DIR__ . '/../layout/auth_footer.php'; ?>
+
+</body>
+</html>

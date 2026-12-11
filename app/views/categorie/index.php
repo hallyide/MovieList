@@ -3,6 +3,8 @@ $titre  = 'Categories';
 $active = 'categories';
 
 use app\helpers\FlashHelper;
+use app\helpers\RoleHelper;
+$canManage = RoleHelper::atLeast(RoleHelper::GESTIONNAIRE);
 $flash = FlashHelper::get();
 
 $categories = $categories ?? [];
@@ -11,8 +13,15 @@ $films_categorie = $films_categorie ?? [];
 
 include __DIR__ . '/../layout/header.php';
 ?>
-
-<div class="page-head">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorie</title>
+</head>
+<body>
+    <div class="page-head">
     <div>
         <h1>Categories</h1>
         <p class="muted"><?= count($categories) ?> categories</p>
@@ -26,7 +35,20 @@ include __DIR__ . '/../layout/header.php';
         <button type="button" class="alert-close" data-dismiss>&times;</button>
     </div>
 <?php endif; ?>
-
+<div class="page-head">
+    <div>
+        <h1>Catégories</h1>
+        <p class="muted"><?= count($categories) ?> catégorie<?= count($categories) > 1 ? 's' : '' ?></p>
+    </div>
+    <div class="actions">
+        <?php if ($canManage): ?>
+            <button type="button" class="btn btn-primary" data-dialog="dialog-ajouter">+ Nouvelle catégorie</button>
+        <?php else: ?>
+            <a href="/categories/mes-suggestions" class="btn btn-secondary">Mes suggestions</a>
+            <button type="button" class="btn btn-primary" data-dialog="dialog-suggerer">💡 Suggérer une catégorie</button>
+        <?php endif; ?>
+    </div>
+</div>
 <div class="two-cols two-cols-wide">
     <section class="card card-flush">
         <div class="table-wrap">
@@ -42,6 +64,23 @@ include __DIR__ . '/../layout/header.php';
                 <?php if (empty($categories)): ?>
                     <tr><td colspan="3" class="text-center">Aucune categorie.</td></tr>
                 <?php else: ?>
+                    <?php if (!$canManage): ?>
+                    <dialog id="dialog-suggerer" class="modal">
+                        <form method="post" action="/categories/suggerer">
+                            <?= csrf_field() ?>
+                            <h3>Suggérer une catégorie</h3>
+                            <p class="muted">Un gestionnaire examinera ta demande. Tu verras sa décision dans « Mes suggestions ».</p>
+                            <div class="form-group">
+                                <label for="nom_sugg">Nom</label>
+                                <input type="text" id="nom_sugg" name="nom" placeholder="Ex : Western" maxlength="100" required>
+                            </div>
+                            <div class="modal-actions">
+                                <button type="button" class="btn btn-secondary" data-close>Annuler</button>
+                                <button type="submit" class="btn btn-primary">Envoyer</button>
+                            </div>
+                        </form>
+                    </dialog>
+                    <?php endif; ?>
                     <?php foreach ($categories as $c): ?>
                         <tr class="<?= ($selected && (int)$selected['id'] === (int)$c['id']) ? 'row-selected' : '' ?>">
                             <td><strong><?= e($c['nom']) ?></strong></td>
@@ -49,12 +88,14 @@ include __DIR__ . '/../layout/header.php';
                             <td class="text-right">
                                 <div class="actions">
                                     <a href="/categories?voir=<?= (int)$c['id'] ?>" class="btn btn-ghost btn-sm">Voir les films</a>
-                                    <button type="button" class="btn btn-secondary btn-sm" data-dialog="dialog-modifier-<?= (int)$c['id'] ?>">Modifier</button>
-                                    <button type="button" class="btn btn-danger btn-sm" data-dialog="dialog-supprimer-<?= (int)$c['id'] ?>">Supprimer</button>
+                                    <?php if ($canManage): ?>
+                                        <button type="button" class="btn btn-secondary btn-sm" data-dialog="dialog-modifier-<?= (int)$c['id'] ?>">Modifier</button>
+                                        <button type="button" class="btn btn-danger btn-sm" data-dialog="dialog-supprimer-<?= (int)$c['id'] ?>">Supprimer</button>
+                                    <?php endif; ?>
                                 </div>
                             </td>
                         </tr>
-
+                        
                         <dialog id="dialog-modifier-<?= (int)$c['id'] ?>" class="modal">
                             <form method="post" action="/categories/<?= (int)$c['id'] ?>/modifier">
                                 <h3>Modifier la categorie</h3>
@@ -124,3 +165,6 @@ include __DIR__ . '/../layout/header.php';
 </dialog>
 
 <?php include __DIR__ . '/../layout/footer.php'; ?>
+
+</body>
+</html>

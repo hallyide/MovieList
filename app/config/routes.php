@@ -6,6 +6,9 @@ use app\controllers\CorbeilleController;
 use app\controllers\DashboardController;
 use app\controllers\FilmController;
 use app\controllers\UtilisateurController;
+use app\controllers\SuggestionController;
+use app\controllers\StatistiqueController;
+use app\middlewares\RoleMiddleware;   // Marouane
 use app\middlewares\AdminMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\GuestMiddleware;
@@ -65,6 +68,27 @@ $router->group('', function(Router $router) use (
     $router->post('/profil/mot-de-passe', [$userController, 'changePassword'])->addMiddleware(AuthMiddleware::class);
     $router->get('/parametres', [$userController, 'parametres'])->addMiddleware(AuthMiddleware::class);
     $router->post('/parametres', [$userController, 'updateParametres'])->addMiddleware(AuthMiddleware::class);
+
+    $router->group('/categories', function(Router $router) {
+
+        // Tout utilisateur connecté
+        $router->get('', function() { (new CategorieController())->index(); });
+        $router->post('/suggerer', function() { (new SuggestionController())->store(); });
+        $router->get('/mes-suggestions', function() { (new SuggestionController())->mine(); });
+    
+        // GESTIONNAIRE + ADMIN
+        $router->group('', function(Router $router) {
+            $router->post('/ajouter', function() { (new CategorieController())->store(); });
+            $router->post('/@id:[0-9]+/modifier', function($id) {
+                (new CategorieController())->update((int) $id);
+            });
+            $router->post('/@id:[0-9]+/supprimer', function($id) {
+                (new CategorieController())->delete((int) $id);
+            });
+        }, [ RoleMiddleware::class ]);
+    
+    }, [ AuthMiddleware::class ]);
+
 
     // Admin
     $router->group('/admin/utilisateurs', function(Router $router) use ($userController) {

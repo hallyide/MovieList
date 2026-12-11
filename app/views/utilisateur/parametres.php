@@ -8,7 +8,15 @@ use app\helpers\FlashHelper;
 $flash = FlashHelper::get();
 $p = $parametres ?? ['langue' => 'fr', 'notifications' => 1];
 ?>
-<div class="page-head">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parametres</title>
+</head>
+<body>
+    <div class="page-head">
     <div>
         <h1>Parametres</h1>
         <p class="muted">Personnalise ton experience MovieList.</p>
@@ -54,3 +62,6 @@ $p = $parametres ?? ['langue' => 'fr', 'notifications' => 1];
 </section>
 
 <?php include __DIR__ . '/../layout/footer.php'; ?>
+
+</body>
+</html>

@@ -1,4 +1,5 @@
 # TODO – MOVIELIST
+
 ## Finalisation du backend avec FlightPHP et MySQL
 
 ## OBJECTIF GENERAL
@@ -14,6 +15,7 @@ Le travail restant consiste à développer toute la logique backend nécessaire 
 - Sessions PHP
 
 IMPORTANT :
+
 - Ne pas recréer les pages.
 - Ne pas modifier inutilement le design existant.
 - Ne pas remplacer les interfaces déjà réalisées.
@@ -29,6 +31,7 @@ IMPORTANT :
 # 0. PREPARATION DU BACKEND
 
 ## Objectif
+
 Préparer une architecture backend claire avant de développer les fonctionnalités.
 
 ### Tâches
@@ -142,6 +145,7 @@ La déconnexion doit être effectuée avec une requête POST.
 ## 1.4. Mot de passe oublié
 
 Pages concernées :
+
 - Mot de passe oublié.
 - Réinitialisation du mot de passe.
 
@@ -771,17 +775,17 @@ Adapter cet exemple aux conventions et au système de chargement du projet.
 
 Responsable des fonctionnalités liées aux comptes et à l'administration.
 
-- [ ] Authentification.
-- [ ] Inscription.
-- [ ] Connexion.
-- [ ] Déconnexion.
-- [ ] Mot de passe oublié.
+- [X] Authentification.
+- [X] Inscription.
+- [X] Connexion.
+- [X] Déconnexion.
+- [X] Mot de passe oublié.
 - [ ] Autorisation et rôles.
-- [ ] Middleware d'authentification.
-- [ ] Middleware administrateur.
-- [ ] Profil.
-- [ ] Changement de mot de passe.
-- [ ] Paramètres.
+- [X] Middleware d'authentification.
+- [X] Middleware administrateur.
+- [X] Profil.
+- [X] Changement de mot de passe.
+- [X] Paramètres.
 - [ ] Gestion des utilisateurs.
 - [ ] Désactivation et réactivation des comptes.
 
@@ -789,15 +793,15 @@ Responsable des fonctionnalités liées aux comptes et à l'administration.
 
 Responsable des fonctionnalités liées aux films et à la bibliothèque.
 
-- [ ] Connexion PDO et vérification de la base.
-- [ ] Modèle Film.
-- [ ] Modèle Catégorie.
-- [ ] Bibliothèque.
-- [ ] Recherche et filtres.
+- [X] Connexion PDO et vérification de la base.
+- [X] Modèle Film.
+- [X] Modèle Catégorie.
+- [X] Bibliothèque.
+- [X] Recherche et filtres.
 - [ ] Tri et pagination.
-- [ ] Détail d'un film.
-- [ ] Ajout d'un film.
-- [ ] Modification d'un film.
+- [X] Détail d'un film.
+- [X] Ajout d'un film.
+- [X] Modification d'un film.
 - [ ] Suppression logique.
 - [ ] Corbeille.
 - [ ] Restauration.
@@ -807,10 +811,10 @@ Responsable des fonctionnalités liées aux films et à la bibliothèque.
 
 ## TRAVAIL COMMUN
 
-- [ ] Vérifier la structure de la base.
-- [ ] Définir les conventions de nommage.
-- [ ] Connecter les routes aux contrôleurs.
-- [ ] Tester les fonctionnalités ensemble.
+- [X] Vérifier la structure de la base.
+- [X] Définir les conventions de nommage.
+- [X] Connecter les routes aux contrôleurs.
+- [X] Tester les fonctionnalités ensemble.
 - [ ] Vérifier les accès et les droits.
 - [ ] Corriger les erreurs d'intégration.
 
@@ -843,6 +847,7 @@ Le projet possède déjà ses interfaces.
 Le travail consiste à rendre chaque page réellement fonctionnelle grâce à FlightPHP et MySQL.
 
 Chaque fonctionnalité doit être reliée à :
+
 - Une route.
 - Un contrôleur.
 - Un modèle si nécessaire.

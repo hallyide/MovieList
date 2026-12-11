@@ -8,7 +8,15 @@ use app\helpers\FlashHelper;
 $flash = FlashHelper::get();
 $u = $utilisateur ?? [];
 ?>
-<div class="page-head">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil</title>
+</head>
+<body>
+    <div class="page-head">
     <div>
         <h1>Mon profil</h1>
         <p class="muted">Gere tes informations personnelles et ta securite.</p>
@@ -84,3 +92,6 @@ $u = $utilisateur ?? [];
 </div>
 
 <?php include __DIR__ . '/../layout/footer.php'; ?>
+
+</body>
+</html>

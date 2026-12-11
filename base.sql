@@ -199,6 +199,40 @@
 --     'ADMIN'
 -- );
 
+-- Ajout du rôle GESTIONNAIRE
+ALTER TABLE UTILISATEUR
+MODIFY role ENUM('ADMIN', 'GESTIONNAIRE', 'UTILISATEUR')
+NOT NULL DEFAULT 'UTILISATEUR';
+
+-- Suggestions de catégories (Utilisateur -> Gestionnaire)
+CREATE TABLE IF NOT EXISTS SUGGESTION_CATEGORIE (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    statut ENUM('EN_ATTENTE', 'ACCEPTEE', 'REFUSEE') NOT NULL DEFAULT 'EN_ATTENTE',
+    motif_refus VARCHAR(255) DEFAULT NULL,
+    date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    date_traitement DATETIME DEFAULT NULL,
+    id_utilisateur INT NOT NULL,
+    id_traitant INT DEFAULT NULL,
+    CONSTRAINT fk_sugg_utilisateur FOREIGN KEY (id_utilisateur)
+        REFERENCES UTILISATEUR(id) ON DELETE CASCADE,
+    CONSTRAINT fk_sugg_traitant FOREIGN KEY (id_traitant)
+        REFERENCES UTILISATEUR(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- Journal des actions sensibles (consulté par l'ADMIN)
+CREATE TABLE IF NOT EXISTS JOURNAL (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    action VARCHAR(100) NOT NULL,
+    details VARCHAR(255) DEFAULT NULL,
+    date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_utilisateur INT DEFAULT NULL,
+    CONSTRAINT fk_journal_utilisateur FOREIGN KEY (id_utilisateur)
+        REFERENCES UTILISATEUR(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE INDEX idx_sugg_statut ON SUGGESTION_CATEGORIE(statut);
+
 -- -- =========================================================
 -- -- FIN DU SCRIPT
 -- -- =========================================================

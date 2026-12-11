@@ -1,3 +1,33 @@
+<<<<<<< HEAD
+<?php
+
+declare(strict_types=1);
+
+namespace app\helpers;
+
+class FlashHelper
+{
+    public static function set(string $type, string $message): void
+    {
+        $_SESSION['flash'] = [
+            'type'    => $type,
+            'message' => $message,
+        ];
+    }
+
+    public static function get(): ?array
+    {
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+        return $flash;
+    }
+
+    public static function has(): bool
+    {
+        return isset($_SESSION['flash']);
+    }
+}
+=======
 <?php
 declare(strict_types=1);
 
@@ -41,3 +71,4 @@ class FlashHelper
         return !empty($_SESSION[self::KEY]);
     }
 }
+>>>>>>> 08fff17bb9a90c3a81471f2b41b6d411da384970

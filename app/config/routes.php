@@ -90,6 +90,25 @@ $router->group('', function(Router $router) use (
     }, [ AuthMiddleware::class ]);
 
 
+    $router->group('/gestion', function(Router $router) {
+
+        $router->get('/suggestions', function() {
+            (new SuggestionController())->pending();
+        });
+        $router->post('/suggestions/@id:[0-9]+/accepter', function($id) {
+            (new SuggestionController())->accept((int) $id);
+        });
+        $router->post('/suggestions/@id:[0-9]+/refuser', function($id) {
+            (new SuggestionController())->refuse((int) $id);
+        });
+    
+        $router->get('/statistiques', function() {
+            (new StatistiqueController())->index();
+        });
+    
+    }, [ AuthMiddleware::class, RoleMiddleware::class ]);
+
+
     // Admin
     $router->group('/admin/utilisateurs', function(Router $router) use ($userController) {
         $router->get('', [$userController, 'adminListe'])->addMiddleware(AdminMiddleware::class);
@@ -112,13 +131,13 @@ $router->group('', function(Router $router) use (
         $router->post('/@id:[0-9]+/supprimer', [$filmController, 'delete'])->addMiddleware(AuthMiddleware::class);
     });
 
-    // Catégories
-    $router->group('/categories', function(Router $router) use ($categorieController) {
-        $router->get('', [$categorieController, 'index'])->addMiddleware(AuthMiddleware::class);
-        $router->post('/ajouter', [$categorieController, 'store'])->addMiddleware(AuthMiddleware::class);
-        $router->post('/@id:[0-9]+/modifier', [$categorieController, 'update'])->addMiddleware(AuthMiddleware::class);
-        $router->post('/@id:[0-9]+/supprimer', [$categorieController, 'delete'])->addMiddleware(AuthMiddleware::class);
-    });
+    // // Catégories
+    // $router->group('/categories', function(Router $router) use ($categorieController) {
+    //     $router->get('', [$categorieController, 'index'])->addMiddleware(AuthMiddleware::class);
+    //     $router->post('/ajouter', [$categorieController, 'store'])->addMiddleware(AuthMiddleware::class);
+    //     $router->post('/@id:[0-9]+/modifier', [$categorieController, 'update'])->addMiddleware(AuthMiddleware::class);
+    //     $router->post('/@id:[0-9]+/supprimer', [$categorieController, 'delete'])->addMiddleware(AuthMiddleware::class);
+    // });
 
     // Corbeille
     $router->group('/corbeille', function(Router $router) use ($corbeilleController) {

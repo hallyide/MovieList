@@ -66,7 +66,7 @@ class CategorieModel
         return $stmt->fetchAll();
     }
     public function getNamesOnly(): array
-{
-    return $this->db->query("SELECT id, nom FROM CATEGORIE ORDER BY nom ASC")->fetchAll();
-}
+    {
+        return $this->db->query("SELECT id, nom FROM CATEGORIE ORDER BY nom ASC")->fetchAll();
+    }
 }

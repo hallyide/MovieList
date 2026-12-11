@@ -120,6 +120,13 @@ include __DIR__ . '/../layout/header.php';
                                 </div>
                             </form>
                         </dialog>
+                        <div class="actions">
+                            <a href="/categories?voir=<?= (int)$c['id'] ?>" class="btn btn-ghost btn-sm">Voir les films</a>
+                            <?php if ($canManage): ?>
+                                <button type="button" class="btn btn-secondary btn-sm" data-dialog="dialog-modifier-<?= (int)$c['id'] ?>">Modifier</button>
+                                <button type="button" class="btn btn-danger btn-sm" data-dialog="dialog-supprimer-<?= (int)$c['id'] ?>">Supprimer</button>
+                            <?php endif; ?>
+                        </div>
                     <?php endforeach; ?>
                 <?php endif; ?>
                 </tbody>

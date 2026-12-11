@@ -1,0 +1,160 @@
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+}
+
+.btn {
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 10px 18px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform var(--transition-fast), box-shadow var(--transition-base), background-color var(--transition-base), color var(--transition-base);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-primary {
+    background: linear-gradient(140deg, var(--color-primary-500), var(--color-primary-600));
+    color: #ffffff;
+    box-shadow: var(--shadow-1);
+}
+
+.btn-primary:hover {
+    box-shadow: var(--shadow-2);
+}
+
+.btn-secondary {
+    background: var(--color-surface-soft);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.btn-danger {
+    background: var(--color-danger-500);
+    color: #ffffff;
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.form-group {
+    display: grid;
+    gap: 8px;
+    margin-bottom: var(--space-3);
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text-soft);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: #fff;
+    color: var(--color-text);
+    padding: 10px 13px;
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #b6aab0;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 3px rgba(185, 106, 139, 0.18);
+    outline: none;
+}
+
+.alert {
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: var(--space-3);
+    border: 1px solid var(--color-border);
+    font-size: 0.93rem;
+}
+
+.alert-success {
+    background: #edf9f3;
+    color: #1d6b4d;
+    border-color: #bde8d2;
+}
+
+.alert-error,
+.alert-danger {
+    background: #fff0f3;
+    color: #99263a;
+    border-color: #f0bfca;
+}
+
+.alert-info {
+    background: #eff5ff;
+    color: #2b5f9e;
+    border-color: #c3d8f6;
+}
+
+.alert-warning {
+    background: #fff7ec;
+    color: #8d5b19;
+    border-color: #f2d5a9;
+}
+
+.spinner {
+    width: 15px;
+    height: 15px;
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    display: none;
+}
+
+[data-loading].is-loading .spinner {
+    display: inline-block;
+    animation: spin 0.9s linear infinite;
+}
+
+[data-loading].is-loading .btn-label {
+    opacity: 0.85;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

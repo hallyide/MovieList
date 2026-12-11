@@ -1,12 +1,17 @@
 <?php
-$titre = 'Mot de passe oublié';
+$titre = 'Mot de passe oublie';
 include __DIR__ . '/../layout/auth_header.php';
+
+use app\helpers\FlashHelper;
+
+$flash = FlashHelper::get();
 ?>
+<h1>Mot de passe oublie</h1>
+<p class="muted mb-lg">Saisis ton adresse email pour reinitialiser ton mot de passe.</p>
 
-<h1>Mot de passe oublié</h1>
-<p class="muted mb-lg">Saisis ton adresse email pour réinitialiser ton mot de passe.</p>
-
-<div class="alert alert-info">Adresse trouvée. Tu peux définir un nouveau mot de passe.</div>
+<?php if ($flash): ?>
+    <div class="alert alert-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
+<?php endif; ?>
 
 <form method="post" action="/mot-de-passe-oublie" data-loading>
     <div class="form-group">

@@ -2,6 +2,22 @@
 $titre  = 'Dashboard';
 $active = 'dashboard';
 
+use app\helpers\FlashHelper;
+use app\helpers\SessionHelper;
+
+SessionHelper::init();
+$flash = FlashHelper::get();
+$user = SessionHelper::getUser();
+
+$stats_data = $stats_data ?? ['films'=>0,'series'=>0,'a_regarder'=>0,'en_cours'=>0,'termine'=>0,'total'=>0];
+$derniers = $derniers ?? [];
+
+$stats = [
+    ['label' => 'Films',      'valeur' => $stats_data['films'],      'icone' => '🎬', 'classe' => 'stat-primary'],
+    ['label' => 'Series',     'valeur' => $stats_data['series'],     'icone' => '📺', 'classe' => 'stat-info'],
+    ['label' => 'À regarder', 'valeur' => $stats_data['a_regarder'], 'icone' => '⏳', 'classe' => 'stat-muted'],
+    ['label' => 'En cours',   'valeur' => $stats_data['en_cours'],   'icone' => '▶️', 'classe' => 'stat-warning'],
+    ['label' => 'Termines',   'valeur' => $stats_data['termine'],    'icone' => '✅', 'classe' => 'stat-success'],
 $cartes = [
     ['label' => 'Films',      'valeur' => $stats['films'],      'icone' => '🎬', 'classe' => 'stat-primary'],
     ['label' => 'Séries',     'valeur' => $stats['series'],     'icone' => '📺', 'classe' => 'stat-info'],
@@ -38,7 +54,7 @@ include __DIR__ . '/../layout/header.php';
 <section class="section">
     <div class="section-head">
         <h2>Derniers ajouts</h2>
-        <a href="/bibliotheque" class="link">Voir toute la bibliothèque →</a>
+        <a href="/bibliotheque" class="link">Voir toute la bibliotheque →</a>
     </div>
 
     <?php if (empty($derniers)): ?>
@@ -60,9 +76,9 @@ include __DIR__ . '/../layout/header.php';
 <section class="section">
     <h2 class="mb">Raccourcis</h2>
     <div class="shortcuts">
-        <a href="/film/ajouter" class="shortcut"><span>➕</span><strong>Ajouter un film</strong><small>Film ou série</small></a>
-        <a href="/bibliotheque" class="shortcut"><span>🎞️</span><strong>Ma bibliothèque</strong><small>Tout consulter</small></a>
-        <a href="/categories"   class="shortcut"><span>🏷️</span><strong>Catégories</strong><small>Organiser</small></a>
+        <a href="/film/ajouter" class="shortcut"><span>➕</span><strong>Ajouter un film</strong><small>Film ou serie</small></a>
+        <a href="/bibliotheque" class="shortcut"><span>🎞️</span><strong>Ma bibliotheque</strong><small>Tout consulter</small></a>
+        <a href="/categories"   class="shortcut"><span>🏷️</span><strong>Categories</strong><small>Organiser</small></a>
         <a href="/corbeille"    class="shortcut"><span>🗑️</span><strong>Corbeille</strong><small>Restaurer</small></a>
     </div>
 </section>

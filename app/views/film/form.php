@@ -22,7 +22,7 @@ include __DIR__ . '/../layout/header.php';
     <div>
         <a href="<?= $mode === 'ajout' ? '/bibliotheque' : '/film/' . (int)$v['id'] ?>" class="link small">← Retour</a>
         <h1><?= e($titre) ?></h1>
-        <p class="muted">Les champs marqués d'un <span class="required">*</span> sont obligatoires.</p>
+        <p class="muted">Les champs marques d'un <span class="required">*</span> sont obligatoires.</p>
     </div>
 </div>
 

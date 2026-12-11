@@ -1,12 +1,13 @@
 <?php
 
+declare(strict_types=1);
 namespace app\models;
 
 use PDO;
 
 class CategorieModel
 {
-    private PDO $db;
+    protected PDO $db;
 
     public function __construct(PDO $db)
     {

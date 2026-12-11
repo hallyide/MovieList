@@ -1,18 +1,17 @@
 <?php
 $titre = 'Inscription';
 include __DIR__ . '/../layout/auth_header.php';
-?>
 
-<h1>Créer un compte</h1>
+use app\helpers\FlashHelper;
+
+$flash = FlashHelper::get();
+?>
+<h1>Creer un compte</h1>
 <p class="muted mb-lg">Rejoins MovieList en quelques secondes.</p>
 
-<!-- Exemple : erreurs de formulaire -->
-<div class="alert alert-danger">
-    <ul class="alert-list">
-        <li>Cette adresse email est déjà utilisée.</li>
-        <li>Les mots de passe ne correspondent pas.</li>
-    </ul>
-</div>
+<?php if ($flash): ?>
+    <div class="alert alert-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
+<?php endif; ?>
 
 <form method="post" action="/inscription" data-loading>
     <div class="form-grid">
@@ -21,20 +20,19 @@ include __DIR__ . '/../layout/auth_header.php';
             <input type="text" id="nom" name="nom" placeholder="Rakoto" required>
         </div>
         <div class="form-group">
-            <label for="prenom">Prénom</label>
+            <label for="prenom">Prenom</label>
             <input type="text" id="prenom" name="prenom" placeholder="Marouane" required>
         </div>
     </div>
 
     <div class="form-group">
         <label for="email">Adresse email</label>
-        <input type="email" id="email" name="email" class="is-invalid" placeholder="exemple@mail.com" value="marouane@mail.com" required>
-        <small class="field-error">Cette adresse email est déjà utilisée.</small>
+        <input type="email" id="email" name="email" placeholder="exemple@mail.com" required>
     </div>
 
     <div class="form-group">
         <label for="mot_de_passe">Mot de passe</label>
-        <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="8 caractères minimum" required>
+        <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="8 caracteres minimum" required>
     </div>
 
     <div class="form-group">
@@ -47,6 +45,6 @@ include __DIR__ . '/../layout/auth_header.php';
     </button>
 </form>
 
-<p class="auth-switch">Déjà un compte ? <a href="/login" class="link">Se connecter</a></p>
+<p class="auth-switch">Dejà un compte ? <a href="/login" class="link">Se connecter</a></p>
 
 <?php include __DIR__ . '/../layout/auth_footer.php'; ?>

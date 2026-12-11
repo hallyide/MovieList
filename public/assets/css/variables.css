@@ -1,0 +1,60 @@
+:root {
+    --color-primary-500: #b96a8b;
+    --color-primary-600: #a45b79;
+    --color-primary-100: #f6e8ef;
+    --color-secondary-500: #c8a772;
+    --color-secondary-100: #f8f2e7;
+
+    --color-success-500: #2f9e73;
+    --color-warning-500: #e29a42;
+    --color-danger-500: #d6455d;
+    --color-info-500: #3f7fcb;
+
+    --color-bg: #f7f4f5;
+    --color-surface: #ffffff;
+    --color-surface-soft: #fbf9fa;
+    --color-border: #e7dde1;
+    --color-border-strong: #d6c6cd;
+    --color-text: #2d2329;
+    --color-text-soft: #695b63;
+    --color-text-muted: #8d7f87;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 16px;
+    --space-4: 24px;
+    --space-5: 32px;
+
+    --radius-xs: 8px;
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 20px;
+
+    --shadow-1: 0 6px 16px rgba(31, 16, 24, 0.06);
+    --shadow-2: 0 12px 30px rgba(31, 16, 24, 0.10);
+    --shadow-3: 0 20px 44px rgba(31, 16, 24, 0.14);
+
+    --transition-fast: 150ms ease;
+    --transition-base: 200ms ease;
+    --transition-slow: 250ms ease;
+
+    --font-title: "Poppins", "Segoe UI", Arial, sans-serif;
+    --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+
+    --sidebar-width: 272px;
+    --container-max: 1320px;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: local("Inter"), url('/assets/fonts/Inter-Regular.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: local("Poppins"), url('/assets/fonts/Poppins-SemiBold.woff2') format('woff2');
+    font-weight: 500 700;
+    font-display: swap;
+}

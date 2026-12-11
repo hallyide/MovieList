@@ -1,273 +1,242 @@
 <?php
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
-use Flight;
-use app\models\FilmModel;
+use app\helpers\FlashHelper;
+use app\helpers\SessionHelper;
+use app\helpers\ValidationHelper;
 use app\models\CategorieModel;
+use app\models\FilmModel;
+use flight\Engine;
 
-use app\helpers\FilmViewHelper;
-
-class FilmController extends BaseController
+class FilmController
 {
-    private const PER_PAGE = 12;
-    private const UPLOAD_URL = '/assets/images/films/';   // remplace UPLOAD_DIR
+    protected Engine $app;
+    protected FilmModel $filmModel;
+    protected CategorieModel $categorieModel;
 
-
-    private function films(): FilmModel
+    public function __construct(Engine $app, FilmModel $filmModel, CategorieModel $categorieModel)
     {
-        return new FilmModel(Flight::db());
+        $this->app = $app;
+        $this->filmModel = $filmModel;
+        $this->categorieModel = $categorieModel;
     }
 
-    private function categories(): CategorieModel
+    private function ensureAuth(): ?array
     {
-        return new CategorieModel(Flight::db());
+        SessionHelper::init();
+        $user = SessionHelper::getUser();
+        if (!$user) {
+            $this->app->redirect('/login');
+            return null;
+        }
+        return $user;
     }
 
-    // ------------------------------------------------------------
-    // GET /bibliotheque
-    // ------------------------------------------------------------
     public function index(): void
     {
-        $q = Flight::request()->query;
-
-        // tri = "titre_asc" | "titre_desc" | "annee_asc" | "annee_desc" | "date_asc" | "date_desc"
-        $tri = (string) ($q['tri'] ?? 'date_desc');
-        if (!preg_match('/^(titre|annee|date)_(asc|desc)$/', $tri)) {
-            $tri = 'date_desc';
-        }
-        [$col, $dir] = explode('_', $tri);
+        $user = $this->ensureAuth();
+        if (!$user) return;
 
         $filters = [
-            'q'         => trim((string) ($q['q'] ?? '')),
-            'type'      => (string) ($q['type'] ?? ''),
-            'statut'    => (string) ($q['statut'] ?? ''),
-            'categorie' => (int) ($q['categorie'] ?? 0),
-            'tri'       => $tri,          // valeur affichée dans la vue
+            'q'         => $_GET['q'] ?? '',
+            'type'      => $_GET['type'] ?? '',
+            'statut'    => $_GET['statut'] ?? '',
+            'categorie' => $_GET['categorie'] ?? '',
+            'tri'       => $_GET['tri'] ?? 'date_desc',
         ];
-        $page = (int) ($q['page'] ?? 1);
 
-        try {
-            $result = $this->films()->getBibliotheque(
-                $this->userId(),
-                $filters + ['ordre' => $dir] + ['tri' => $col], // le tri du modèle = colonne seule
-                $page,
-                self::PER_PAGE
-            );
-            $categories = $this->categories()->getAll();
-        } catch (\Throwable $e) {
-            $this->logError($e);
-            $this->flash('error', 'Impossible de charger la bibliothèque.');
-            $result = ['items' => [], 'pagination' => ['page' => 1, 'pages' => 1, 'total' => 0, 'perPage' => self::PER_PAGE]];
-            $categories = [];
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $limit = 12;
+        $offset = ($page - 1) * $limit;
+
+        $films = $this->filmModel->findAllByUser($user['id'], $filters, $limit, $offset);
+        $total = $this->filmModel->countByUser($user['id'], $filters);
+        $pages = max(1, (int)ceil($total / $limit));
+
+        $colors = [
+            ['#1e3a8a', '#0ea5e9'], ['#14532d', '#84cc16'], ['#9d174d', '#f97316'],
+            ['#111827', '#6b7280'], ['#7f1d1d', '#ef4444'], ['#0f172a', '#7c3aed'],
+            ['#78350f', '#f59e0b'], ['#365314', '#a3a3a3'],
+        ];
+        foreach ($films as $i => &$f) {
+            $f['c1'] = $colors[$i % count($colors)][0];
+            $f['c2'] = $colors[$i % count($colors)][1];
         }
 
-        Flight::render('film/bibliotheque', [
-            'films'      => FilmViewHelper::decorateAll($result['items']),
-            'pagination' => $result['pagination'],
+        $categories = $this->categorieModel->all();
+
+        $this->app->render('film/bibliotheque', [
+            'films'      => $films,
+            'categories' => $categories,
             'filters'    => $filters,
+            'page'       => $page,
+            'pages'      => $pages,
+            'total'      => $total,
+        ]);
+    }
+
+    public function create(): void
+    {
+        $user = $this->ensureAuth();
+        if (!$user) return;
+
+        $categories = $this->categorieModel->all();
+        $this->app->render('film/form', [
+            'mode'       => 'ajout',
+            'film'       => null,
             'categories' => $categories,
         ]);
     }
 
-    // ------------------------------------------------------------
-    // GET /film/@id
-    // ------------------------------------------------------------
-    public function show(int $id): void
-    {
-        $film = $this->films()->findForUser($id, $this->userId());
-        if (!$film) {
-            $this->notFound();
-            return;
-        }
-        Flight::render('film/detail', ['film' => FilmViewHelper::decorate($film)]);
-    }
-
-    // ------------------------------------------------------------
-    // GET /film/ajouter
-    // ------------------------------------------------------------
-    public function create(): void
-    {
-        Flight::render('film/form', [
-            'film'       => null,
-            'categories' => $this->categories()->getAll(),
-            'old'        => [],
-            'errors'     => [],
-        ]);
-    }
-
-    // ------------------------------------------------------------
-    // POST /film/ajouter
-    // ------------------------------------------------------------
     public function store(): void
     {
-        [$data, $errors] = $this->validate(null);
+        $user = $this->ensureAuth();
+        if (!$user) return;
 
-        if ($errors) {
-            Flight::response()->status(422);
-            Flight::render('film/form', [
-                'film'       => null,
-                'categories' => $this->categories()->getAll(),
-                'old'        => $_POST,
-                'errors'     => $errors,
-            ]);
+        $data = $this->validateFilm($_POST);
+        if ($data['errors']) {
+            FlashHelper::set('error', implode(' ', $data['errors']));
+            $this->app->redirect('/film/ajouter');
             return;
         }
 
-        try {
-            $this->films()->create($this->userId(), $data);
-            $this->flash('success', 'Film ajouté avec succès.');
-            $this->redirect('/bibliotheque');
-        } catch (\Throwable $e) {
-            $this->logError($e);
-            $this->flash('error', "Impossible d'enregistrer le film.");
-            $this->redirect('/film/ajouter');
-        }
+        $id = $this->filmModel->create([
+            'titre'         => $data['titre'],
+            'description'   => $data['description'],
+            'image'         => null,
+            'annee'         => $data['annee'],
+            'type'          => $data['type'],
+            'statut'        => $data['statut'],
+            'note'          => $data['note'],
+            'id_utilisateur' => $user['id'],
+            'id_categorie'  => $data['id_categorie'],
+        ]);
+
+        FlashHelper::set('success', 'Film ajouté avec succès.');
+        $this->app->redirect('/film/' . $id);
     }
 
-    // ------------------------------------------------------------
-    // GET /film/@id/modifier
-    // ------------------------------------------------------------
-    public function edit(int $id): void
+    public function show(int|string $id): void
     {
-        $film = $this->films()->findForUser($id, $this->userId());
-        if (!$film) {
-            $this->notFound();
+        $id = (int)$id;
+        $user = $this->ensureAuth();
+        if (!$user) return;
+
+        $film = $this->filmModel->findByIdForUser($id, $user['id']);
+        if ($film === null) {
+            $this->app->halt(404);
             return;
         }
-        Flight::render('film/form', [
-            'film'       => $film,
-            'categories' => $this->categories()->getAll(),
-            'old'        => [],
-            'errors'     => [],
+
+        $colors = ['#1e3a8a', '#0ea5e9'];
+        $film['c1'] = $colors[0];
+        $film['c2'] = $colors[1];
+
+        $this->app->render('film/detail', [
+            'film' => $film,
         ]);
     }
 
-    // ------------------------------------------------------------
-    // POST /film/@id/modifier
-    // ------------------------------------------------------------
-    public function update(int $id): void
+    public function edit(int|string $id): void
     {
-        $film = $this->films()->findForUser($id, $this->userId());
-        if (!$film) {
-            $this->notFound();
+        $id = (int)$id;
+        $user = $this->ensureAuth();
+        if (!$user) return;
+
+        $film = $this->filmModel->findByIdForUser($id, $user['id']);
+        if ($film === null) {
+            $this->app->halt(404);
             return;
         }
 
-        [$data, $errors] = $this->validate($film);
+        $categories = $this->categorieModel->all();
+        $this->app->render('film/form', [
+            'mode'       => 'modification',
+            'film'       => $film,
+            'categories' => $categories,
+        ]);
+    }
 
-        if ($errors) {
-            Flight::response()->status(422);
-            Flight::render('film/form', [
-                'film'       => $film,
-                'categories' => $this->categories()->getAll(),
-                'old'        => $_POST,
-                'errors'     => $errors,
-            ]);
+    public function update(int|string $id): void
+    {
+        $id = (int)$id;
+        $user = $this->ensureAuth();
+        if (!$user) return;
+
+        $film = $this->filmModel->findByIdForUser($id, $user['id']);
+        if ($film === null) {
+            $this->app->halt(404);
             return;
         }
 
-        try {
-            $this->films()->update($id, $this->userId(), $data);
-            $this->flash('success', 'Film modifié avec succès.');
-            $this->redirect('/film/' . $id);
-        } catch (\Throwable $e) {
-            $this->logError($e);
-            $this->flash('error', 'Impossible de modifier le film.');
-            $this->redirect('/film/' . $id . '/modifier');
+        $data = $this->validateFilm($_POST);
+        if ($data['errors']) {
+            FlashHelper::set('error', implode(' ', $data['errors']));
+            $this->app->redirect('/film/' . $id . '/modifier');
+            return;
         }
+
+        $this->filmModel->update($id, $user['id'], [
+            'titre'        => $data['titre'],
+            'description'  => $data['description'],
+            'image'        => $film['image'],
+            'annee'        => $data['annee'],
+            'type'         => $data['type'],
+            'statut'       => $data['statut'],
+            'note'         => $data['note'],
+            'id_categorie' => $data['id_categorie'],
+        ]);
+
+        FlashHelper::set('success', 'Film modifié avec succès.');
+        $this->app->redirect('/film/' . $id);
     }
 
-    // ------------------------------------------------------------
-    // POST /film/@id/supprimer  (suppression logique)
-    // ------------------------------------------------------------
-    public function delete(int $id): void
+    public function delete(int|string $id): void
     {
-        try {
-            $ok = $this->films()->softDelete($id, $this->userId());
-        } catch (\Throwable $e) {
-            $this->logError($e);
-            $ok = false;
+        $id = (int)$id;
+        $user = $this->ensureAuth();
+        if (!$user) return;
+
+        $film = $this->filmModel->findByIdForUser($id, $user['id']);
+        if ($film === null) {
+            $this->app->halt(404);
+            return;
         }
 
-        $ok
-            ? $this->flash('success', 'Film déplacé dans la corbeille.')
-            : $this->flash('error', "Vous n'avez pas accès à cette ressource.");
-
-        $this->redirect('/bibliotheque');
+        $this->filmModel->softDelete($id, $user['id']);
+        FlashHelper::set('success', 'Film déplacé dans la corbeille.');
+        $this->app->redirect('/bibliotheque');
     }
 
-    // ============================================================
-    // VALIDATION
-    // ============================================================
-    /** @return array{0: array, 1: array} [données propres, erreurs] */
-    private function validate(?array $existing): array
+    private function validateFilm(array $post): array
     {
         $errors = [];
+        $titre = trim($post['titre'] ?? '');
+        $description = trim($post['description'] ?? '');
+        $annee = $post['annee'] !== '' ? (int)$post['annee'] : null;
+        $type = $post['type'] ?? 'FILM';
+        $statut = $post['statut'] ?? 'A_REGARDER';
+        $note = $post['note'] !== '' && $post['note'] !== null ? (float)$post['note'] : null;
+        $idCategorie = !empty($post['categorie']) ? (int)$post['categorie'] : null;
 
-        $titre = trim((string) ($_POST['titre'] ?? ''));
-        if ($titre === '' || mb_strlen($titre) > 200) {
-            $errors['titre'] = 'Le titre est obligatoire (200 caractères maximum).';
+        if ($titre === '') $errors[] = 'Le titre est obligatoire.';
+        if (!in_array($type, ['FILM', 'SERIE'], true)) $errors[] = 'Type invalide.';
+        if (!in_array($statut, ['A_REGARDER', 'EN_COURS', 'TERMINE'], true)) $errors[] = 'Statut invalide.';
+        if ($annee !== null && ($annee < 1888 || $annee > 2100)) $errors[] = 'L\'année doit être comprise entre 1888 et 2100.';
+        if ($note !== null && ($note < 0 || $note > 10)) $errors[] = 'La note doit être comprise entre 0 et 10.';
+
+        // If categorie is provided as name (from old form), try to resolve
+        if ($idCategorie === null && !empty($post['categorie_nom'])) {
+            // ignore
         }
 
-        $description = trim((string) ($_POST['description'] ?? ''));
-        if (mb_strlen($description) > 5000) {
-            $errors['description'] = 'La description est trop longue.';
-        }
-
-        $type = (string) ($_POST['type'] ?? '');
-        if (!in_array($type, FilmModel::TYPES, true)) {
-            $errors['type'] = 'Type invalide.';
-        }
-
-        $statut = (string) ($_POST['statut'] ?? '');
-        if (!in_array($statut, FilmModel::STATUTS, true)) {
-            $errors['statut'] = 'Statut invalide.';
-        }
-
-        // Année (facultative)
-        $annee = null;
-        $rawAnnee = trim((string) ($_POST['annee'] ?? ''));
-        if ($rawAnnee !== '') {
-            $annee = filter_var($rawAnnee, FILTER_VALIDATE_INT);
-            if ($annee === false || $annee < 1888 || $annee > 2100) {
-                $errors['annee'] = "L'année doit être comprise entre 1888 et 2100.";
-                $annee = null;
-            }
-        }
-
-        // Note (facultative) : 0 à 10
-        $note = null;
-        $rawNote = str_replace(',', '.', trim((string) ($_POST['note'] ?? '')));
-        if ($rawNote !== '') {
-            if (!is_numeric($rawNote) || (float) $rawNote < 0 || (float) $rawNote > 10) {
-                $errors['note'] = 'La note doit être comprise entre 0 et 10.';
-            } else {
-                $note = round((float) $rawNote, 1);
-            }
-        }
-
-        // Catégorie (facultative, mais doit exister)
-        $idCategorie = null;
-        $rawCat = (string) ($_POST['id_categorie'] ?? '');
-        if ($rawCat !== '') {
-            $idCategorie = (int) $rawCat;
-            if (!$this->categories()->exists($idCategorie)) {
-                $errors['id_categorie'] = "Cette catégorie n'existe pas.";
-                $idCategorie = null;
-            }
-        }
-
-        // Image (facultative)
-        [$image, $imgError] = $this->handleImage($existing['image'] ?? null);
-        if ($imgError) {
-            $errors['image'] = $imgError;
-        }
-
-        return [[
+        return [
+            'errors'       => $errors,
             'titre'        => $titre,
-            'description'  => $description !== '' ? $description : null,
-            'image'        => $image,
+            'description'  => $description,
             'annee'        => $annee,
             'type'         => $type,
             'statut'       => $statut,

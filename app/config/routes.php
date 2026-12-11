@@ -1,6 +1,19 @@
 <?php
 
+use app\controllers\AuthController;
+use app\controllers\CategorieController;
+use app\controllers\CorbeilleController;
+use app\controllers\DashboardController;
+use app\controllers\FilmController;
+use app\controllers\UtilisateurController;
+use app\middlewares\AdminMiddleware;
+use app\middlewares\AuthMiddleware;
+use app\middlewares\GuestMiddleware;
 use app\middlewares\SecurityHeadersMiddleware;
+use app\models\CategorieModel;
+use app\models\FilmModel;
+use app\models\ParametreModel;
+use app\models\UtilisateurModel;
 use flight\Engine;
 use flight\net\Router;
 
@@ -15,55 +28,42 @@ use app\controllers\CorbeilleController;
  * @var Engine $app
  */
 
-// Toutes les routes du groupe passent par SecurityHeadersMiddleware
-$router->group('', function(Router $router) use ($app) {
+$db = $app->db();
+$utilisateurModel = new UtilisateurModel($db);
+$parametreModel   = new ParametreModel($db);
+$filmModel        = new FilmModel($db);
+$categorieModel   = new CategorieModel($db);
 
-    // ------------------------------------------------------------------
-    // Accueil
-    // ------------------------------------------------------------------
+$authController      = new AuthController($app, $utilisateurModel, $parametreModel);
+$userController      = new UtilisateurController($app, $utilisateurModel, $parametreModel);
+$dashboardController = new DashboardController($app, $filmModel);
+$filmController      = new FilmController($app, $filmModel, $categorieModel);
+$categorieController = new CategorieController($app, $categorieModel);
+$corbeilleController = new CorbeilleController($app, $filmModel);
+
+$router->group('', function(Router $router) use (
+    $app, $authController, $userController, $dashboardController,
+    $filmController, $categorieController, $corbeilleController
+) {
+
     $router->get('/', function() use ($app) {
-        $app->redirect('/dashboard');
-    });
-
-    // ------------------------------------------------------------------
-    // Module authentification (Marouane)
-    // ------------------------------------------------------------------
-    $router->get('/login', function() use ($app) {
-        $app->render('authentification/login');
-    });
-    $router->post('/login', function() use ($app) {
-        // TODO : logique de connexion
-        $app->redirect('/dashboard');
-    });
-
-    $router->get('/inscription', function() use ($app) {
-        $app->render('authentification/register');
-    });
-    $router->post('/inscription', function() use ($app) {
-        // TODO : logique d'inscription
+        \app\helpers\SessionHelper::init();
+        if (\app\helpers\SessionHelper::isConnected()) {
+            $app->redirect('/dashboard');
+        }
         $app->redirect('/login');
     });
 
-    $router->get('/mot-de-passe-oublie', function() use ($app) {
-        $app->render('authentification/forgot_password');
-    });
-    $router->post('/mot-de-passe-oublie', function() use ($app) {
-        // TODO : vérification de l'email
-        $app->redirect('/reinitialiser-mot-de-passe');
-    });
-
-    $router->get('/reinitialiser-mot-de-passe', function() use ($app) {
-        $app->render('authentification/reset_password');
-    });
-    $router->post('/reinitialiser-mot-de-passe', function() use ($app) {
-        // TODO : réinitialisation du mot de passe
-        $app->redirect('/login');
-    });
-
-    $router->get('/deconnexion', function() use ($app) {
-        // TODO : détruire la session
-        $app->redirect('/login');
-    });
+    // Auth
+    $router->get('/login', [$authController, 'login'])->addMiddleware(GuestMiddleware::class);
+    $router->post('/login', [$authController, 'doLogin'])->addMiddleware(GuestMiddleware::class);
+    $router->get('/inscription', [$authController, 'register'])->addMiddleware(GuestMiddleware::class);
+    $router->post('/inscription', [$authController, 'doRegister'])->addMiddleware(GuestMiddleware::class);
+    $router->get('/mot-de-passe-oublie', [$authController, 'forgotPassword'])->addMiddleware(GuestMiddleware::class);
+    $router->post('/mot-de-passe-oublie', [$authController, 'doForgotPassword'])->addMiddleware(GuestMiddleware::class);
+    $router->get('/reinitialiser-mot-de-passe', [$authController, 'resetPassword'])->addMiddleware(GuestMiddleware::class);
+    $router->post('/reinitialiser-mot-de-passe', [$authController, 'doResetPassword'])->addMiddleware(GuestMiddleware::class);
+    $router->post('/deconnexion', [$authController, 'logout'])->addMiddleware(AuthMiddleware::class);
 
     // ------------------------------------------------------------------
     // Module utilisateur (Marouane)
@@ -198,9 +198,6 @@ $router->group('', function(Router $router) use ($app) {
 
 }, [ SecurityHeadersMiddleware::class ]);
 
-// ----------------------------------------------------------------------
-// Page 404 (déclarée hors du groupe, à placer à la fin du fichier)
-// ----------------------------------------------------------------------
 $app->map('notFound', function() use ($app) {
     $app->response()->status(404);
     $app->render('erreur/404');

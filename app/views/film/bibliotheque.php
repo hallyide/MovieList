@@ -1,14 +1,16 @@
 <?php
-$titre  = 'Ma bibliothèque';
+$titre  = 'Ma bibliotheque';
 $active = 'bibliotheque';
 
-$hasFilters = $filters['q'] !== '' || $filters['type'] !== '' || $filters['statut'] !== '' || $filters['categorie'] > 0;
+use app\helpers\FlashHelper;
 
-// URL de pagination qui conserve recherche, filtres et tri
-$pageUrl = function (int $p) use ($filters): string {
-    $params = array_filter(array_merge($filters, ['page' => $p]), fn($v) => $v !== '' && $v !== 0);
-    return '/bibliotheque?' . http_build_query($params);
-};
+$flash = FlashHelper::get();
+$categories = $categories ?? [];
+$films = $films ?? [];
+$filters = $filters ?? ['q'=>'','type'=>'','statut'=>'','categorie'=>'','tri'=>'date_desc'];
+$page = $page ?? 1;
+$pages = $pages ?? 1;
+$total = $total ?? 0;
 
 include __DIR__ . '/../layout/header.php';
 ?>
@@ -30,7 +32,7 @@ include __DIR__ . '/../layout/header.php';
     </div>
 
     <select name="categorie">
-        <option value="">Toutes les catégories</option>
+        <option value="">Toutes les categories</option>
         <?php foreach ($categories as $c): ?>
             <option value="<?= (int)$c['id'] ?>" <?= $filters['categorie'] === (int)$c['id'] ? 'selected' : '' ?>><?= e($c['nom']) ?></option>
         <?php endforeach; ?>

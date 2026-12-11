@@ -11,7 +11,7 @@ include_once __DIR__ . '/../layout/_fonctions.php';
     </div>
     <div class="film-body">
         <h3 class="film-title"><?= e($f['titre']) ?></h3>
-        <p class="film-meta"><?= e($f['annee']) ?> · <?= e($f['categorie']) ?></p>
+        <p class="film-meta"><?= e($f['annee'] ?? '') ?> · <?= e($f['categorie'] ?? 'Sans categorie') ?></p>
         <span class="badge <?= e($LABELS_STATUT[$f['statut']]['classe']) ?>">
             <?= e($LABELS_STATUT[$f['statut']]['label']) ?>
         </span>

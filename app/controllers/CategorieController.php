@@ -1,117 +1,114 @@
 <?php
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
-use Flight;
+use app\helpers\FlashHelper;
+use app\helpers\SessionHelper;
 use app\models\CategorieModel;
+use flight\Engine;
 
-use app\models\FilmModel;
-class CategorieController extends BaseController
+class CategorieController
 {
-    private function model(): CategorieModel
+    protected Engine $app;
+    protected CategorieModel $categorieModel;
+
+    public function __construct(Engine $app, CategorieModel $categorieModel)
     {
-        return new CategorieModel(Flight::db());
+        $this->app = $app;
+        $this->categorieModel = $categorieModel;
     }
 
-    // GET /categories
+    private function ensureAuth(): ?array
+    {
+        SessionHelper::init();
+        $user = SessionHelper::getUser();
+        if (!$user) {
+            $this->app->redirect('/login');
+            return null;
+        }
+        return $user;
+    }
+
     public function index(): void
     {
-        $uid = $this->userId();
-        $selected = null;
+        $user = $this->ensureAuth();
+        if (!$user) return;
+
+        $categories = $this->categorieModel->all();
+        $voir = isset($_GET['voir']) ? (int)$_GET['voir'] : null;
         $filmsCategorie = [];
+        $selected = null;
 
-        try {
-            $categories = $this->model()->getAllWithCount($uid);
-
-            $voir = (int) (Flight::request()->query['voir'] ?? 0);
-            if ($voir > 0 && ($selected = $this->model()->findById($voir))) {
-                $filmsCategorie = (new FilmModel(Flight::db()))->getByCategorie($voir, $uid);
+        if ($voir) {
+            $selected = $this->categorieModel->findById($voir);
+            if ($selected) {
+                $filmsCategorie = $this->categorieModel->filmsByCategorie($voir, $user['id']);
             }
-        } catch (\Throwable $e) {
-            $this->logError($e);
-            $this->flash('error', 'Impossible de charger les catégories.');
-            $categories = [];
         }
 
-        Flight::render('categorie/index', [
-            'categories'     => $categories,
-            'selected'       => $selected,
-            'filmsCategorie' => $filmsCategorie,
+        $this->app->render('categorie/index', [
+            'categories'       => $categories,
+            'selected'         => $selected,
+            'films_categorie'  => $filmsCategorie,
         ]);
     }
 
-    // POST /categories/ajouter
     public function store(): void
     {
-        $nom = trim((string) ($_POST['nom'] ?? ''));
+        $user = $this->ensureAuth();
+        if (!$user) return;
 
-        if ($error = $this->validateNom($nom, null)) {
-            $this->flash('error', $error);
-            $this->redirect('/categories');
+        $nom = trim($_POST['nom'] ?? '');
+        if ($nom === '') {
+            FlashHelper::set('error', 'Le nom de la catégorie est obligatoire.');
+            $this->app->redirect('/categories');
             return;
         }
 
-        try {
-            $this->model()->create($nom);
-            $this->flash('success', 'Catégorie ajoutée avec succès.');
-        } catch (\Throwable $e) {
-            $this->logError($e);
-            $this->flash('error', "Impossible d'ajouter la catégorie.");
+        if ($this->categorieModel->findByName($nom)) {
+            FlashHelper::set('error', 'Une catégorie portant ce nom existe déjà.');
+            $this->app->redirect('/categories');
+            return;
         }
-        $this->redirect('/categories');
+
+        $this->categorieModel->create($nom);
+        FlashHelper::set('success', 'Catégorie ajoutée.');
+        $this->app->redirect('/categories');
     }
 
-    // POST /categories/@id/modifier
     public function update(int $id): void
     {
-        if (!$this->model()->exists($id)) {
-            $this->notFound();
+        $user = $this->ensureAuth();
+        if (!$user) return;
+
+        $nom = trim($_POST['nom'] ?? '');
+        if ($nom === '') {
+            FlashHelper::set('error', 'Le nom de la catégorie est obligatoire.');
+            $this->app->redirect('/categories');
             return;
         }
 
-        $nom = trim((string) ($_POST['nom'] ?? ''));
-        if ($error = $this->validateNom($nom, $id)) {
-            $this->flash('error', $error);
-            $this->redirect('/categories');
+        $existing = $this->categorieModel->findByName($nom);
+        if ($existing && (int)$existing['id'] !== $id) {
+            FlashHelper::set('error', 'Une catégorie portant ce nom existe déjà.');
+            $this->app->redirect('/categories');
             return;
         }
 
-        try {
-            $this->model()->update($id, $nom);
-            $this->flash('success', 'Catégorie modifiée avec succès.');
-        } catch (\Throwable $e) {
-            $this->logError($e);
-            $this->flash('error', 'Impossible de modifier la catégorie.');
-        }
-        $this->redirect('/categories');
+        $this->categorieModel->update($id, $nom);
+        FlashHelper::set('success', 'Catégorie modifiée.');
+        $this->app->redirect('/categories');
     }
 
-    // POST /categories/@id/supprimer
     public function delete(int $id): void
     {
-        if (!$this->model()->exists($id)) {
-            $this->notFound();
-            return;
-        }
+        $user = $this->ensureAuth();
+        if (!$user) return;
 
-        try {
-            $this->model()->delete($id);
-            $this->flash('success', 'Catégorie supprimée. Les films associés sont conservés sans catégorie.');
-        } catch (\Throwable $e) {
-            $this->logError($e);
-            $this->flash('error', 'Impossible de supprimer la catégorie.');
-        }
-        $this->redirect('/categories');
-    }
-
-    private function validateNom(string $nom, ?int $excludeId): ?string
-    {
-        if ($nom === '' || mb_strlen($nom) > 100) {
-            return 'Le nom de la catégorie est obligatoire (100 caractères maximum).';
-        }
-        if ($this->model()->nameExists($nom, $excludeId)) {
-            return 'Cette catégorie existe déjà.';
-        }
-        return null;
+        $this->categorieModel->delete($id);
+        FlashHelper::set('success', 'Catégorie supprimée.');
+        $this->app->redirect('/categories');
     }
 }

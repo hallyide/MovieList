@@ -1,6 +1,11 @@
 <?php
-$titre  = 'Détail du film';
+$titre  = 'Detail du film';
 $active = 'bibliotheque';
+
+use app\helpers\FlashHelper;
+
+$flash = FlashHelper::get();
+$film = $film ?? null;
 $f = $film;
 
 include __DIR__ . '/../layout/header.php';
@@ -8,7 +13,7 @@ include __DIR__ . '/../layout/header.php';
 
 <div class="page-head">
     <div>
-        <a href="/bibliotheque" class="link small">← Retour à la bibliothèque</a>
+        <a href="/bibliotheque" class="link small">← Retour à la bibliotheque</a>
     </div>
 </div>
 
@@ -22,16 +27,30 @@ include __DIR__ . '/../layout/header.php';
             <?php endif; ?>
         </div>
     </div>
+<?php else: ?>
+    <article class="detail">
+        <div class="detail-poster">
+            <div class="poster poster-lg" style="--c1: <?= e($film['c1'] ?? '#1e3a8a') ?>; --c2: <?= e($film['c2'] ?? '#0ea5e9') ?>;">
+                <span><?= e(mb_substr($film['titre'], 0, 1)) ?></span>
+            </div>
+        </div>
 
-    <div class="detail-info card">
-        <div class="detail-top">
-            <div>
-                <h1><?= e($f['titre']) ?></h1>
-                <div class="detail-tags">
-                    <span class="badge badge-muted"><?= e($LABELS_TYPE[$f['type']]) ?></span>
-                    <span class="badge badge-muted"><?= e($f['categorie']) ?></span>
-                    <span class="badge <?= e($LABELS_STATUT[$f['statut']]['classe']) ?>"><?= e($LABELS_STATUT[$f['statut']]['label']) ?></span>
+        <div class="detail-info card">
+            <div class="detail-top">
+                <div>
+                    <h1><?= e($film['titre']) ?></h1>
+                    <div class="detail-tags">
+                        <span class="badge badge-muted"><?= e($LABELS_TYPE[$film['type']] ?? $film['type']) ?></span>
+                        <span class="badge badge-muted"><?= e($film['categorie'] ?? 'Sans categorie') ?></span>
+                        <span class="badge <?= e($LABELS_STATUT[$film['statut']]['classe'] ?? 'badge-muted') ?>"><?= e($LABELS_STATUT[$film['statut']]['label'] ?? $film['statut']) ?></span>
+                    </div>
                 </div>
+                <?php if ($film['note'] !== null): ?>
+                    <div class="rating">
+                        <span class="rating-star">★</span>
+                        <span class="rating-value"><?= number_format((float)$film['note'], 1) ?></span><small>/10</small>
+                    </div>
+                <?php endif; ?>
             </div>
             <?php if ($f['note'] !== null): ?>
                 <div class="rating">
@@ -56,8 +75,7 @@ include __DIR__ . '/../layout/header.php';
             <a href="/film/<?= (int)$f['id'] ?>/modifier" class="btn btn-primary">Modifier</a>
             <button type="button" class="btn btn-danger" data-dialog="dialog-supprimer">Supprimer</button>
         </div>
-    </div>
-</article>
+    </article>
 
 <dialog id="dialog-supprimer" class="modal">
     <form method="post" action="/film/<?= (int)$f['id'] ?>/supprimer">

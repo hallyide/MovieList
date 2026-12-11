@@ -1,0 +1,25 @@
+[data-theme="dark"] {
+    --color-bg: #1b1419;
+    --color-surface: #241b21;
+    --color-surface-soft: #2c2229;
+    --color-border: #3b2d36;
+    --color-border-strong: #4a3641;
+    --color-text: #f3ebef;
+    --color-text-soft: #d7c6cf;
+    --color-text-muted: #b69faa;
+    --color-primary-100: #412735;
+    --shadow-1: 0 8px 18px rgba(0, 0, 0, 0.3);
+    --shadow-2: 0 14px 30px rgba(0, 0, 0, 0.35);
+    --shadow-3: 0 20px 46px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] body {
+    background: radial-gradient(circle at 0% 0%, #2a1c24 0%, var(--color-bg) 52%);
+}
+
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select,
+[data-theme="dark"] .form-group textarea {
+    background: #2b2228;
+    color: var(--color-text);
+}

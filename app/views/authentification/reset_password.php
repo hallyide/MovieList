@@ -1,17 +1,25 @@
 <?php
 $titre = 'Nouveau mot de passe';
 include __DIR__ . '/../layout/auth_header.php';
+
+use app\helpers\FlashHelper;
+
+$flash = FlashHelper::get();
+$token = $_GET['token'] ?? '';
 ?>
-
 <h1>Nouveau mot de passe</h1>
-<p class="muted mb-lg">Choisis un nouveau mot de passe pour <strong>marouane@mail.com</strong>.</p>
+<p class="muted mb-lg">Choisis un nouveau mot de passe.</p>
 
-<div class="alert alert-danger">Les mots de passe ne correspondent pas.</div>
+<?php if ($flash): ?>
+    <div class="alert alert-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
+<?php endif; ?>
 
 <form method="post" action="/reinitialiser-mot-de-passe" data-loading>
+    <input type="hidden" name="token" value="<?= e($token) ?>">
+
     <div class="form-group">
         <label for="mot_de_passe">Nouveau mot de passe</label>
-        <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="8 caractères minimum" required>
+        <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="8 caracteres minimum" required>
     </div>
 
     <div class="form-group">
@@ -20,7 +28,7 @@ include __DIR__ . '/../layout/auth_header.php';
     </div>
 
     <button type="submit" class="btn btn-primary btn-block">
-        <span class="spinner"></span><span class="btn-label">Réinitialiser</span>
+        <span class="spinner"></span><span class="btn-label">Reinitialiser</span>
     </button>
 </form>
 

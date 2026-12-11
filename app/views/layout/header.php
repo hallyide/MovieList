@@ -1,12 +1,18 @@
 <?php
 include __DIR__ . '/_fonctions.php';
 
+use app\helpers\SessionHelper;
+
+SessionHelper::init();
+
 $titre  = $titre  ?? 'MovieList';
 $active = $active ?? '';
-// Valeurs fictives (la vraie logique viendra de la session)
-$role      = $role      ?? 'ADMIN';          // ADMIN ou UTILISATEUR
-$user_nom  = $user_nom  ?? 'Rakoto Marouane';
-$user_init = $user_init ?? 'RM';
+
+// Donnees utilisateur depuis la session
+$user = SessionHelper::getUser();
+$role      = $user['role']     ?? 'UTILISATEUR';
+$user_nom  = $user['prenom'] . ' ' . $user['nom']  ?? 'Utilisateur';
+$user_init = strtoupper(substr($user['prenom'] ?? 'U', 0, 1) . substr($user['nom'] ?? 'U', 0, 1));
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -27,13 +33,13 @@ $user_init = $user_init ?? 'RM';
 
         <nav class="nav">
             <a href="/dashboard"    class="nav-link <?= $active === 'dashboard'    ? 'active' : '' ?>"><span>📊</span> Dashboard</a>
-            <a href="/bibliotheque" class="nav-link <?= $active === 'bibliotheque' ? 'active' : '' ?>"><span>🎞️</span> Ma bibliothèque</a>
-            <a href="/categories"   class="nav-link <?= $active === 'categories'   ? 'active' : '' ?>"><span>🏷️</span> Catégories</a>
+            <a href="/bibliotheque" class="nav-link <?= $active === 'bibliotheque' ? 'active' : '' ?>"><span>🎞️</span> Ma bibliotheque</a>
+            <a href="/categories"   class="nav-link <?= $active === 'categories'   ? 'active' : '' ?>"><span>🏷️</span> Categories</a>
             <a href="/corbeille"    class="nav-link <?= $active === 'corbeille'    ? 'active' : '' ?>"><span>🗑️</span> Corbeille</a>
 
             <div class="nav-section">Compte</div>
             <a href="/profil"      class="nav-link <?= $active === 'profil'     ? 'active' : '' ?>"><span>👤</span> Profil</a>
-            <a href="/parametres"  class="nav-link <?= $active === 'parametres' ? 'active' : '' ?>"><span>⚙️</span> Paramètres</a>
+            <a href="/parametres"  class="nav-link <?= $active === 'parametres' ? 'active' : '' ?>"><span>⚙️</span> Parametres</a>
 
             <?php if ($role === 'ADMIN'): ?>
                 <div class="nav-section">Administration</div>
@@ -49,7 +55,9 @@ $user_init = $user_init ?? 'RM';
                     <div class="user-role"><?= e($role) ?></div>
                 </div>
             </div>
-            <a href="/deconnexion" class="btn btn-secondary btn-block">Déconnexion</a>
+            <form method="post" action="/deconnexion">
+                <button type="submit" class="btn btn-secondary btn-block">Deconnexion</button>
+            </form>
         </div>
     </aside>
 

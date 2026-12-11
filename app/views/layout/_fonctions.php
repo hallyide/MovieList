@@ -1,5 +1,5 @@
 <?php
-// Fonctions et constantes d'affichage communes (aucune logique métier)
+// Fonctions et constantes d'affichage communes (aucune logique metier)
 if (!function_exists('e')) {
     function e($valeur): string
     {
@@ -10,7 +10,7 @@ if (!function_exists('e')) {
 $LABELS_STATUT = [
     'A_REGARDER' => ['label' => 'À regarder', 'classe' => 'badge-info'],
     'EN_COURS'   => ['label' => 'En cours',   'classe' => 'badge-warning'],
-    'TERMINE'    => ['label' => 'Terminé',    'classe' => 'badge-success'],
+    'TERMINE'    => ['label' => 'Termine',    'classe' => 'badge-success'],
 ];
 
 $LABELS_TYPE = [

@@ -1,239 +1,111 @@
--- ```sql
--- -- =========================================================
--- -- MOVIELIST - CREATION COMPLETE DE LA BASE DE DONNEES
--- -- SGBD : MySQL
--- -- Encodage : UTF8MB4
--- -- =========================================================
+PRAGMA foreign_keys = ON;
 
--- CREATE DATABASE IF NOT EXISTS movielist
--- CHARACTER SET utf8mb4
--- COLLATE utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS UTILISATEUR (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    prenom TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    mot_de_passe TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'UTILISATEUR' CHECK (role IN ('ADMIN', 'GESTIONNAIRE', 'UTILISATEUR')),
+    actif INTEGER NOT NULL DEFAULT 1 CHECK (actif IN (0, 1)),
+    date_creation TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 
--- USE movielist;
+CREATE TABLE IF NOT EXISTS PARAMETRE (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    langue TEXT NOT NULL DEFAULT 'fr',
+    notifications INTEGER NOT NULL DEFAULT 1 CHECK (notifications IN (0, 1)),
+    id_utilisateur INTEGER NOT NULL UNIQUE REFERENCES UTILISATEUR(id) ON DELETE CASCADE
+);
 
--- -- =========================================================
--- -- 1. TABLE UTILISATEUR
--- -- =========================================================
+CREATE TABLE IF NOT EXISTS CATEGORIE (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL UNIQUE,
+    date_creation TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 
--- CREATE TABLE IF NOT EXISTS UTILISATEUR (
---     id INT AUTO_INCREMENT PRIMARY KEY,
---     nom VARCHAR(100) NOT NULL,
---     prenom VARCHAR(100) NOT NULL,
---     email VARCHAR(150) NOT NULL UNIQUE,
---     mot_de_passe VARCHAR(255) NOT NULL,
+CREATE TABLE IF NOT EXISTS FILM (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    titre TEXT NOT NULL,
+    description TEXT,
+    image TEXT,
+    annee INTEGER CHECK (annee IS NULL OR (annee >= 1888 AND annee <= 2100)),
+    type TEXT NOT NULL DEFAULT 'FILM' CHECK (type IN ('FILM', 'SERIE')),
+    statut TEXT NOT NULL DEFAULT 'A_REGARDER' CHECK (statut IN ('A_REGARDER', 'EN_COURS', 'TERMINE')),
+    note REAL CHECK (note IS NULL OR (note >= 0 AND note <= 10)),
+    prix INTEGER NOT NULL DEFAULT 0 CHECK (prix >= 0),
+    est_supprime INTEGER NOT NULL DEFAULT 0 CHECK (est_supprime IN (0, 1)),
+    date_creation TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    date_modification TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    date_suppression TEXT,
+    id_utilisateur INTEGER NOT NULL REFERENCES UTILISATEUR(id) ON DELETE CASCADE,
+    id_categorie INTEGER REFERENCES CATEGORIE(id) ON DELETE SET NULL
+);
 
---     role ENUM('ADMIN', 'UTILISATEUR')
---         NOT NULL DEFAULT 'UTILISATEUR',
+CREATE INDEX IF NOT EXISTS idx_film_utilisateur ON FILM(id_utilisateur);
+CREATE INDEX IF NOT EXISTS idx_film_categorie ON FILM(id_categorie);
+CREATE INDEX IF NOT EXISTS idx_film_statut ON FILM(statut);
+CREATE INDEX IF NOT EXISTS idx_film_disponible ON FILM(est_supprime, prix);
 
---     actif BOOLEAN NOT NULL DEFAULT TRUE,
+CREATE TABLE IF NOT EXISTS PASSWORD_RESET (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL UNIQUE REFERENCES UTILISATEUR(email) ON DELETE CASCADE,
+    token TEXT NOT NULL UNIQUE,
+    expires_at TEXT NOT NULL,
+    date_creation TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 
---     date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
--- ) ENGINE=InnoDB;
-
--- -- =========================================================
--- -- 2. TABLE PARAMETRE
--- -- Un utilisateur possede un seul ensemble de parametres.
--- -- =========================================================
-
--- CREATE TABLE IF NOT EXISTS PARAMETRE (
---     id INT AUTO_INCREMENT PRIMARY KEY,
-
---     langue VARCHAR(10) NOT NULL DEFAULT 'fr',
-
---     notifications BOOLEAN NOT NULL DEFAULT TRUE,
-
---     id_utilisateur INT NOT NULL UNIQUE,
-
---     CONSTRAINT fk_parametre_utilisateur
---         FOREIGN KEY (id_utilisateur)
---         REFERENCES UTILISATEUR(id)
---         ON DELETE CASCADE
--- ) ENGINE=InnoDB;
-
--- -- =========================================================
--- -- 3. TABLE CATEGORIE
--- -- Les categories sont communes à tous les utilisateurs.
--- -- =========================================================
-
--- CREATE TABLE IF NOT EXISTS CATEGORIE (
---     id INT AUTO_INCREMENT PRIMARY KEY,
-
---     nom VARCHAR(100) NOT NULL UNIQUE,
-
---     date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
--- ) ENGINE=InnoDB;
-
--- -- =========================================================
--- -- 4. TABLE FILM
--- -- FILM contient les films et les series des utilisateurs.
--- -- =========================================================
-
--- CREATE TABLE IF NOT EXISTS FILM (
---     id INT AUTO_INCREMENT PRIMARY KEY,
-
---     titre VARCHAR(200) NOT NULL,
-
---     description TEXT,
-
---     image VARCHAR(500),
-
---     annee INT,
-
---     type ENUM('FILM', 'SERIE')
---         NOT NULL DEFAULT 'FILM',
-
---     statut ENUM('A_REGARDER', 'EN_COURS', 'TERMINE')
---         NOT NULL DEFAULT 'A_REGARDER',
-
---     note DECIMAL(3,1) DEFAULT NULL,
-
---     est_supprime BOOLEAN NOT NULL DEFAULT FALSE,
-
---     date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
---     date_modification DATETIME
---         DEFAULT CURRENT_TIMESTAMP
---         ON UPDATE CURRENT_TIMESTAMP,
-
---     date_suppression DATETIME DEFAULT NULL,
-
---     id_utilisateur INT NOT NULL,
-
---     id_categorie INT DEFAULT NULL,
-
---     CONSTRAINT fk_film_utilisateur
---         FOREIGN KEY (id_utilisateur)
---         REFERENCES UTILISATEUR(id)
---         ON DELETE CASCADE,
-
---     CONSTRAINT fk_film_categorie
---         FOREIGN KEY (id_categorie)
---         REFERENCES CATEGORIE(id)
---         ON DELETE SET NULL,
-
---     CONSTRAINT chk_film_note
---         CHECK (note IS NULL OR (note >= 0 AND note <= 10)),
-
---     CONSTRAINT chk_film_annee
---         CHECK (annee IS NULL OR (annee >= 1888 AND annee <= 2100))
--- ) ENGINE=InnoDB;
-
--- -- =========================================================
--- -- 5. INDEX POUR AMELIORER LES RECHERCHES
--- -- =========================================================
-
--- CREATE INDEX idx_film_utilisateur
--- ON FILM(id_utilisateur);
-
--- CREATE INDEX idx_film_categorie
--- ON FILM(id_categorie);
-
--- CREATE INDEX idx_film_statut
--- ON FILM(statut);
-
--- CREATE INDEX idx_film_type
--- ON FILM(type);
-
--- CREATE INDEX idx_film_supprime
--- ON FILM(est_supprime);
-
--- -- =========================================================
--- -- 6. CATEGORIES PAR DEFAUT
--- -- =========================================================
-
--- INSERT IGNORE INTO CATEGORIE (nom) VALUES
--- ('Action'),
--- ('Aventure'),
--- ('Animation'),
--- ('Comedie'),
--- ('Drame'),
--- ('Fantastique'),
--- ('Horreur'),
--- ('Romance'),
--- ('Science-fiction'),
--- ('Thriller'),
--- ('Documentaire'),
--- ('Policier');
-
--- -- =========================================================
--- -- 6. TABLE PASSWORD_RESET (jetons de reinitialisation)
--- -- =========================================================
-
--- CREATE TABLE IF NOT EXISTS PASSWORD_RESET (
---     id INT AUTO_INCREMENT PRIMARY KEY,
-
---     email VARCHAR(150) NOT NULL,
-
---     token VARCHAR(64) NOT NULL UNIQUE,
-
---     expires_at DATETIME NOT NULL,
-
---     date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
---     CONSTRAINT fk_password_reset_utilisateur
---         FOREIGN KEY (email)
---         REFERENCES UTILISATEUR(email)
---         ON DELETE CASCADE
--- ) ENGINE=InnoDB;
-
--- CREATE INDEX idx_password_reset_token ON PASSWORD_RESET(token);
-
--- -- =========================================================
--- -- 7. COMPTE ADMINISTRATEUR INITIAL
--- -- IMPORTANT :
--- -- Remplacer HASH_DU_MOT_DE_PASSE par un vrai hash PHP.
--- -- Ne jamais enregistrer un mot de passe en clair.
--- -- =========================================================
-
--- INSERT IGNORE INTO UTILISATEUR (
---     nom,
---     prenom,
---     email,
---     mot_de_passe,
---     role
--- ) VALUES (
---     'Admin',
---     'Admin',
---     'admin@movielist.com',
---     'HASH_DU_MOT_DE_PASSE',
---     'ADMIN'
--- );
-
--- Ajout du rôle GESTIONNAIRE
-ALTER TABLE UTILISATEUR
-MODIFY role ENUM('ADMIN', 'GESTIONNAIRE', 'UTILISATEUR')
-NOT NULL DEFAULT 'UTILISATEUR';
-
--- Suggestions de catégories (Utilisateur -> Gestionnaire)
 CREATE TABLE IF NOT EXISTS SUGGESTION_CATEGORIE (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(100) NOT NULL,
-    statut ENUM('EN_ATTENTE', 'ACCEPTEE', 'REFUSEE') NOT NULL DEFAULT 'EN_ATTENTE',
-    motif_refus VARCHAR(255) DEFAULT NULL,
-    date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    date_traitement DATETIME DEFAULT NULL,
-    id_utilisateur INT NOT NULL,
-    id_traitant INT DEFAULT NULL,
-    CONSTRAINT fk_sugg_utilisateur FOREIGN KEY (id_utilisateur)
-        REFERENCES UTILISATEUR(id) ON DELETE CASCADE,
-    CONSTRAINT fk_sugg_traitant FOREIGN KEY (id_traitant)
-        REFERENCES UTILISATEUR(id) ON DELETE SET NULL
-) ENGINE=InnoDB;
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    statut TEXT NOT NULL DEFAULT 'EN_ATTENTE' CHECK (statut IN ('EN_ATTENTE', 'ACCEPTEE', 'REFUSEE')),
+    motif_refus TEXT,
+    date_creation TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    date_traitement TEXT,
+    id_utilisateur INTEGER NOT NULL REFERENCES UTILISATEUR(id) ON DELETE CASCADE,
+    id_traitant INTEGER REFERENCES UTILISATEUR(id) ON DELETE SET NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sugg_statut ON SUGGESTION_CATEGORIE(statut);
 
--- Journal des actions sensibles (consulté par l'ADMIN)
 CREATE TABLE IF NOT EXISTS JOURNAL (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    action VARCHAR(100) NOT NULL,
-    details VARCHAR(255) DEFAULT NULL,
-    date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    id_utilisateur INT DEFAULT NULL,
-    CONSTRAINT fk_journal_utilisateur FOREIGN KEY (id_utilisateur)
-        REFERENCES UTILISATEUR(id) ON DELETE SET NULL
-) ENGINE=InnoDB;
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    action TEXT NOT NULL,
+    details TEXT,
+    date_creation TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_utilisateur INTEGER REFERENCES UTILISATEUR(id) ON DELETE SET NULL
+);
 
-CREATE INDEX idx_sugg_statut ON SUGGESTION_CATEGORIE(statut);
+CREATE TABLE IF NOT EXISTS image (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    desce TEXT,
+    path TEXT
+);
 
--- -- =========================================================
--- -- FIN DU SCRIPT
--- -- =========================================================
--- ```
+-- Client stores the purchaser's email; amounts are integer Ariary values.
+CREATE TABLE IF NOT EXISTS commandes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    client TEXT NOT NULL,
+    montant INTEGER NOT NULL CHECK (montant >= 0),
+    statut TEXT NOT NULL DEFAULT 'en_attente',
+    date_cmd TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS commande_films (
+    id_commande INTEGER NOT NULL REFERENCES commandes(id) ON DELETE CASCADE,
+    id_film INTEGER NOT NULL REFERENCES FILM(id) ON DELETE RESTRICT,
+    prix INTEGER NOT NULL CHECK (prix >= 0),
+    PRIMARY KEY (id_commande, id_film)
+);
+
+CREATE TABLE IF NOT EXISTS achats (
+    id_utilisateur INTEGER NOT NULL REFERENCES UTILISATEUR(id) ON DELETE CASCADE,
+    id_film INTEGER NOT NULL REFERENCES FILM(id) ON DELETE RESTRICT,
+    id_commande INTEGER NOT NULL REFERENCES commandes(id) ON DELETE CASCADE,
+    PRIMARY KEY (id_utilisateur, id_film)
+);
+CREATE INDEX IF NOT EXISTS idx_achats_commande ON achats(id_commande);
+
+INSERT OR IGNORE INTO CATEGORIE (nom) VALUES
+    ('Action'), ('Aventure'), ('Animation'), ('Comedie'), ('Drame'),
+    ('Fantastique'), ('Horreur'), ('Romance'), ('Science-fiction'),
+    ('Thriller'), ('Documentaire'), ('Policier');

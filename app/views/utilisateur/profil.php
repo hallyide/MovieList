@@ -8,14 +8,6 @@ use app\helpers\FlashHelper;
 $flash = FlashHelper::get();
 $u = $utilisateur ?? [];
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil</title>
-</head>
-<body>
     <div class="page-head">
     <div>
         <h1>Mon profil</h1>
@@ -35,6 +27,7 @@ $u = $utilisateur ?? [];
         <h2 class="card-title">Informations personnelles</h2>
 
         <form method="post" action="/profil" data-loading>
+            <?= \app\helpers\CsrfHelper::field() ?>
             <div class="form-grid">
                 <div class="form-group">
                     <label for="nom">Nom</label>
@@ -63,6 +56,7 @@ $u = $utilisateur ?? [];
         <h2 class="card-title">Changer le mot de passe</h2>
 
         <form method="post" action="/profil/mot-de-passe" data-loading>
+            <?= \app\helpers\CsrfHelper::field() ?>
             <div class="form-group">
                 <label for="ancien">Ancien mot de passe</label>
                 <input type="password" id="ancien" name="ancien" required>
@@ -93,5 +87,3 @@ $u = $utilisateur ?? [];
 
 <?php include __DIR__ . '/../layout/footer.php'; ?>
 
-</body>
-</html>

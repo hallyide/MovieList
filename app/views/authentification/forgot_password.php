@@ -14,6 +14,7 @@ $flash = FlashHelper::get();
 <?php endif; ?>
 
 <form method="post" action="/mot-de-passe-oublie" data-loading>
+    <?= \app\helpers\CsrfHelper::field() ?>
     <div class="form-group">
         <label for="email">Adresse email</label>
         <input type="email" id="email" name="email" placeholder="exemple@mail.com" required>

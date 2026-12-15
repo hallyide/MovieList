@@ -108,6 +108,33 @@ button {
     color: var(--color-danger-500);
 }
 
+.mb-sm {
+    margin-bottom: var(--space-2);
+}
+
+.text-right {
+    text-align: right;
+}
+
+.inline {
+    display: inline-flex;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.sep {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    margin: var(--space-4) 0;
+}
+
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

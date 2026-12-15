@@ -14,6 +14,7 @@ $flash = FlashHelper::get();
 <?php endif; ?>
 
 <form method="post" action="/inscription" data-loading>
+    <?= \app\helpers\CsrfHelper::field() ?>
     <div class="form-grid">
         <div class="form-group">
             <label for="nom">Nom</label>

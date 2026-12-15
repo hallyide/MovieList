@@ -9,6 +9,11 @@ class SessionHelper
     public static function init(): void
     {
         if (session_status() === PHP_SESSION_NONE) {
+            $sessionPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'log' . DIRECTORY_SEPARATOR . 'sessions';
+            if (!is_dir($sessionPath) && !mkdir($sessionPath, 0775, true) && !is_dir($sessionPath)) {
+                throw new \RuntimeException('Unable to create session directory: ' . $sessionPath);
+            }
+            ini_set('session.save_path', $sessionPath);
             ini_set('session.cookie_httponly', '1');
             ini_set('session.cookie_secure', '0');
             ini_set('session.use_only_cookies', '1');

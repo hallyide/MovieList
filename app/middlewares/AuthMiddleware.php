@@ -20,6 +20,7 @@ class AuthMiddleware
     {
         if (RoleHelper::current() === 'VISITEUR') {
             $this->app->redirect('/login');
+            return;
         }
     }
 }

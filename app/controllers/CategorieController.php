@@ -53,7 +53,8 @@ class CategorieController extends BaseController
         try {
             $categories = $this->model()->getAllWithCount($uid);
 
-            $voir = (int) (Flight::request()->query['voir'] ?? 0);
+            $rawVoir = Flight::request()->query['voir'] ?? 0;
+            $voir = is_scalar($rawVoir) ? max(0, (int)$rawVoir) : 0;
             if ($voir > 0 && ($selected = $this->model()->findById($voir))) {
                 $filmsCategorie = (new FilmModel(Flight::db()))->getByCategorie($voir, $uid);
             }
@@ -77,7 +78,7 @@ class CategorieController extends BaseController
             return;
         }
 
-        $nom = trim((string) ($_POST['nom'] ?? ''));
+        $nom = trim(is_scalar($_POST['nom'] ?? null) ? (string)$_POST['nom'] : '');
 
         if ($error = $this->validateNom($nom, null)) {
             $this->flash('error', $error);
@@ -97,8 +98,9 @@ class CategorieController extends BaseController
     }
 
     // POST /categories/@id/modifier
-    public function update(int $id): void
+    public function update(int|string $id): void
     {
+        $id = (int)$id;
         if (!$this->canManageCategories()) {
             return;
         }
@@ -109,7 +111,7 @@ class CategorieController extends BaseController
             return;
         }
 
-        $nom = trim((string) ($_POST['nom'] ?? ''));
+        $nom = trim(is_scalar($_POST['nom'] ?? null) ? (string)$_POST['nom'] : '');
         if ($error = $this->validateNom($nom, $id)) {
             $this->flash('error', $error);
             $this->redirect('/categories');
@@ -128,8 +130,9 @@ class CategorieController extends BaseController
     }
 
     // POST /categories/@id/supprimer
-    public function delete(int $id): void
+    public function delete(int|string $id): void
     {
+        $id = (int)$id;
         if (!$this->canManageCategories()) {
             return;
         }

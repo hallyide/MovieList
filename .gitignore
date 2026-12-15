@@ -4,7 +4,6 @@ app/config/config.php
 app/log/*
 !app/log/.gitkeep
 /rrrrr/
-/ty le izy.md
 composer.lock
 .vagrant/
 .runway-creds.json

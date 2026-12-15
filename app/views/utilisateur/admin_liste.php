@@ -12,21 +12,22 @@ $search = $search ?? '';
 $page = $page ?? 1;
 $pages = $pages ?? 1;
 $total = $total ?? 0;
+$summary = $summary ?? ['actifs' => 0, 'desactives' => 0, 'roles' => []];
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin</title>
-</head>
-<body>
     <div class="page-head">
     <div>
         <h1>Utilisateurs</h1>
         <p class="muted"><?= (int)$total ?> comptes enregistres</p>
     </div>
 </div>
+
+<section class="stats" aria-label="Résumé des comptes">
+    <div class="stat stat-success"><div class="stat-icon">👥</div><div><div class="stat-value"><?= (int)$summary['actifs'] ?></div><div class="stat-label">Comptes actifs</div></div></div>
+    <div class="stat stat-warning"><div class="stat-icon">⏸️</div><div><div class="stat-value"><?= (int)$summary['desactives'] ?></div><div class="stat-label">Comptes désactivés</div></div></div>
+    <?php foreach ($summary['roles'] as $role => $count): ?>
+        <div class="stat stat-primary"><div class="stat-icon">🛡️</div><div><div class="stat-value"><?= (int)$count ?></div><div class="stat-label"><?= e($role) ?></div></div></div>
+    <?php endforeach; ?>
+</section>
 
 <?php if ($flash): ?>
     <div class="alert alert-<?= e($flash['type']) ?>" data-dismissible>
@@ -81,6 +82,7 @@ $total = $total ?? 0;
                                     <button type="button" class="btn btn-danger btn-sm" data-dialog="dialog-desactiver-<?= (int)$u['id'] ?>">Desactiver</button>
                                 <?php else: ?>
                                     <form method="post" action="/admin/utilisateurs/<?= (int)$u['id'] ?>/reactiver" class="inline">
+                                        <?= \app\helpers\CsrfHelper::field() ?>
                                         <button type="submit" class="btn btn-success btn-sm">Reactiver</button>
                                     </form>
                                 <?php endif; ?>
@@ -90,6 +92,7 @@ $total = $total ?? 0;
 
                     <dialog id="dialog-desactiver-<?= (int)$u['id'] ?>" class="modal">
                         <form method="post" action="/admin/utilisateurs/<?= (int)$u['id'] ?>/desactiver">
+                            <?= \app\helpers\CsrfHelper::field() ?>
                             <h3>Desactiver ce compte ?</h3>
                             <p class="muted">L'utilisateur ne pourra plus se connecter tant que son compte n'est pas reactive.</p>
                             <div class="modal-actions">
@@ -114,6 +117,3 @@ $total = $total ?? 0;
 <?php endif; ?>
 
 <?php include __DIR__ . '/../layout/footer.php'; ?>
-
-</body>
-</html>

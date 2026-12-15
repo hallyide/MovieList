@@ -95,7 +95,7 @@ include __DIR__ . '/../layout/header.php';
     <!-- Ajouter -->
     <dialog id="dialog-ajouter" class="modal">
         <form method="post" action="/categories/ajouter">
-            <?= csrf_field() ?>
+            <?= \app\helpers\CsrfHelper::field() ?>
             <h3>Nouvelle catégorie</h3>
             <div class="form-group">
                 <label for="nom_ajout">Nom</label>
@@ -112,7 +112,7 @@ include __DIR__ . '/../layout/header.php';
         <!-- Modifier -->
         <dialog id="dialog-modifier-<?= (int)$c['id'] ?>" class="modal">
             <form method="post" action="/categories/<?= (int)$c['id'] ?>/modifier">
-                <?= csrf_field() ?>
+                <?= \app\helpers\CsrfHelper::field() ?>
                 <h3>Modifier la catégorie</h3>
                 <div class="form-group">
                     <label for="nom_modif_<?= (int)$c['id'] ?>">Nom</label>
@@ -128,7 +128,7 @@ include __DIR__ . '/../layout/header.php';
         <!-- Supprimer -->
         <dialog id="dialog-supprimer-<?= (int)$c['id'] ?>" class="modal">
             <form method="post" action="/categories/<?= (int)$c['id'] ?>/supprimer">
-                <?= csrf_field() ?>
+                <?= \app\helpers\CsrfHelper::field() ?>
                 <h3>Supprimer « <?= e($c['nom']) ?> » ?</h3>
                 <p class="muted">Les films associés ne seront pas supprimés, ils n'auront simplement plus de catégorie.</p>
                 <div class="modal-actions">
@@ -144,7 +144,7 @@ include __DIR__ . '/../layout/header.php';
     <!-- Suggérer -->
     <dialog id="dialog-suggerer" class="modal">
         <form method="post" action="/categories/suggerer">
-            <?= csrf_field() ?>
+            <?= \app\helpers\CsrfHelper::field() ?>
             <h3>Suggérer une catégorie</h3>
             <p class="muted">Un gestionnaire examinera ta demande. Tu verras sa décision dans « Mes suggestions ».</p>
             <div class="form-group">

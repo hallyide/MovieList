@@ -10,14 +10,6 @@ use app\helpers\FlashHelper;
 
 $flash = FlashHelper::get();
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin-edit</title>
-</head>
-<body>
     <div class="page-head">
     <div>
         <a href="/admin/utilisateurs" class="link small">← Retour à la liste</a>
@@ -39,6 +31,7 @@ $flash = FlashHelper::get();
         <h2 class="card-title">Informations</h2>
 
         <form method="post" action="/admin/utilisateurs/<?= (int)($u['id'] ?? 0) ?>" data-loading>
+            <?= \app\helpers\CsrfHelper::field() ?>
             <div class="form-grid">
                 <div class="form-group">
                     <label for="nom">Nom</label>
@@ -55,14 +48,6 @@ $flash = FlashHelper::get();
                 <input type="email" id="email" name="email" value="<?= e($u['email'] ?? '') ?>" required>
             </div>
 
-            <div class="form-group">
-                <label for="role">Rôle</label>
-                <select id="role" name="role">
-                    <option value="UTILISATEUR" <?= ($u['role'] ?? '') === 'UTILISATEUR' ? 'selected' : '' ?>>UTILISATEUR</option>
-                    <option value="ADMIN" <?= ($u['role'] ?? '') === 'ADMIN' ? 'selected' : '' ?>>ADMIN</option>
-                </select>
-            </div>
-
             <div class="form-actions">
                 <a href="/admin/utilisateurs" class="btn btn-secondary">Annuler</a>
                 <button type="submit" class="btn btn-primary">
@@ -73,6 +58,20 @@ $flash = FlashHelper::get();
     </section>
 
     <section class="card">
+        <h2 class="card-title">Rôle</h2>
+        <form method="post" action="/admin/utilisateurs/<?= (int)($u['id'] ?? 0) ?>/role">
+            <?= \app\helpers\CsrfHelper::field() ?>
+            <div class="form-group">
+                <label for="role">Rôle du compte</label>
+                <select id="role" name="role" <?= (int)($u['id'] ?? 0) === (int)($_SESSION['user']['id'] ?? 0) ? 'disabled' : '' ?>>
+                    <option value="UTILISATEUR" <?= ($u['role'] ?? '') === 'UTILISATEUR' ? 'selected' : '' ?>>UTILISATEUR</option>
+                    <option value="GESTIONNAIRE" <?= ($u['role'] ?? '') === 'GESTIONNAIRE' ? 'selected' : '' ?>>GESTIONNAIRE</option>
+                    <option value="ADMIN" <?= ($u['role'] ?? '') === 'ADMIN' ? 'selected' : '' ?>>ADMIN</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary" <?= (int)($u['id'] ?? 0) === (int)($_SESSION['user']['id'] ?? 0) ? 'disabled' : '' ?>>Enregistrer le rôle</button>
+        </form>
+        <hr class="sep">
         <h2 class="card-title">Resume</h2>
         <dl class="meta-list">
             <div><dt>Statut</dt><dd><?= !empty($u['actif']) ? 'Actif' : 'Desactive' ?></dd></div>
@@ -82,12 +81,22 @@ $flash = FlashHelper::get();
         <hr class="sep">
         <h3 class="mb-sm">Zone sensible</h3>
         <p class="muted small mb">Un compte desactive ne peut plus se connecter.</p>
-        <button type="button" class="btn btn-danger" data-dialog="dialog-desactiver">Desactiver ce compte</button>
+        <?php if (!empty($u['actif'])): ?>
+            <?php if ((int)($u['id'] ?? 0) !== (int)($_SESSION['user']['id'] ?? 0)): ?>
+                <button type="button" class="btn btn-danger" data-dialog="dialog-desactiver">Désactiver ce compte</button>
+            <?php endif; ?>
+        <?php else: ?>
+            <form method="post" action="/admin/utilisateurs/<?= (int)($u['id'] ?? 0) ?>/reactiver">
+                <?= \app\helpers\CsrfHelper::field() ?>
+                <button type="submit" class="btn btn-primary">Réactiver ce compte</button>
+            </form>
+        <?php endif; ?>
     </section>
 </div>
 
 <dialog id="dialog-desactiver" class="modal">
     <form method="post" action="/admin/utilisateurs/<?= (int)($u['id'] ?? 0) ?>/desactiver">
+        <?= \app\helpers\CsrfHelper::field() ?>
         <h3>Desactiver ce compte ?</h3>
         <p class="muted"><?= e(($u['prenom'] ?? '') . ' ' . ($u['nom'] ?? '')) ?> ne pourra plus se connecter.</p>
         <div class="modal-actions">
@@ -98,6 +107,3 @@ $flash = FlashHelper::get();
 </dialog>
 
 <?php include __DIR__ . '/../layout/footer.php'; ?>
-
-</body>
-</html>

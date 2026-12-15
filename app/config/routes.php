@@ -20,6 +20,7 @@ use app\models\ParametreModel;
 use app\models\UtilisateurModel;
 use app\models\StatistiqueModel;
 use app\models\JournalModel;
+use app\models\CommandeModel;
 use flight\Engine;
 use flight\net\Router;
 
@@ -39,7 +40,7 @@ $filmController = new FilmController($app, $filmModel, $categorieModel);
 $categorieController = new CategorieController();
 $corbeilleController = new CorbeilleController();
 $suggestionController = new SuggestionController();
-$gestionController = new GestionController(new StatistiqueModel($db), $utilisateurModel, new JournalModel($db));
+$gestionController = new GestionController(new StatistiqueModel($db), $utilisateurModel, new JournalModel($db), new CommandeModel($db));
 
 $router->group('', function (Router $router) use (
     $app,
@@ -95,6 +96,7 @@ $router->group('', function (Router $router) use (
     $router->group('/gestion', function (Router $router) use ($gestionController) {
         $router->get('/statistiques', [$gestionController, 'statistiques']);
         $router->get('/utilisateurs', [$gestionController, 'utilisateurs']);
+        $router->get('/commandes', [$gestionController, 'commandes']);
     }, [RoleMiddleware::class]);
 
     $router->get('/dashboard', [$dashboardController, 'index'])->addMiddleware(AuthMiddleware::class);
@@ -142,4 +144,5 @@ $app->map('notFound', function () use ($app) {
 });
 
 
+require(__DIR__ . '/../api/v1/route.php');
 

@@ -48,6 +48,7 @@ $user_init = strtoupper(substr($user['prenom'] ?? 'U', 0, 1) . substr($user['nom
                 <a href="/gestion/suggestions" class="nav-link <?= $active === 'suggestions' ? 'active' : '' ?>"><span>💡</span> Suggestions</a>
                 <a href="/gestion/statistiques" class="nav-link <?= $active === 'statistiques' ? 'active' : '' ?>"><span>📈</span> Statistiques</a>
                 <a href="/gestion/utilisateurs" class="nav-link <?= $active === 'gestion-utilisateurs' ? 'active' : '' ?>"><span>👥</span> Utilisateurs</a>
+                <a href="/gestion/commandes" class="nav-link <?= $active === 'gestion-commandes' ? 'active' : '' ?>"><span>🧾</span> Commandes</a>
             <?php endif; ?>
             <?php if ($role === 'ADMIN'): ?>
                 <div class="nav-section">Administration</div>

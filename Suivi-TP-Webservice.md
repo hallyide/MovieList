@@ -1,8 +1,8 @@
 # Suivi — TP Webservices REST avec versions
 
-**Binôme** : ETU003339 / ETU
+**Binôme** : ETU003339 / ETU004269
 **Classe / promotion** : S5 / P18B
-**Dépôt Git** :
+**Dépôt Git** : [github.com/hallyide/MovieList.git](https://github.com/hallyide/MovieList.git)
 
 > Remplissez ce fichier au fil du TP, après chaque partie. Il sera récupéré en fin de séance.
 > Statuts possibles : `À faire` · `En cours` · `Fait` · `Bloqué`
@@ -11,19 +11,19 @@
 
 ## 1. Avancement
 
-| Partie | Intitulé                        | Statut   | Temps passé (min) | Commit (hash court) |
-| ------ | -------------------------------- | -------- | ------------------ | ------------------- |
-| 0      | Préparation                     | À faire |                    |                     |
-| 1      | Isoler le modèle                | À faire |                    |                     |
-| 2      | Première route API v1           | À faire |                    |                     |
-| 3      | Codes HTTP et erreurs JSON       | À faire |                    |                     |
-| 4      | POST, PUT, DELETE                | À faire |                    |                     |
-| 5      | Validation et format d'erreur v1 | À faire |                    |                     |
-| 6      | Pourquoi versionner (exercice)   | À faire |                    |                     |
-| 7      | Version 2                        | À faire |                    |                     |
-| 8      | Dépréciation de la v1          | À faire |                    |                     |
-| 9      | Documentation                    | À faire |                    |                     |
-| 10     | Facultatif                       | À faire |                    |                     |
+| Partie | Intitulé                        | Statut   | Temps passé (min) | Commit (hash court)                      |
+| ------ | -------------------------------- | -------- | ------------------ | ---------------------------------------- |
+| 0      | Préparation                     | fait     | 30min              | 33bc06ab94d17348cc4e8cbb05615bf261579ed6 |
+| 1      | Isoler le modèle                | Fait     | 30min              | 33bc06ab94d17348cc4e8cbb05615bf261579ed6 |
+| 2      | Première route API v1           | Fait     | 45 min             |                                          |
+| 3      | Codes HTTP et erreurs JSON       | À faire |                    |                                          |
+| 4      | POST, PUT, DELETE                | À faire |                    |                                          |
+| 5      | Validation et format d'erreur v1 | À faire |                    |                                          |
+| 6      | Pourquoi versionner (exercice)   | À faire |                    |                                          |
+| 7      | Version 2                        | À faire |                    |                                          |
+| 8      | Dépréciation de la v1          | À faire |                    |                                          |
+| 9      | Documentation                    | À faire |                    |                                          |
+| 10     | Facultatif                       | À faire |                    |                                          |
 
 ---
 

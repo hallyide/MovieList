@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace app\controllers;
 
 use app\models\JournalModel;
+use app\models\CommandeModel;
 use app\models\StatistiqueModel;
 use app\models\UtilisateurModel;
 use Flight;
@@ -14,15 +15,18 @@ final class GestionController extends BaseController
     private StatistiqueModel $statistiquesModel;
     private UtilisateurModel $utilisateurModel;
     private JournalModel $journalModel;
+    private CommandeModel $commandeModel;
 
     public function __construct(
         StatistiqueModel $statistiquesModel,
         UtilisateurModel $utilisateurModel,
-        JournalModel $journalModel
+        JournalModel $journalModel,
+        CommandeModel $commandeModel
     ) {
         $this->statistiquesModel = $statistiquesModel;
         $this->utilisateurModel = $utilisateurModel;
         $this->journalModel = $journalModel;
+        $this->commandeModel = $commandeModel;
     }
 
     public function statistiques(): void
@@ -52,6 +56,19 @@ final class GestionController extends BaseController
             $users = [];
         }
         Flight::render('gestion/utilisateurs', ['utilisateurs' => $users]);
+    }
+
+    public function commandes(): void
+    {
+        try {
+            $commandes = $this->commandeModel->all();
+        } catch (\Throwable $e) {
+            $this->logError($e);
+            $this->flash('error', 'Impossible de charger la liste des commandes.');
+            $commandes = [];
+        }
+
+        Flight::render('gestion/commandes', ['commandes' => $commandes]);
     }
 
     public function journal(): void

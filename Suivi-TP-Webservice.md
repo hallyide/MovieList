@@ -15,8 +15,8 @@
 | ------ | -------------------------------- | -------- | ------------------ | ---------------------------------------- |
 | 0      | Préparation                     | fait     | 30min              | 33bc06ab94d17348cc4e8cbb05615bf261579ed6 |
 | 1      | Isoler le modèle                | Fait     | 30min              | 33bc06ab94d17348cc4e8cbb05615bf261579ed6 |
-| 2      | Première route API v1           | Fait     | 45 min             |                                          |
-| 3      | Codes HTTP et erreurs JSON       | À faire |                    |                                          |
+| 2      | Première route API v1           | Fait     | 45 min             | 99eb7b4620eeba2f237b08f0899eeaeb447e3972 |
+| 3      | Codes HTTP et erreurs JSON       | Fait     | 45min              |                                          |
 | 4      | POST, PUT, DELETE                | À faire |                    |                                          |
 | 5      | Validation et format d'erreur v1 | À faire |                    |                                          |
 | 6      | Pourquoi versionner (exercice)   | À faire |                    |                                          |

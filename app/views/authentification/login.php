@@ -6,14 +6,6 @@ use app\helpers\FlashHelper;
 
 $flash = FlashHelper::get();
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-</head>
-<body>
     <h1>Connexion</h1>
 <p class="muted mb-lg">Content de te revoir 👋</p>
 
@@ -22,6 +14,7 @@ $flash = FlashHelper::get();
 <?php endif; ?>
 
 <form method="post" action="/login" data-loading>
+    <?= \app\helpers\CsrfHelper::field() ?>
     <div class="form-group">
         <label for="email">Adresse email</label>
         <input type="email" id="email" name="email" placeholder="exemple@mail.com" required>
@@ -46,5 +39,3 @@ $flash = FlashHelper::get();
 
 <?php include __DIR__ . '/../layout/auth_footer.php'; ?>
 
-</body>
-</html>

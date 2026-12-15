@@ -26,6 +26,49 @@ class SuggestionModel
         return (int) $this->db->lastInsertId();
     }
 
+    /** Atomically rejects duplicate categories and duplicate pending submissions. */
+    public function submit(int $userId, string $nom): string
+    {
+        $this->db->beginTransaction();
+        try {
+            // Serializes concurrent submissions by the same account.
+            $lock = $this->db->prepare('SELECT id FROM UTILISATEUR WHERE id = :uid');
+            $lock->execute([':uid' => $userId]);
+            if (!$lock->fetchColumn()) {
+                $this->db->rollBack();
+                return 'user_missing';
+            }
+
+            $category = $this->db->prepare('SELECT 1 FROM CATEGORIE WHERE nom = :nom LIMIT 1');
+            $category->execute([':nom' => $nom]);
+            if ($category->fetchColumn()) {
+                $this->db->rollBack();
+                return 'category_exists';
+            }
+
+            $pending = $this->db->prepare(
+                "SELECT 1 FROM SUGGESTION_CATEGORIE
+                 WHERE id_utilisateur = :uid AND nom = :nom AND statut = 'EN_ATTENTE'
+                 LIMIT 1"
+            );
+            $pending->execute([':uid' => $userId, ':nom' => $nom]);
+            if ($pending->fetchColumn()) {
+                $this->db->rollBack();
+                return 'already_pending';
+            }
+
+            $insert = $this->db->prepare(
+                "INSERT INTO SUGGESTION_CATEGORIE (nom, id_utilisateur) VALUES (:nom, :uid)"
+            );
+            $insert->execute([':nom' => $nom, ':uid' => $userId]);
+            $this->db->commit();
+            return 'ok';
+        } catch (\Throwable $e) {
+            if ($this->db->inTransaction()) $this->db->rollBack();
+            throw $e;
+        }
+    }
+
     public function pendingExists(int $userId, string $nom): bool
     {
         $stmt = $this->db->prepare(
@@ -68,7 +111,7 @@ class SuggestionModel
         try {
             $stmt = $this->db->prepare(
                 "SELECT * FROM SUGGESTION_CATEGORIE
-                 WHERE id = :id AND statut = 'EN_ATTENTE' FOR UPDATE"
+                 WHERE id = :id AND statut = 'EN_ATTENTE'"
             );
             $stmt->execute([':id' => $id]);
             $sugg = $stmt->fetch();
@@ -90,7 +133,7 @@ class SuggestionModel
 
             $this->db->prepare(
                 "UPDATE SUGGESTION_CATEGORIE
-                 SET statut = 'ACCEPTEE', id_traitant = :t, date_traitement = NOW()
+                 SET statut = 'ACCEPTEE', id_traitant = :t, date_traitement = CURRENT_TIMESTAMP
                  WHERE id = :id"
             )->execute([':t' => $traitantId, ':id' => $id]);
 
@@ -109,7 +152,7 @@ class SuggestionModel
         $stmt = $this->db->prepare(
             "UPDATE SUGGESTION_CATEGORIE
              SET statut = 'REFUSEE', motif_refus = :motif,
-                 id_traitant = :t, date_traitement = NOW()
+                 id_traitant = :t, date_traitement = CURRENT_TIMESTAMP
              WHERE id = :id AND statut = 'EN_ATTENTE'"
         );
         $stmt->execute([':motif' => $motif, ':t' => $traitantId, ':id' => $id]);

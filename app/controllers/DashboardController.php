@@ -29,8 +29,13 @@ class DashboardController
             return;
         }
 
-        $stats = $this->filmModel->statsForUser($user['id']);
-        $derniers = $this->filmModel->latestByUser($user['id'], 5);
+        $isManager = in_array($user['role'] ?? '', ['GESTIONNAIRE', 'ADMIN'], true);
+        $stats = $isManager
+            ? $this->filmModel->statsForUser((int)$user['id'])
+            : $this->filmModel->purchasedStatsForUser((int)$user['id']);
+        $derniers = $isManager
+            ? $this->filmModel->latestByUser((int)$user['id'], 5)
+            : $this->filmModel->latestPurchasedByUser((int)$user['id'], 5);
 
         // add colors for cards
         $colors = [
@@ -46,6 +51,7 @@ class DashboardController
             'stats_data' => $stats,
             'derniers'   => $derniers,
             'user_nom'   => $user['prenom'],
+            'isManager'  => $isManager,
         ]);
     }
 }

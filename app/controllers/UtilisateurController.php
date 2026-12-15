@@ -9,6 +9,7 @@ use app\helpers\SessionHelper;
 use app\helpers\ValidationHelper;
 use app\models\ParametreModel;
 use app\models\UtilisateurModel;
+use app\models\JournalModel;
 use flight\Engine;
 
 class UtilisateurController
@@ -16,12 +17,14 @@ class UtilisateurController
     protected Engine $app;
     protected UtilisateurModel $utilisateurModel;
     protected ParametreModel $parametreModel;
+    protected JournalModel $journalModel;
 
-    public function __construct(Engine $app, UtilisateurModel $utilisateurModel, ParametreModel $parametreModel)
+    public function __construct(Engine $app, UtilisateurModel $utilisateurModel, ParametreModel $parametreModel, JournalModel $journalModel)
     {
         $this->app = $app;
         $this->utilisateurModel = $utilisateurModel;
         $this->parametreModel = $parametreModel;
+        $this->journalModel = $journalModel;
     }
 
     public function profil(): void
@@ -175,7 +178,7 @@ class UtilisateurController
         SessionHelper::init();
 
         if (SessionHelper::getRole() !== 'ADMIN') {
-            $this->app->halt(403);
+            $this->app->halt(403, $this->app->view()->fetch('erreur/403'));
         }
 
         $search = $_GET['search'] ?? null;
@@ -186,6 +189,7 @@ class UtilisateurController
         $utilisateurs = $this->utilisateurModel->all($search, $offset, $limit);
         $total = $this->utilisateurModel->countAll($search);
         $pages = ceil($total / $limit);
+        $summary = $this->utilisateurModel->accountSummary();
 
         $this->app->render('utilisateur/admin_liste', [
             'utilisateurs' => $utilisateurs,
@@ -193,20 +197,22 @@ class UtilisateurController
             'page'         => $page,
             'pages'        => $pages,
             'total'        => $total,
+            'summary'      => $summary,
         ]);
     }
 
-    public function adminDetail(int $id): void
+    public function adminDetail(int|string $id): void
     {
+        $id = (int)$id;
         SessionHelper::init();
 
         if (SessionHelper::getRole() !== 'ADMIN') {
-            $this->app->halt(403);
+            $this->app->halt(403, $this->app->view()->fetch('erreur/403'));
         }
 
         $utilisateur = $this->utilisateurModel->findById($id);
         if ($utilisateur === null) {
-            $this->app->halt(404);
+            $this->app->halt(404, $this->app->view()->fetch('erreur/404'));
         }
 
         $this->app->render('utilisateur/admin_edit', [
@@ -214,18 +220,18 @@ class UtilisateurController
         ]);
     }
 
-    public function adminUpdate(int $id): void
+    public function adminUpdate(int|string $id): void
     {
+        $id = (int)$id;
         SessionHelper::init();
 
         if (SessionHelper::getRole() !== 'ADMIN') {
-            $this->app->halt(403);
+            $this->app->halt(403, $this->app->view()->fetch('erreur/403'));
         }
 
         $nom     = $_POST['nom'] ?? '';
         $prenom  = $_POST['prenom'] ?? '';
         $email   = $_POST['email'] ?? '';
-        $role    = $_POST['role'] ?? 'UTILISATEUR';
 
         $errors = ValidationHelper::required($_POST, ['nom', 'prenom', 'email']);
         $emailError = ValidationHelper::email($email);
@@ -243,23 +249,54 @@ class UtilisateurController
             return;
         }
 
+        $actorId = (int)SessionHelper::getId();
+
         $this->utilisateurModel->update((int)$id, [
             'nom'  => $nom,
             'prenom' => $prenom,
             'email' => $email,
         ]);
-        $this->utilisateurModel->updateRole((int)$id, $role);
+        $this->journalModel->log($actorId, 'UTILISATEUR_MODIFIE', 'Modification du profil #' . $id);
 
         FlashHelper::set('success', 'Utilisateur mis à jour.');
         $this->app->redirect('/admin/utilisateurs/' . $id);
     }
 
-    public function desactiver(int $id): void
+    public function adminChangeRole(int|string $id): void
     {
+        $id = (int)$id;
+        SessionHelper::init();
+        $actorId = (int)SessionHelper::getId();
+        if (SessionHelper::getRole() !== 'ADMIN') {
+            $this->app->halt(403, $this->app->view()->fetch('erreur/403'));
+        }
+
+        $role = (string)($_POST['role'] ?? '');
+        $result = $this->utilisateurModel->changeRoleSafely($id, $role, $actorId);
+        if ($result !== 'ok') {
+            $messages = [
+                'invalid_role' => 'Le rôle sélectionné est invalide.',
+                'self_change' => 'Vous ne pouvez pas modifier votre propre rôle.',
+                'last_admin' => 'Impossible de rétrograder le dernier administrateur actif.',
+                'not_found' => 'Cet utilisateur n’existe plus.',
+            ];
+            FlashHelper::set('error', $messages[$result] ?? 'Le rôle n’a pas pu être modifié.');
+            $this->app->redirect('/admin/utilisateurs/' . $id);
+            return;
+        }
+
+        $this->journalModel->log($actorId, 'ROLE_MODIFIE', 'Utilisateur #' . $id . ' → ' . $role);
+        FlashHelper::set('success', 'Rôle utilisateur mis à jour.');
+        $this->app->redirect('/admin/utilisateurs/' . $id);
+    }
+
+    public function desactiver(int|string $id): void
+    {
+        $id = (int)$id;
         SessionHelper::init();
 
         if (SessionHelper::getRole() !== 'ADMIN') {
-            $this->app->halt(403);
+            $this->app->halt(403, $this->app->view()->fetch('erreur/403'));
         }
 
         $me = SessionHelper::getId();
@@ -269,20 +306,36 @@ class UtilisateurController
             return;
         }
 
-        $this->utilisateurModel->setActif((int)$id, false);
+        $result = $this->utilisateurModel->setActiveSafely($id, false, (int)$me);
+        if ($result !== 'ok') {
+            FlashHelper::set('error', $result === 'last_admin'
+                ? 'Impossible de désactiver le dernier administrateur actif.'
+                : 'Ce compte ne peut pas être désactivé.');
+            $this->app->redirect('/admin/utilisateurs');
+            return;
+        }
+        $this->journalModel->log((int)$me, 'COMPTE_DESACTIVE', 'Utilisateur #' . $id);
         FlashHelper::set('success', 'Compte désactivé.');
         $this->app->redirect('/admin/utilisateurs');
     }
 
-    public function reactiver(int $id): void
+    public function reactiver(int|string $id): void
     {
+        $id = (int)$id;
         SessionHelper::init();
 
         if (SessionHelper::getRole() !== 'ADMIN') {
-            $this->app->halt(403);
+            $this->app->halt(403, $this->app->view()->fetch('erreur/403'));
         }
 
-        $this->utilisateurModel->setActif((int)$id, true);
+        $me = (int)SessionHelper::getId();
+        $result = $this->utilisateurModel->setActiveSafely($id, true, $me);
+        if ($result !== 'ok') {
+            FlashHelper::set('error', 'Ce compte n’a pas pu être réactivé.');
+            $this->app->redirect('/admin/utilisateurs');
+            return;
+        }
+        $this->journalModel->log($me, 'COMPTE_REACTIVE', 'Utilisateur #' . $id);
         FlashHelper::set('success', 'Compte réactivé.');
         $this->app->redirect('/admin/utilisateurs');
     }

@@ -15,6 +15,7 @@ $token = $_GET['token'] ?? '';
 <?php endif; ?>
 
 <form method="post" action="/reinitialiser-mot-de-passe" data-loading>
+    <?= \app\helpers\CsrfHelper::field() ?>
     <input type="hidden" name="token" value="<?= e($token) ?>">
 
     <div class="form-group">

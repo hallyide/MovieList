@@ -41,7 +41,7 @@ include __DIR__ . '/../layout/header.php';
                         <td class="text-right">
                             <div class="actions">
                                 <form method="post" action="/gestion/suggestions/<?= (int)$s['id'] ?>/accepter" class="inline">
-                                    <?= csrf_field() ?>
+                                    <?= \app\helpers\CsrfHelper::field() ?>
                                     <button type="submit" class="btn btn-success btn-sm">Accepter</button>
                                 </form>
                                 <button type="button" class="btn btn-danger btn-sm" data-dialog="dialog-refuser-<?= (int)$s['id'] ?>">Refuser</button>
@@ -57,7 +57,7 @@ include __DIR__ . '/../layout/header.php';
     <?php foreach ($suggestions as $s): ?>
         <dialog id="dialog-refuser-<?= (int)$s['id'] ?>" class="modal">
             <form method="post" action="/gestion/suggestions/<?= (int)$s['id'] ?>/refuser">
-                <?= csrf_field() ?>
+                <?= \app\helpers\CsrfHelper::field() ?>
                 <h3>Refuser « <?= e($s['nom']) ?> » ?</h3>
                 <div class="form-group">
                     <label for="motif_<?= (int)$s['id'] ?>">Motif (visible par l'utilisateur) <span class="required">*</span></label>

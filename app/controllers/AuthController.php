@@ -9,6 +9,7 @@ use app\helpers\SessionHelper;
 use app\helpers\ValidationHelper;
 use app\models\ParametreModel;
 use app\models\UtilisateurModel;
+use app\models\JournalModel;
 use flight\Engine;
 
 class AuthController
@@ -16,12 +17,14 @@ class AuthController
     protected Engine $app;
     protected UtilisateurModel $utilisateurModel;
     protected ParametreModel $parametreModel;
+    protected JournalModel $journalModel;
 
-    public function __construct(Engine $app, UtilisateurModel $utilisateurModel, ParametreModel $parametreModel)
+    public function __construct(Engine $app, UtilisateurModel $utilisateurModel, ParametreModel $parametreModel, JournalModel $journalModel)
     {
         $this->app = $app;
         $this->utilisateurModel = $utilisateurModel;
         $this->parametreModel = $parametreModel;
+        $this->journalModel = $journalModel;
     }
 
     public function login(): void
@@ -52,12 +55,14 @@ class AuthController
         $utilisateur = $this->utilisateurModel->findByEmail($email);
 
         if ($utilisateur === null || !password_verify($password, $utilisateur['mot_de_passe'])) {
+            $this->journalModel->recordLoginFailure((string)$email);
             FlashHelper::set('error', 'Identifiants incorrects.');
             $this->app->redirect('/login');
             return;
         }
 
         if ($utilisateur['actif'] === '0' || $utilisateur['actif'] === 0) {
+            $this->journalModel->recordLoginFailure((string)$email);
             FlashHelper::set('error', 'Votre compte est désactivé. Contactez un administrateur.');
             $this->app->redirect('/login');
             return;
@@ -145,7 +150,7 @@ class AuthController
 
             $this->app->db()->prepare(
                 'INSERT INTO PASSWORD_RESET (email, token, expires_at) VALUES (:email, :token, :expires)
-                 ON DUPLICATE KEY UPDATE token = :token, expires_at = :expires'
+                 ON CONFLICT(email) DO UPDATE SET token = excluded.token, expires_at = excluded.expires_at'
             )->execute([
                 ':email'  => $email,
                 ':token'  => $token,

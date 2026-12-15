@@ -31,4 +31,38 @@
 			}
 		});
 	});
+
+	document.addEventListener('click', (event) => {
+		const menuToggle = event.target.closest('[data-toggle-menu]');
+		if (menuToggle) {
+			document.body.classList.toggle('sidebar-open');
+			return;
+		}
+
+		const dialogOpener = event.target.closest('[data-dialog]');
+		if (dialogOpener) {
+			const dialog = document.getElementById(dialogOpener.getAttribute('data-dialog'));
+			if (dialog && typeof dialog.showModal === 'function') {
+				dialog.showModal();
+			}
+			return;
+		}
+
+		const dialogCloser = event.target.closest('[data-close]');
+		if (dialogCloser) {
+			const dialog = dialogCloser.closest('dialog');
+			if (dialog) {
+				dialog.close();
+			}
+			return;
+		}
+
+		const dismissBtn = event.target.closest('[data-dismiss]');
+		if (dismissBtn) {
+			const alert = dismissBtn.closest('[data-dismissible]');
+			if (alert) {
+				alert.remove();
+			}
+		}
+	});
 })();

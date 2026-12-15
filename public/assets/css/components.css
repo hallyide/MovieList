@@ -1,9 +1,25 @@
 .card {
+    padding: var(--space-4);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-1);
 }
+
+.card-flush {
+    padding: 0;
+    overflow: hidden;
+}
+
+.card-narrow {
+    max-width: 640px;
+}
+
+.card-title {
+    margin-bottom: var(--space-2);
+    font-size: 1.08rem;
+}
+
 
 .btn {
     min-height: 44px;
@@ -58,6 +74,30 @@
 .btn-block {
     width: 100%;
 }
+
+.btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--color-text-soft);
+}
+
+.btn-ghost:hover {
+    background: var(--color-surface-soft);
+    color: var(--color-text);
+    transform: none;
+}
+
+.btn-sm {
+    min-height: 34px;
+    padding: 6px 13px;
+    font-size: 0.86rem;
+}
+
+.btn-success {
+    background: var(--color-success-500);
+    color: #ffffff;
+}
+
 
 .form-group {
     display: grid;
@@ -129,6 +169,30 @@
     border-color: #c3d8f6;
 }
 
+.alert[data-dismissible] {
+    position: relative;
+    padding-right: 40px;
+}
+
+.alert-close {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    padding: 2px 6px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+    opacity: 0.65;
+    transition: opacity var(--transition-fast);
+}
+
+.alert-close:hover {
+    opacity: 1;
+}
+
+
 .alert-warning {
     background: #fff7ec;
     color: #8d5b19;
@@ -157,4 +221,69 @@
     to {
         transform: rotate(360deg);
     }
+}
+
+.badge-primary {
+    color: var(--color-primary-600);
+    background: var(--color-primary-100);
+    border-color: rgba(185, 106, 139, 0.3);
+}
+
+.badge-danger {
+    color: #99263a;
+    background: #fff0f3;
+    border-color: #f0bfca;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 12px var(--space-3);
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.table th {
+    background: var(--color-surface-soft);
+    color: var(--color-text-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.table tbody tr:hover {
+    background: var(--color-surface-soft);
+}
+
+.table tr.row-selected td {
+    background: rgba(185, 106, 139, 0.08);
+}
+
+.cell-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.cell-user strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }

@@ -3,7 +3,6 @@
 namespace app\controllers;
 
 use Flight;
-use app\models\CategorieModel;
 use app\models\JournalModel;
 use app\models\SuggestionModel;
 
@@ -26,7 +25,7 @@ class SuggestionController extends BaseController
     // POST /categories/suggerer
     public function store(): void
     {
-        $nom = trim((string) ($_POST['nom'] ?? ''));
+        $nom = trim(is_scalar($_POST['nom'] ?? null) ? (string)$_POST['nom'] : '');
 
         if ($nom === '' || mb_strlen($nom) > 100) {
             $this->flash('error', 'Le nom de la catégorie est obligatoire (100 caractères maximum).');
@@ -35,15 +34,17 @@ class SuggestionController extends BaseController
         }
 
         try {
-            if ((new CategorieModel(Flight::db()))->nameExists($nom)) {
-                $this->flash('error', 'Cette catégorie existe déjà.');
-            } elseif ($this->model()->pendingExists($this->userId(), $nom)) {
-                $this->flash('error', 'Tu as déjà suggéré cette catégorie : elle est en attente.');
-            } else {
-                $this->model()->create($this->userId(), $nom);
+            $result = $this->model()->submit($this->userId(), $nom);
+            if ($result === 'ok') {
                 $this->flash('success', "Ta suggestion « $nom » a été envoyée au gestionnaire.");
                 $this->redirect('/categories/mes-suggestions');
                 return;
+            } elseif ($result === 'category_exists') {
+                $this->flash('error', 'Cette catégorie existe déjà.');
+            } elseif ($result === 'already_pending') {
+                $this->flash('error', 'Tu as déjà suggéré cette catégorie : elle est en attente.');
+            } else {
+                $this->flash('error', 'Ton compte est indisponible. Reconnecte-toi puis réessaie.');
             }
         } catch (\Throwable $e) {
             $this->logError($e);
@@ -83,8 +84,9 @@ class SuggestionController extends BaseController
     }
 
     // POST /gestion/suggestions/@id/accepter
-    public function accept(int $id): void
+    public function accept(int|string $id): void
     {
+        $id = (int)$id;
         try {
             [$status, $nom] = $this->model()->accept($id, $this->userId());
 
@@ -104,9 +106,10 @@ class SuggestionController extends BaseController
     }
 
     // POST /gestion/suggestions/@id/refuser
-    public function refuse(int $id): void
+    public function refuse(int|string $id): void
     {
-        $motif = trim((string) ($_POST['motif'] ?? ''));
+        $id = (int)$id;
+        $motif = trim(is_scalar($_POST['motif'] ?? null) ? (string)$_POST['motif'] : '');
 
         if ($motif === '' || mb_strlen($motif) > 255) {
             $this->flash('error', 'Le motif du refus est obligatoire (255 caractères maximum).');
